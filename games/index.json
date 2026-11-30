@@ -97,5 +97,13 @@
     "archived": true,
     "archivedAt": "2026-11-22",
     "archive": "archive/completed-games/2026-11-22"
+  },
+  {
+    "id": "season3-streamers-vs-reality",
+    "title": "СТРІМЕРИ ПРОТИ РЕАЛЬНОСТІ — ТЕСТ Р1",
+    "icon": "🎮",
+    "description": "Сезон 3 • Гра #1 • 25 затверджених питань раунду 1; раунд 2 — лише погоджені назви категорій",
+    "file": "season3_streamers_vs_reality.json",
+    "enabled": true
   }
 ]
