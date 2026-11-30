@@ -70,5 +70,13 @@
     "description": "🎃 Halloween Special 2026 • 50 питань у двох основних раундах • фото, аудіо, STOP-відео, audioReveal • триває тестування",
     "file": "halloween_special_2026.json",
     "enabled": true
+  },
+  {
+    "id": "season3-streamers-vs-reality",
+    "title": "СТРІМЕРИ ПРОТИ РЕАЛЬНОСТІ — ТЕСТ Р1",
+    "icon": "🎮",
+    "description": "Сезон 3 • Гра #1 • 25 затверджених питань раунду 1; раунд 2 — лише погоджені назви категорій",
+    "file": "season3_streamers_vs_reality.json",
+    "enabled": true
   }
 ]
