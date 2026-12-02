@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-02",
+  "sourceCommit": "72b1ab3a83d7e1c7b3a687e97b6385bdaaa07bab",
+  "scope": "Full native playback, original PCM reference, AudioWorklet bins; standalone vs HOST with 10 updates/sec and 2 full renders/sec. Muted browser output; physical output/OBS not tested.",
+  "checks": [
+    {
+      "media": "/media/s3_r1_c1_500_minecraft_villager_lightning_stop.mp4",
+      "category": "Не за сценарієм",
+      "value": 500
+    }
+  ],
+  "passed": false,
+  "error": "AssertionError [ERR_ASSERTION]: HOST loaded\n    at until (C:\\Users\\user\\smokerlol-local\\tests\\ai_repro\\host_video_continuity.js:116:55)\n    at async main (C:\\Users\\user\\smokerlol-local\\tests\\ai_repro\\host_video_continuity.js:150:11)"
+}

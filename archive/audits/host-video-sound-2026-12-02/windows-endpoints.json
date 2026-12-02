@@ -1,0 +1,151 @@
+{
+    "endpoints":  [
+                      {
+                          "id":  "{0.0.0.00000000}.{0636416d-995d-4054-98fc-bb8b3f5727df}",
+                          "name":  "Loop-back 1/2 (Audient iD4)",
+                          "defaultRoles":  [
+
+                                           ],
+                          "sampleRate":  44100,
+                          "channels":  2,
+                          "bits":  32,
+                          "error":  null
+                      },
+                      {
+                          "id":  "{0.0.0.00000000}.{123b3fa7-46f6-4f86-81aa-c7324f4d8467}",
+                          "name":  "Realtek Digital Output (Realtek(R) Audio)",
+                          "defaultRoles":  [
+
+                                           ],
+                          "sampleRate":  48000,
+                          "channels":  2,
+                          "bits":  32,
+                          "error":  null
+                      },
+                      {
+                          "id":  "{0.0.0.00000000}.{41e73874-5ac1-4632-ba84-31ae8cfc7569}",
+                          "name":  "27G2G4 (NVIDIA High Definition Audio)",
+                          "defaultRoles":  [
+
+                                           ],
+                          "sampleRate":  48000,
+                          "channels":  2,
+                          "bits":  32,
+                          "error":  null
+                      },
+                      {
+                          "id":  "{0.0.0.00000000}.{656eac86-c09b-4600-8820-5d9e22182a47}",
+                          "name":  "Voicemeeter In 5 (VB-Audio Voicemeeter VAIO)",
+                          "defaultRoles":  [
+
+                                           ],
+                          "sampleRate":  48000,
+                          "channels":  2,
+                          "bits":  32,
+                          "error":  null
+                      },
+                      {
+                          "id":  "{0.0.0.00000000}.{79e9ab59-1179-499e-95ef-ef7d85950c59}",
+                          "name":  "Voicemeeter AUX Input (VB-Audio Voicemeeter VAIO)",
+                          "defaultRoles":  [
+                                               "console",
+                                               "multimedia"
+                                           ],
+                          "sampleRate":  48000,
+                          "channels":  2,
+                          "bits":  32,
+                          "error":  null
+                      },
+                      {
+                          "id":  "{0.0.0.00000000}.{7a282cd9-221f-44bb-ab51-bbfb54d0a08e}",
+                          "name":  "Voicemeeter In 1 (VB-Audio Voicemeeter VAIO)",
+                          "defaultRoles":  [
+
+                                           ],
+                          "sampleRate":  48000,
+                          "channels":  2,
+                          "bits":  32,
+                          "error":  null
+                      },
+                      {
+                          "id":  "{0.0.0.00000000}.{80f7c351-f4c9-4144-bded-7c91c60fa339}",
+                          "name":  "Speakers (Logitech PRO X Gaming Headset)",
+                          "defaultRoles":  [
+                                               "communications"
+                                           ],
+                          "sampleRate":  44100,
+                          "channels":  8,
+                          "bits":  32,
+                          "error":  null
+                      },
+                      {
+                          "id":  "{0.0.0.00000000}.{a4194cfd-4b2c-4b09-ad0f-fb94406acd52}",
+                          "name":  "Voicemeeter In 3 (VB-Audio Voicemeeter VAIO)",
+                          "defaultRoles":  [
+
+                                           ],
+                          "sampleRate":  48000,
+                          "channels":  2,
+                          "bits":  32,
+                          "error":  null
+                      },
+                      {
+                          "id":  "{0.0.0.00000000}.{b0ada4a2-d846-421f-bd5c-f33e683c0e0a}",
+                          "name":  "Voicemeeter In 4 (VB-Audio Voicemeeter VAIO)",
+                          "defaultRoles":  [
+
+                                           ],
+                          "sampleRate":  48000,
+                          "channels":  2,
+                          "bits":  32,
+                          "error":  null
+                      },
+                      {
+                          "id":  "{0.0.0.00000000}.{bf4c03ff-f983-4c0b-82bb-364478aa205f}",
+                          "name":  "Voicemeeter In 2 (VB-Audio Voicemeeter VAIO)",
+                          "defaultRoles":  [
+
+                                           ],
+                          "sampleRate":  48000,
+                          "channels":  2,
+                          "bits":  32,
+                          "error":  null
+                      },
+                      {
+                          "id":  "{0.0.0.00000000}.{c502bd51-18a3-4d5a-bb14-d4c3db83ef66}",
+                          "name":  "Voicemeeter Input (VB-Audio Voicemeeter VAIO)",
+                          "defaultRoles":  [
+
+                                           ],
+                          "sampleRate":  48000,
+                          "channels":  2,
+                          "bits":  32,
+                          "error":  null
+                      },
+                      {
+                          "id":  "{0.0.0.00000000}.{d5b31e6e-9dab-4fe1-9d0b-993fc232e80e}",
+                          "name":  "Voicemeeter VAIO3 Input (VB-Audio Voicemeeter VAIO)",
+                          "defaultRoles":  [
+
+                                           ],
+                          "sampleRate":  48000,
+                          "channels":  2,
+                          "bits":  32,
+                          "error":  null
+                      },
+                      {
+                          "id":  "{0.0.0.00000000}.{d6b2b0e7-34e5-4593-97ca-64c4dc239de2}",
+                          "name":  "Analogue 1/2 (Audient iD4)",
+                          "defaultRoles":  [
+
+                                           ],
+                          "sampleRate":  44100,
+                          "channels":  2,
+                          "bits":  32,
+                          "error":  null
+                      }
+                  ],
+    "samples":  [
+
+                ]
+}
