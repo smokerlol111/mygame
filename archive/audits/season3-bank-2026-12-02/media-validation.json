@@ -1,0 +1,171 @@
+{
+  "audiblePlayback": false,
+  "checks": [
+    {
+      "url": "/media/SMOKERLOL_S3_Mario_300_800x600.jpg",
+      "bytes": 136851,
+      "kind": "image",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "url": "/media/s3_r1_c1_500_minecraft_villager_lightning_stop.mp4",
+      "bytes": 1321223,
+      "kind": "video",
+      "decode": "See today’s HOST video audio/continuity audit"
+    },
+    {
+      "url": "/media/s3_r1_c2_100_nokia_tune.mp3",
+      "bytes": 461992,
+      "kind": "audio",
+      "duration": 11.47,
+      "channels": 2,
+      "sampleRate": 48000
+    },
+    {
+      "url": "/media/s3_r1_c2_200_mortal_kombat_toasty.mp3",
+      "bytes": 12373,
+      "kind": "audio",
+      "duration": 0.7314166666666667,
+      "channels": 2,
+      "sampleRate": 48000
+    },
+    {
+      "url": "/media/s3_r1_c2_300_jurassic_park_raptor.mp3",
+      "bytes": 140601,
+      "kind": "audio",
+      "duration": 6.9888125,
+      "channels": 2,
+      "sampleRate": 48000
+    },
+    {
+      "url": "/media/s3_r1_c2_400_epic_sax_guy.mp3",
+      "bytes": 582155,
+      "kind": "audio",
+      "duration": 14.48,
+      "channels": 2,
+      "sampleRate": 48000
+    },
+    {
+      "url": "/media/s3_r1_c2_500_the_weeknd_blinding_lights_reveal.mp3",
+      "bytes": 818302,
+      "kind": "audio",
+      "duration": 20.39,
+      "channels": 2,
+      "sampleRate": 48000
+    },
+    {
+      "url": "/media/s3_r1_c4_300_hair_ice.jpg",
+      "bytes": 214015,
+      "kind": "image",
+      "width": 1440,
+      "height": 962
+    },
+    {
+      "url": "/media/s3_r1_c5_200_typewriter.mp3",
+      "bytes": 556320,
+      "kind": "audio",
+      "duration": 27.816,
+      "channels": 2,
+      "sampleRate": 48000
+    },
+    {
+      "url": "/media/s3_r1_c5_300_lighthouse_rapture.jpg",
+      "bytes": 22619,
+      "kind": "image",
+      "width": 611,
+      "height": 343
+    },
+    {
+      "url": "/media/s3_r1_c5_500_odin_ravens_reveal.jpg.jpeg",
+      "bytes": 36780,
+      "kind": "image",
+      "width": 412,
+      "height": 485
+    },
+    {
+      "url": "/media/s3_r2_c1_600_wine_tap.jpg",
+      "bytes": 568564,
+      "kind": "image",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "url": "/media/s3_r2_c1_1000_raccoon_cotton_candy_stop.mp4",
+      "bytes": 3298479,
+      "kind": "video",
+      "decode": "See today’s HOST video audio/continuity audit"
+    },
+    {
+      "url": "/media/SMOKERLOL_S3_R2_C2_400_LISOVA_PISNYA.jpg",
+      "bytes": 291279,
+      "kind": "image",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "url": "/media/SMOKERLOL_S3_R2_C2_600_LAMASAZHYST.jpg",
+      "bytes": 190737,
+      "kind": "image",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "url": "/media/SMOKERLOL_S3_R2_C2_800_HUNGER_GAMES_TEST.jpg",
+      "bytes": 259815,
+      "kind": "image",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "url": "/media/SMOKERLOL_S3_R2_C2_1000_MATRIX_MASTERCHEF_TEST_V3.jpg",
+      "bytes": 206848,
+      "kind": "image",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "url": "/media/SMOKERLOL_S3_R2_C3_600_WORM_CHARMING.jpg",
+      "bytes": 263862,
+      "kind": "image",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "url": "/media/s3_r2_c4_400_spongebob_sailor_mouth.mp3",
+      "bytes": 19990,
+      "kind": "audio",
+      "duration": 1.1765625,
+      "channels": 2,
+      "sampleRate": 48000
+    },
+    {
+      "url": "/media/SMOKERLOL_S3_R2_C4_800_GRAFLEX.jpg",
+      "bytes": 80087,
+      "kind": "image",
+      "width": 1200,
+      "height": 1200
+    },
+    {
+      "url": "/media/s3_r2_c4_1000_weather_glitch_stop.mp4",
+      "bytes": 4461105,
+      "kind": "video",
+      "decode": "See today’s HOST video audio/continuity audit"
+    },
+    {
+      "url": "/media/SMOKERLOL_S3_R2_C5_400_ZOMBOID_TOILET.jpg",
+      "bytes": 152955,
+      "kind": "image",
+      "width": 800,
+      "height": 600
+    },
+    {
+      "url": "/media/s3_r2_c5_600_soul_eater_excalibur.mp3",
+      "bytes": 209092,
+      "kind": "audio",
+      "duration": 9.92,
+      "channels": 2,
+      "sampleRate": 48000
+    }
+  ]
+}

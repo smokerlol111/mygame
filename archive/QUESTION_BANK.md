@@ -12589,6 +12589,2091 @@
 
 Усі типи питань, підпитання триплетів і альтернативи Кота записуються повністю. Після внесення в гру додаємо шлях джерела; після підтвердженого проведення змінюємо статус із «затверджено, ще не використано» на «використано». Непогоджені чернетки не позначаємо затвердженими.
 
+
+### Перенесення гри сезону 3 — 02.12.2026
+
+Власник прямо доручив розподілити поточні питання гри за темами й записати їх до банку 02.12.2026. Повні payload збережені без редагування. Статус проведення всієї гри не підтверджений, тому записи позначено «затверджено, ще не використано». Рівні призначено за змістовою складністю, початкові ціни збережено. [Розподіл і перевірки](audits/season3-bank-2026-12-02/distribution.md).
+
+### Кіно, серіали та анімація
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "season3-streamers-vs-reality:R1:C2:Q3",
+  "themeId": "cinema",
+  "category": "Звукорежисура та кіновиробництво",
+  "kind": "main",
+  "difficulty": 4,
+  "difficultyNote": "Неочевидне походження конкретного кінозвуку.",
+  "approvedAt": "2026-12-02",
+  "status": "затверджено, ще не використано",
+  "source": "games/season3_streamers_vs_reality.json#/rounds/0/categories/1/questions/2",
+  "placement": {
+    "gameId": "season3-streamers-vs-reality",
+    "round": 1,
+    "category": "Увімкни, якщо впізнав",
+    "question": 3
+  },
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "factSources": [
+    "https://www.sciencealert.com/the-raptor-noises-in-jurassic-park-are-mating-tortoises"
+  ],
+  "payload": {
+    "value": 300,
+    "type": "audio",
+    "media": "/media/s3_r1_c2_300_jurassic_park_raptor.mp3",
+    "q": "Звуки яких сучасних тварин використали, коли створювали голос цих динозаврів?",
+    "a": "Черепах під час спарювання."
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "season3-streamers-vs-reality:R2:C2:Q1",
+  "themeId": "cinema",
+  "category": "Мультсеріали: персонажі та символи",
+  "kind": "main",
+  "difficulty": 1,
+  "difficultyNote": "Собака, привиди й фургон дають прямі підказки.",
+  "approvedAt": "2026-12-02",
+  "status": "затверджено, ще не використано",
+  "source": "games/season3_streamers_vs_reality.json#/rounds/1/categories/1/questions/0",
+  "placement": {
+    "gameId": "season3-streamers-vs-reality",
+    "round": 2,
+    "category": "Хто це закодував?",
+    "question": 1,
+    "special": "va_bank"
+  },
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 200,
+    "type": "emoji",
+    "emoji": "🐕 🔎 👻 🥪 🚐",
+    "q": "Що зашифровано цими емоджі?",
+    "a": "Скубі-Ду."
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "season3-streamers-vs-reality:R2:C2:Q4",
+  "themeId": "cinema",
+  "category": "Кінофраншизи та візуальні ребуси",
+  "kind": "main",
+  "difficulty": 3,
+  "difficultyNote": "Потрібно інтерпретувати авторську сцену як відому назву.",
+  "approvedAt": "2026-12-02",
+  "status": "затверджено, ще не використано",
+  "source": "games/season3_streamers_vs_reality.json#/rounds/1/categories/1/questions/3",
+  "placement": {
+    "gameId": "season3-streamers-vs-reality",
+    "round": 2,
+    "category": "Хто це закодував?",
+    "question": 4
+  },
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": [],
+    "note": "Текст запиту збігається з season3-streamers-vs-reality:R2:C2:Q2, але зображення й відповідь різні; це не повтор питання."
+  },
+  "payload": {
+    "value": 800,
+    "type": "imageReveal",
+    "image": "/media/SMOKERLOL_S3_R2_C2_800_HUNGER_GAMES_TEST.jpg",
+    "revealValues": [
+      800
+    ],
+    "q": "Яку відому назву зашифровано на зображенні?",
+    "a": "«Голодні ігри»."
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "season3-streamers-vs-reality:R2:C2:Q5",
+  "themeId": "cinema",
+  "category": "Кіно й телешоу: авторські поєднання",
+  "kind": "main",
+  "difficulty": 4,
+  "difficultyNote": "Потрібно впізнати обидві частини авторського поєднання.",
+  "approvedAt": "2026-12-02",
+  "status": "затверджено, ще не використано",
+  "source": "games/season3_streamers_vs_reality.json#/rounds/1/categories/1/questions/4",
+  "placement": {
+    "gameId": "season3-streamers-vs-reality",
+    "round": 2,
+    "category": "Хто це закодував?",
+    "question": 5
+  },
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 1000,
+    "type": "imageReveal",
+    "image": "/media/SMOKERLOL_S3_R2_C2_1000_MATRIX_MASTERCHEF_TEST_V3.jpg",
+    "revealValues": [
+      1000
+    ],
+    "q": "Перед вами кадр із телешоу, якого ніколи не існувало.\n\nЯк би називалося це шоу?",
+    "a": "«МастерШеф у Матриці»."
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "season3-streamers-vs-reality:R2:C4:Q2",
+  "themeId": "cinema",
+  "category": "Анімація та звукові ефекти",
+  "kind": "main",
+  "difficulty": 2,
+  "difficultyNote": "Знайомий комедійний прийом цензурування.",
+  "approvedAt": "2026-12-02",
+  "status": "затверджено, ще не використано",
+  "source": "games/season3_streamers_vs_reality.json#/rounds/1/categories/3/questions/1",
+  "placement": {
+    "gameId": "season3-streamers-vs-reality",
+    "round": 2,
+    "category": "За лаштунками хайпу",
+    "question": 2
+  },
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "factSources": [
+    "https://en.spongepedia.org/index.php?title=Sailor_Mouth_(Episode)"
+  ],
+  "payload": {
+    "value": 400,
+    "type": "audio",
+    "media": "/media/s3_r2_c4_400_spongebob_sailor_mouth.mp3",
+    "q": "У мультсеріалі «Губка Боб» цей звук використовували не зовсім за призначенням.\n\nЩо саме автори мультсеріалу приховували цим звуком?",
+    "a": "Матюки (нецензурну лексику)."
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "season3-streamers-vs-reality:R2:C4:Q3",
+  "themeId": "cinema",
+  "category": "Кінореквізит і числові факти",
+  "kind": "main",
+  "difficulty": 5,
+  "difficultyNote": "Точний маловідомий виробничий числовий факт; механіка найближчої відповіді збережена.",
+  "approvedAt": "2026-12-02",
+  "status": "затверджено, ще не використано",
+  "source": "games/season3_streamers_vs_reality.json#/rounds/1/categories/3/questions/2",
+  "placement": {
+    "gameId": "season3-streamers-vs-reality",
+    "round": 2,
+    "category": "За лаштунками хайпу",
+    "question": 3
+  },
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": [],
+    "note": "Відповідь 1600 пар підтверджена двома публікаціями 2003 року. В інших матеріалах трапляються 1800 або сукупні кількості вух і ступнів; початкову еталонну відповідь та формулювання гри збережено."
+  },
+  "factSources": [
+    "https://the.honoluluadvertiser.com/article/2003/Dec/17/il/il12a.html",
+    "https://www.irishexaminer.com/lifestyle/arid-30125038.html"
+  ],
+  "payload": {
+    "value": 600,
+    "type": "numericClosest",
+    "numericAnswer": 1600,
+    "unit": "пар",
+    "seconds": 30,
+    "q": "Під час створення трилогії «Володар перснів» найбільш волохатою проблемою костюмерів стали ноги гобітів. Для зйомок майстерня виготовила величезну кількість накладних ступнів.\n\nСкільки пар гобітських ступнів виготовили для трилогії?",
+    "a": "1600 пар."
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "season3-streamers-vs-reality:R2:C4:Q4",
+  "themeId": "cinema",
+  "category": "Історія створення кінореквізиту",
+  "kind": "main",
+  "difficulty": 4,
+  "difficultyNote": "Потрібно встановити зв’язок старого аксесуара з кінореквізитом.",
+  "approvedAt": "2026-12-02",
+  "status": "затверджено, ще не використано",
+  "source": "games/season3_streamers_vs_reality.json#/rounds/1/categories/3/questions/3",
+  "placement": {
+    "gameId": "season3-streamers-vs-reality",
+    "round": 2,
+    "category": "За лаштунками хайпу",
+    "question": 4
+  },
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "factSources": [
+    "https://www.starwars.com/news/roger-christian-on-forging-the-lightsaber-hans-blaster-and-more-from-star-wars-a-new-hope"
+  ],
+  "payload": {
+    "value": 800,
+    "type": "imageReveal",
+    "image": "/media/SMOKERLOL_S3_R2_C4_800_GRAFLEX.jpg",
+    "revealValues": [
+      800
+    ],
+    "q": "У 1970-х роках художник-постановник знайшов у магазині фототехніки цей старий аксесуар. Після невеликої модифікації він перетворився на один із найвідоміших предметів в історії кінематографа.\n\nЩо саме з нього виготовили?",
+    "a": "Світловий меч Люка Скайвокера із «Зоряних війн». Приймаємо також «світловий меч джедая»."
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "season3-streamers-vs-reality:R2:C5:Q3",
+  "themeId": "cinema",
+  "category": "Аніме: персонажі та артефакти",
+  "kind": "main",
+  "difficulty": 4,
+  "difficultyNote": "Потрібно впізнати персонажа за голосом і поведінкою.",
+  "approvedAt": "2026-12-02",
+  "status": "затверджено, ще не використано",
+  "source": "games/season3_streamers_vs_reality.json#/rounds/1/categories/4/questions/2",
+  "placement": {
+    "gameId": "season3-streamers-vs-reality",
+    "round": 2,
+    "category": "Сюрприз для стрімерів",
+    "question": 3
+  },
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 600,
+    "type": "audio",
+    "media": "/media/s3_r2_c5_600_soul_eater_excalibur.mp3",
+    "q": "Власник цього голосу настільки дратував оточення, що від його неймовірної сили добровільно відмовлялися навіть найамбітніші персонажі. Яку легендарну зброю він уособлює?",
+    "a": "Екскалібур (Excalibur)."
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "season3-streamers-vs-reality:R2:C5:Q4",
+  "themeId": "cinema",
+  "category": "Гаррі Поттер: сюжет екранізацій",
+  "kind": "main",
+  "difficulty": 4,
+  "difficultyNote": "Потрібна конкретна деталь фільму; не переносити відповідь на книжкову сцену.",
+  "approvedAt": "2026-12-02",
+  "status": "затверджено, ще не використано",
+  "source": "games/season3_streamers_vs_reality.json#/rounds/1/categories/4/questions/3",
+  "placement": {
+    "gameId": "season3-streamers-vs-reality",
+    "round": 2,
+    "category": "Сюрприз для стрімерів",
+    "question": 4
+  },
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": [],
+    "note": "Порівняно з kinohardkor:R1:C4:Q2: та сама сова, але інший факт. Відповідь стосується фільму «Смертельні реліквії — Частина 1»; у книжці Гаррі впізнають за Експеліармусом."
+  },
+  "payload": {
+    "value": 800,
+    "q": "У першій частині «Смертельних реліквій» шестеро добровольців набули зовнішності Гаррі Поттера, щоб заплутати смертежерів. Однак під час польоту вороги все-таки визначили, хто справжній Гаррі. Що, на думку самого Гаррі, його видало?",
+    "a": "Сова Гедвіґ, яка намагалася його захистити."
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "season3-streamers-vs-reality:final",
+  "themeId": "cinema",
+  "category": "Кінопремії: історія Оскара",
+  "kind": "final",
+  "difficulty": null,
+  "approvedAt": "2026-12-02",
+  "status": "затверджено, ще не використано",
+  "source": "games/season3_streamers_vs_reality.json#/final",
+  "placement": {
+    "gameId": "season3-streamers-vs-reality",
+    "round": "фінал",
+    "category": "Фінальне питання"
+  },
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "factSources": [
+    "https://www.oscars.org/oscars/statuette"
+  ],
+  "payload": {
+    "q": "Протягом трьох років у період Другої світової війни переможцям однієї престижної премії вручали пофарбовані гіпсові нагороди. Після війни власникам запропонували обміняти їх на повноцінні оригінали.\n\nПро яку премію йдеться?",
+    "a": "«Оскар»."
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+### Музика
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "season3-streamers-vs-reality:R1:C2:Q4",
+  "themeId": "music",
+  "category": "Євробачення та музичні меми",
+  "kind": "main",
+  "difficulty": 2,
+  "difficultyNote": "Впізнаваний виступ; запитується музичний конкурс.",
+  "approvedAt": "2026-12-02",
+  "status": "затверджено, ще не використано",
+  "source": "games/season3_streamers_vs_reality.json#/rounds/0/categories/1/questions/3",
+  "placement": {
+    "gameId": "season3-streamers-vs-reality",
+    "round": 1,
+    "category": "Увімкни, якщо впізнав",
+    "question": 4
+  },
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "factSources": [
+    "https://www.youtube.com/watch?v=pHXDMe6QV-U"
+  ],
+  "payload": {
+    "value": 400,
+    "type": "audio",
+    "media": "/media/s3_r1_c2_400_epic_sax_guy.mp3",
+    "q": "На якому міжнародному музичному конкурсі цей виступ став інтернет-сенсацією?",
+    "a": "Євробачення 2010."
+  },
+  "updatedAt": "2026-12-02",
+  "updateSource": "origin/main@9fcb0072ec8fd181327d91ae002309e24f4aef64"
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "season3-streamers-vs-reality:R1:C2:Q5",
+  "themeId": "music",
+  "category": "Попмузика: пісні та виконавці",
+  "kind": "main",
+  "difficulty": 2,
+  "difficultyNote": "Відомий хіт, але потрібно назвати і пісню, і виконавця; короткі етапи складніші.",
+  "approvedAt": "2026-12-02",
+  "status": "затверджено, ще не використано",
+  "source": "games/season3_streamers_vs_reality.json#/rounds/0/categories/1/questions/4",
+  "placement": {
+    "gameId": "season3-streamers-vs-reality",
+    "round": 1,
+    "category": "Увімкни, якщо впізнав",
+    "question": 5
+  },
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 500,
+    "type": "audioReveal",
+    "media": "/media/s3_r1_c2_500_the_weeknd_blinding_lights_reveal.mp3",
+    "revealValues": [
+      500,
+      400,
+      300,
+      200,
+      100
+    ],
+    "revealSeconds": [
+      2,
+      5,
+      10,
+      17,
+      "full"
+    ],
+    "q": "Прослухайте фрагменти й назвіть пісню та виконавця.",
+    "a": "«Blinding Lights» — The Weeknd."
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "season3-streamers-vs-reality:R2:C3:Q5",
+  "themeId": "music",
+  "category": "Музичні винаходи та караоке",
+  "kind": "main",
+  "difficulty": 4,
+  "difficultyNote": "Потрібно відновити винахід за формулюванням нагороди.",
+  "approvedAt": "2026-12-02",
+  "status": "затверджено, ще не використано",
+  "source": "games/season3_streamers_vs_reality.json#/rounds/1/categories/2/questions/4",
+  "placement": {
+    "gameId": "season3-streamers-vs-reality",
+    "round": 2,
+    "category": "Поза конкурсом",
+    "question": 5
+  },
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "factSources": [
+    "https://improbable.com/2009/09/14/karaokes-inventor-interviewed/"
+  ],
+  "payload": {
+    "value": 1000,
+    "q": "У 2004 році японський винахідник отримав Шнобелівську премію миру за створення розваги, яка, на думку організаторів премії, дала людям абсолютно новий спосіб навчитися терпіти одне одного.\n\nЩо він винайшов?",
+    "a": "Караоке."
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+### Ігри та технології
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "season3-streamers-vs-reality:R1:C1:Q1",
+  "themeId": "technology",
+  "category": "Історія відеоігор та Google",
+  "kind": "main",
+  "difficulty": 2,
+  "difficultyNote": "Потрібно пригадати конкретну акцію Google, не просто назву гри.",
+  "approvedAt": "2026-12-02",
+  "status": "затверджено, ще не використано",
+  "source": "games/season3_streamers_vs_reality.json#/rounds/0/categories/0/questions/0",
+  "placement": {
+    "gameId": "season3-streamers-vs-reality",
+    "round": 1,
+    "category": "Не за сценарієм",
+    "question": 1
+  },
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "factSources": [
+    "https://www.youtube.com/watch?v=4YMD6xELI_k"
+  ],
+  "payload": {
+    "value": 100,
+    "q": "У 2014 році Google влаштував першоквітневий жарт: користувачам запропонували шукати покемонів у звичайному сервісі. Згодом цей експеримент став одним із поштовхів до появи Pokémon GO. У якому сервісі Google тоді шукали покемонів?",
+    "a": "Google Maps (Google Карти)."
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "season3-streamers-vs-reality:R1:C1:Q2",
+  "themeId": "technology",
+  "category": "Історія розробки відеоігор",
+  "kind": "main",
+  "difficulty": 2,
+  "difficultyNote": "Відома гра з упізнаваним задумом, але потрібна історія її створення.",
+  "approvedAt": "2026-12-02",
+  "status": "затверджено, ще не використано",
+  "source": "games/season3_streamers_vs_reality.json#/rounds/0/categories/0/questions/1",
+  "placement": {
+    "gameId": "season3-streamers-vs-reality",
+    "round": 1,
+    "category": "Не за сценарієм",
+    "question": 2
+  },
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "factSources": [
+    "https://www.gamespot.com/articles/the-sims-livin-large-preview-part-3-will-wright-qanda/1100-2609362/"
+  ],
+  "payload": {
+    "value": 200,
+    "q": "Вілл Райт спочатку задумував гру про проєктування будинків. Віртуальні мешканці мали допомагати оцінювати, наскільки зручним вийшло житло. Але згодом саме життя цих персонажів стало головним. Яку знамениту гру так створили?",
+    "a": "The Sims."
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "season3-streamers-vs-reality:R1:C1:Q3",
+  "themeId": "technology",
+  "category": "Графіка ретроігор",
+  "kind": "main",
+  "difficulty": 3,
+  "difficultyNote": "Потрібно помітити повторне використання графіки.",
+  "approvedAt": "2026-12-02",
+  "status": "затверджено, ще не використано",
+  "source": "games/season3_streamers_vs_reality.json#/rounds/0/categories/0/questions/2",
+  "placement": {
+    "gameId": "season3-streamers-vs-reality",
+    "round": 1,
+    "category": "Не за сценарієм",
+    "question": 3
+  },
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 300,
+    "type": "imageReveal",
+    "image": "/media/SMOKERLOL_S3_Mario_300_800x600.jpg",
+    "revealValues": [
+      300
+    ],
+    "q": "Яку хитрість розробників приховано на цьому зображенні?",
+    "a": "У Super Mario Bros. хмари та кущі використовують однакову графіку, лише різні кольори."
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "season3-streamers-vs-reality:R1:C1:Q4",
+  "themeId": "technology",
+  "category": "Баги відеоігор",
+  "kind": "main",
+  "difficulty": 3,
+  "difficultyNote": "Потрібно знати конкретний баг GTA IV.",
+  "approvedAt": "2026-12-02",
+  "status": "затверджено, ще не використано",
+  "source": "games/season3_streamers_vs_reality.json#/rounds/0/categories/0/questions/3",
+  "placement": {
+    "gameId": "season3-streamers-vs-reality",
+    "round": 1,
+    "category": "Не за сценарієм",
+    "question": 4
+  },
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 400,
+    "q": "У GTA IV існував баг, який міг запустити автомобіль у повітря так, наче його вистрілили з гармати. Який звичайний предмет дитячого майданчика працював як катапульта?",
+    "a": "Гойдалка."
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "season3-streamers-vs-reality:R1:C1:Q5",
+  "themeId": "technology",
+  "category": "Механіки Minecraft",
+  "kind": "main",
+  "difficulty": 2,
+  "difficultyNote": "Поширена ігрова механіка; відео показує передумову.",
+  "approvedAt": "2026-12-02",
+  "status": "затверджено, ще не використано",
+  "source": "games/season3_streamers_vs_reality.json#/rounds/0/categories/0/questions/4",
+  "placement": {
+    "gameId": "season3-streamers-vs-reality",
+    "round": 1,
+    "category": "Не за сценарієм",
+    "question": 5
+  },
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 500,
+    "type": "video",
+    "media": "/media/s3_r1_c1_500_minecraft_villager_lightning_stop.mp4",
+    "pauseAt": 2,
+    "resumeOnAnswer": true,
+    "q": "Що станеться із цим селянином після удару блискавки?",
+    "a": "Він перетвориться на відьму."
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "season3-streamers-vs-reality:R1:C2:Q1",
+  "themeId": "technology",
+  "category": "Мобільні телефони та звукові бренди",
+  "kind": "main",
+  "difficulty": 1,
+  "difficultyNote": "Дуже впізнаваний звуковий бренд.",
+  "approvedAt": "2026-12-02",
+  "status": "затверджено, ще не використано",
+  "source": "games/season3_streamers_vs_reality.json#/rounds/0/categories/1/questions/0",
+  "placement": {
+    "gameId": "season3-streamers-vs-reality",
+    "round": 1,
+    "category": "Увімкни, якщо впізнав",
+    "question": 1
+  },
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": [],
+    "note": "Порівняно з back-to-2000s-test:R1:C1:Q1: там модель Nokia 3310, тут упізнавання мелодії бренду; факти різні."
+  },
+  "factSources": [
+    "https://blogs.windows.com/devices/2014/04/25/nokia-tune-just-ringtone/"
+  ],
+  "payload": {
+    "value": 100,
+    "type": "audio",
+    "media": "/media/s3_r1_c2_100_nokia_tune.mp3",
+    "q": "Телефони якого бренду прославили цю мелодію?",
+    "a": "Nokia."
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "season3-streamers-vs-reality:R1:C2:Q2",
+  "themeId": "technology",
+  "category": "Звуки відеоігор",
+  "kind": "main",
+  "difficulty": 1,
+  "difficultyNote": "Короткий культовий вигук із відомої серії.",
+  "approvedAt": "2026-12-02",
+  "status": "затверджено, ще не використано",
+  "source": "games/season3_streamers_vs_reality.json#/rounds/0/categories/1/questions/1",
+  "placement": {
+    "gameId": "season3-streamers-vs-reality",
+    "round": 1,
+    "category": "Увімкни, якщо впізнав",
+    "question": 2
+  },
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 200,
+    "type": "audio",
+    "media": "/media/s3_r1_c2_200_mortal_kombat_toasty.mp3",
+    "q": "У якій легендарній серії файтингів звучав цей вигук?",
+    "a": "Mortal Kombat."
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "season3-streamers-vs-reality:R1:C4:Q1",
+  "themeId": "technology",
+  "category": "Інженерні рішення та оптика",
+  "kind": "main",
+  "difficulty": 3,
+  "difficultyNote": "Запитується інженерний спосіб освітлення міста.",
+  "approvedAt": "2026-12-02",
+  "status": "затверджено, ще не використано",
+  "source": "games/season3_streamers_vs_reality.json#/rounds/0/categories/3/questions/0",
+  "placement": {
+    "gameId": "season3-streamers-vs-reality",
+    "round": 1,
+    "category": "Це не баг, це реальність",
+    "question": 1
+  },
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "factSources": [
+    "https://www.hydro.com/en/global/media/news/2013/in-rjukan-all-eyes-on-the-sun/"
+  ],
+  "payload": {
+    "value": 100,
+    "q": "Норвезьке місто Р'юкан узимку опиняється в тіні навколишніх гір. У 2013 році жителі вирішили повернути сонячне світло на центральну площу. Що для цього встановили високо на схилі гори?",
+    "a": "Три великі дзеркала, які спрямовують сонячне світло на площу."
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "season3-streamers-vs-reality:R1:C5:Q2",
+  "themeId": "technology",
+  "category": "Історія письмової техніки",
+  "kind": "main",
+  "difficulty": 2,
+  "difficultyNote": "Потрібно впізнати механічний пристрій за звуком.",
+  "approvedAt": "2026-12-02",
+  "status": "затверджено, ще не використано",
+  "source": "games/season3_streamers_vs_reality.json#/rounds/0/categories/4/questions/1",
+  "placement": {
+    "gameId": "season3-streamers-vs-reality",
+    "round": 1,
+    "category": "Питання від чемпіона",
+    "question": 2
+  },
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 200,
+    "type": "audio",
+    "media": "/media/s3_r1_c5_200_typewriter.mp3",
+    "q": "У мета-оповідях на кшталт Alan Wake або «Сяйва» Стівена Кінга цей звук символізує владу слова та одержимість текстом, який починає диктувати реальність. Який предмет видає цей звук?",
+    "a": "Друкарська машинка."
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "season3-streamers-vs-reality:R1:C5:Q3",
+  "themeId": "technology",
+  "category": "Світи та сюжети відеоігор",
+  "kind": "main",
+  "difficulty": 4,
+  "difficultyNote": "Потрібно знати функцію конкретного об’єкта у BioShock.",
+  "approvedAt": "2026-12-02",
+  "status": "затверджено, ще не використано",
+  "source": "games/season3_streamers_vs_reality.json#/rounds/0/categories/4/questions/2",
+  "placement": {
+    "gameId": "season3-streamers-vs-reality",
+    "round": 1,
+    "category": "Питання від чемпіона",
+    "question": 3
+  },
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": [],
+    "note": "Порівняно з back-to-2000s-test:R2:C4:Q3: спільні BioShock і Rapture, але там фраза контролю, тут функція маяка; різні факти."
+  },
+  "payload": {
+    "value": 300,
+    "type": "imageReveal",
+    "image": "/media/s3_r1_c5_300_lighthouse_rapture.jpg",
+    "revealValues": [
+      300
+    ],
+    "q": "У мультивсесвітах ігор та літератури маяк часто слугує точкою переходу або порогом між звичайним світом і замкнутою реальністю — зокрема на початку BioShock чи в сюжетних лініях Alan Wake. Яку головну функцію виконує цей об'єкт у сцені на екрані?",
+    "a": "Слугує входом / батискафним спуском до підводного міста Захоплення (Rapture) (або орієнтиром-порогом між світами)."
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "season3-streamers-vs-reality:R2:C1:Q4",
+  "themeId": "technology",
+  "category": "Побутова робототехніка",
+  "kind": "main",
+  "difficulty": 3,
+  "difficultyNote": "Неочевидне пояснення реального поліцейського виклику.",
+  "approvedAt": "2026-12-02",
+  "status": "затверджено, ще не використано",
+  "source": "games/season3_streamers_vs_reality.json#/rounds/1/categories/0/questions/3",
+  "placement": {
+    "gameId": "season3-streamers-vs-reality",
+    "round": 2,
+    "category": "Без права на респавн",
+    "question": 4
+  },
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "factSources": [
+    "https://www.wbur.org/npr/711819433/oregon-man-called-police-about-a-burglar-armed-officers-found-a-rogue-roomba"
+  ],
+  "payload": {
+    "value": 800,
+    "q": "У 2019 році в американському Орегоні люди викликали поліцію через підозрілого незнайомця, який нібито зачинився у ванній. Правоохоронці оточили приміщення, наказували зловмиснику здатися й нарешті увірвалися всередину зі зброєю.\n\nКого вони там насправді знайшли?",
+    "a": "Робот-пилосос Roomba, який застряг у ванній."
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "season3-streamers-vs-reality:R2:C4:Q1",
+  "themeId": "technology",
+  "category": "Браузерні ігри та їхнє походження",
+  "kind": "main",
+  "difficulty": 1,
+  "difficultyNote": "Відомий персонаж, прямо підказаний доісторичними часами.",
+  "approvedAt": "2026-12-02",
+  "status": "затверджено, ще не використано",
+  "source": "games/season3_streamers_vs_reality.json#/rounds/1/categories/3/questions/0",
+  "placement": {
+    "gameId": "season3-streamers-vs-reality",
+    "round": 2,
+    "category": "За лаштунками хайпу",
+    "question": 1
+  },
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "factSources": [
+    "https://blog.google/products-and-platforms/products/chrome/chrome-dino/"
+  ],
+  "payload": {
+    "value": 200,
+    "q": "Розробники Google вирішили, що життя без інтернету нагадує повернення в доісторичні часи. Саме цей жарт став основою для створення маленької відеогри.\n\nХто став головним героєм цієї гри?",
+    "a": "Динозавр із браузера Google Chrome."
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "season3-streamers-vs-reality:R2:C5:Q1",
+  "themeId": "technology",
+  "category": "Механіки Valorant",
+  "kind": "main",
+  "difficulty": 2,
+  "difficultyNote": "Відома властивість агента з додатковою підказкою в імені.",
+  "approvedAt": "2026-12-02",
+  "status": "затверджено, ще не використано",
+  "source": "games/season3_streamers_vs_reality.json#/rounds/1/categories/4/questions/0",
+  "placement": {
+    "gameId": "season3-streamers-vs-reality",
+    "round": 2,
+    "category": "Сюрприз для стрімерів",
+    "question": 1
+  },
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "factSources": [
+    "https://playvalorant.com/en-gb/news/dev/agent-origins-phoenix/"
+  ],
+  "payload": {
+    "value": 200,
+    "q": "У Valorant є агент, для якого стояти посеред власного вогню не лише безпечно, а й корисно для здоров'я. Його ім'я також пов'язане з міфологією. Як звати цього агента?",
+    "a": "Phoenix (Фенікс)."
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "season3-streamers-vs-reality:R2:C5:Q2",
+  "themeId": "technology",
+  "category": "Виживання у Project Zomboid",
+  "kind": "main",
+  "difficulty": 3,
+  "difficultyNote": "Потрібно знати механіку залишкової води після відключення.",
+  "approvedAt": "2026-12-02",
+  "status": "затверджено, ще не використано",
+  "source": "games/season3_streamers_vs_reality.json#/rounds/1/categories/4/questions/1",
+  "placement": {
+    "gameId": "season3-streamers-vs-reality",
+    "round": 2,
+    "category": "Сюрприз для стрімерів",
+    "question": 2
+  },
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 400,
+    "type": "imageReveal",
+    "image": "/media/SMOKERLOL_S3_R2_C5_400_ZOMBOID_TOILET.jpg",
+    "revealValues": [
+      400
+    ],
+    "q": "Після відключення комунальних послуг цей предмет стає особливо цінним для гравців Project Zomboid. Для чого його використовують досвідчені гравці?",
+    "a": "Як джерело питної води (унітаз)."
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "season3-streamers-vs-reality:R2:C5:Q5",
+  "themeId": "technology",
+  "category": "Hollow Knight: персонажі та історія світу",
+  "kind": "main",
+  "difficulty": 5,
+  "difficultyNote": "Потрібно знати малопоширену деталь світу й конкретного персонажа.",
+  "approvedAt": "2026-12-02",
+  "status": "затверджено, ще не використано",
+  "source": "games/season3_streamers_vs_reality.json#/rounds/1/categories/4/questions/4",
+  "placement": {
+    "gameId": "season3-streamers-vs-reality",
+    "round": 2,
+    "category": "Сюрприз для стрімерів",
+    "question": 5,
+    "special": "cat"
+  },
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "factSources": [
+    "https://hollowknight.wiki/w/Dung_Defender"
+  ],
+  "payload": {
+    "value": 1000,
+    "q": "Огрім, один із п'яти великих лицарів Галлоунесту, навіть після падіння королівства продовжував зберігати пам'ять про своїх товаришів, створюючи їхні статуї. З якого незвичайного матеріалу він їх виготовив?",
+    "a": "Із гною."
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+### Наука та природа
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "season3-streamers-vs-reality:R1:C4:Q2",
+  "themeId": "science",
+  "category": "Тварини та їхня поведінка",
+  "kind": "main",
+  "difficulty": 2,
+  "difficultyNote": "Гребля та перегризений матеріал дають виразну підказку.",
+  "approvedAt": "2026-12-02",
+  "status": "затверджено, ще не використано",
+  "source": "games/season3_streamers_vs_reality.json#/rounds/0/categories/3/questions/1",
+  "placement": {
+    "gameId": "season3-streamers-vs-reality",
+    "round": 1,
+    "category": "Це не баг, це реальність",
+    "question": 2
+  },
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "factSources": [
+    "https://www.abc.net.au/news/2021-04-27/canada-beaver-tumbler-ridge-no-internet-mobile-services/100097708"
+  ],
+  "payload": {
+    "value": 200,
+    "q": "У 2021 році майже 900 мешканців канадського Тамблер-Рідж залишилися без інтернету. Працівники знайшли перегризений оптоволоконний кабель, частини якого використали для будівництва греблі. Хто влаштував цей збій?",
+    "a": "Бобер."
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "season3-streamers-vs-reality:R1:C4:Q3",
+  "themeId": "science",
+  "category": "Гриби та природні явища",
+  "kind": "main",
+  "difficulty": 4,
+  "difficultyNote": "Потрібно назвати конкретний організм, а не просто розпізнати лід.",
+  "approvedAt": "2026-12-02",
+  "status": "затверджено, ще не використано",
+  "source": "games/season3_streamers_vs_reality.json#/rounds/0/categories/3/questions/2",
+  "placement": {
+    "gameId": "season3-streamers-vs-reality",
+    "round": 1,
+    "category": "Це не баг, це реальність",
+    "question": 3
+  },
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "factSources": [
+    "https://bg.copernicus.org/preprints/12/5293/2015/bgd-12-5293-2015-AR1.pdf"
+  ],
+  "payload": {
+    "value": 300,
+    "type": "imageReveal",
+    "image": "/media/s3_r1_c4_300_hair_ice.jpg",
+    "revealValues": [
+      300
+    ],
+    "q": "Перед вами незвичайне «крижане волосся» — тонкі білі крижані нитки на мертвій деревині. Який живий організм допомагає цьому природному явищу виникати?",
+    "a": "Гриб Exidiopsis effusa."
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "season3-streamers-vs-reality:R1:C4:Q5",
+  "themeId": "science",
+  "category": "Зоологія: морські безхребетні",
+  "kind": "main",
+  "difficulty": 1,
+  "difficultyNote": "Вісім рук та море прямо вказують на тварину.",
+  "approvedAt": "2026-12-02",
+  "status": "затверджено, ще не використано",
+  "source": "games/season3_streamers_vs_reality.json#/rounds/0/categories/3/questions/4",
+  "placement": {
+    "gameId": "season3-streamers-vs-reality",
+    "round": 1,
+    "category": "Це не баг, це реальність",
+    "question": 5
+  },
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": [],
+    "note": "Порівняно з general-knowledge:AUD2:Q3: там кількість сердець, тут упізнавання тварини; різні факти."
+  },
+  "payload": {
+    "value": 500,
+    "type": "emoji",
+    "emoji": "🌊 8️⃣ 🦾 🧠 🥊",
+    "q": "Яку істоту зашифровано цими емоджі?",
+    "a": "Восьминіг."
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "season3-streamers-vs-reality:R2:C1:Q2",
+  "themeId": "science",
+  "category": "Астрономія та геомагнетизм",
+  "kind": "main",
+  "difficulty": 4,
+  "difficultyNote": "Потрібно пов’язати геомагнітну бурю з наведеним струмом.",
+  "approvedAt": "2026-12-02",
+  "status": "затверджено, ще не використано",
+  "source": "games/season3_streamers_vs_reality.json#/rounds/1/categories/0/questions/1",
+  "placement": {
+    "gameId": "season3-streamers-vs-reality",
+    "round": 2,
+    "category": "Без права на респавн",
+    "question": 2
+  },
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "factSources": [
+    "https://spaceweather.gc.ca/tech/se-chr-en.php"
+  ],
+  "payload": {
+    "value": 400,
+    "q": "У 1859 році телеграфісти в Бостоні зіткнулися з неймовірним явищем. Під час потужних магнітних збурень вони від'єднали батареї, але деякий час все одно могли передавати повідомлення по дротах.\n\nЯке природне явище фактично забезпечило їх електричним струмом?",
+    "a": "Потужна сонячна / геомагнітна буря, подія Керрінгтона 1859 року."
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "season3-streamers-vs-reality:R2:C1:Q5",
+  "themeId": "science",
+  "category": "Поведінка тварин та властивості речовин",
+  "kind": "main",
+  "difficulty": 2,
+  "difficultyNote": "Знайомий ефект розчинення цукру та підказка у відео.",
+  "approvedAt": "2026-12-02",
+  "status": "затверджено, ще не використано",
+  "source": "games/season3_streamers_vs_reality.json#/rounds/1/categories/0/questions/4",
+  "placement": {
+    "gameId": "season3-streamers-vs-reality",
+    "round": 2,
+    "category": "Без права на респавн",
+    "question": 5
+  },
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 1000,
+    "type": "video",
+    "media": "/media/s3_r2_c1_1000_raccoon_cotton_candy_stop.mp4",
+    "pauseAt": 5,
+    "resumeOnAnswer": true,
+    "q": "Перед вами єнот, який отримав незвичайний смаколик.\n\nЩо станеться в наступні кілька секунд?",
+    "a": "Єнот опустить солодку вату у воду, і вона розчиниться."
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+### Історія та географія
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "season3-streamers-vs-reality:R1:C3:Q4",
+  "themeId": "world",
+  "category": "Географія: полюси та напрямки",
+  "kind": "main",
+  "difficulty": 3,
+  "difficultyNote": "Перевіряється географічний факт про напрямки на полюсі.",
+  "approvedAt": "2026-12-02",
+  "status": "затверджено, ще не використано",
+  "source": "games/season3_streamers_vs_reality.json#/rounds/0/categories/2/questions/3",
+  "placement": {
+    "gameId": "season3-streamers-vs-reality",
+    "round": 1,
+    "category": "Чат, остання відповідь?",
+    "question": 4
+  },
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 400,
+    "q": "Дослідник побудував маленький будинок із вікнами на всіх чотирьох стінах. Та хоч у яке вікно він дивився, перед ним завжди був тільки південь. Де розташований цей будинок?",
+    "a": "На Північному полюсі: будь-який напрямок по земній поверхні веде на південь."
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "season3-streamers-vs-reality:R1:C4:Q4",
+  "themeId": "world",
+  "category": "Незвичайні історичні події",
+  "kind": "main",
+  "difficulty": 3,
+  "difficultyNote": "Конкретна історична подія з неочевидним способом утилізації.",
+  "approvedAt": "2026-12-02",
+  "status": "затверджено, ще не використано",
+  "source": "games/season3_streamers_vs_reality.json#/rounds/0/categories/3/questions/3",
+  "placement": {
+    "gameId": "season3-streamers-vs-reality",
+    "round": 1,
+    "category": "Це не баг, це реальність",
+    "question": 4,
+    "special": "va_bank"
+  },
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "factSources": [
+    "https://www.oregonencyclopedia.org/articles/florence_whale_explosion/"
+  ],
+  "payload": {
+    "value": 400,
+    "q": "У 1970 році на узбережжі Орегону влада зіткнулася з величезною тушею мертвого кита. Спроба прибрати її перетворилася на справжній хаос. Яким способом чиновники вирішили позбутися туші?",
+    "a": "Підірвали динамітом."
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "season3-streamers-vs-reality:R2:C1:Q1",
+  "themeId": "world",
+  "category": "Історія рятувальних операцій",
+  "kind": "main",
+  "difficulty": 2,
+  "difficultyNote": "Тривала темрява дозволяє логічно вивести потребу в окулярах.",
+  "approvedAt": "2026-12-02",
+  "status": "затверджено, ще не використано",
+  "source": "games/season3_streamers_vs_reality.json#/rounds/1/categories/0/questions/0",
+  "placement": {
+    "gameId": "season3-streamers-vs-reality",
+    "round": 2,
+    "category": "Без права на респавн",
+    "question": 1
+  },
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "factSources": [
+    "https://www.nasa.gov/history/history-publications-and-resources/oral-histories/chilean-miners-rescue/",
+    "https://transcripts.cnn.com/show/cnr/date/2010-10-13/segment/06"
+  ],
+  "payload": {
+    "value": 200,
+    "q": "У 2010 році 33 чилійські шахтарі провели 69 днів під землею після обвалу шахти. Коли рятувальники почали піднімати їх на поверхню, кожному дали один звичайний аксесуар, який захищав від незвичної для них небезпеки.\n\nЩо саме їм видали?",
+    "a": "Сонцезахисні окуляри."
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "season3-streamers-vs-reality:R2:C1:Q3",
+  "themeId": "world",
+  "category": "Незвичайні події в Італії",
+  "kind": "main",
+  "difficulty": 4,
+  "difficultyNote": "Після синхронізації main прибрано підказку про виноробню; потрібно пригадати конкретний випадок.",
+  "approvedAt": "2026-12-02",
+  "status": "затверджено, ще не використано",
+  "source": "games/season3_streamers_vs_reality.json#/rounds/1/categories/0/questions/2",
+  "placement": {
+    "gameId": "season3-streamers-vs-reality",
+    "round": 2,
+    "category": "Без права на респавн",
+    "question": 3
+  },
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "factSources": [
+    "https://cadenaser.com/ser/2020/03/06/gastro/1583508861_111143.html"
+  ],
+  "payload": {
+    "value": 600,
+    "type": "imageReveal",
+    "image": "/media/s3_r2_c1_600_wine_tap.jpg",
+    "revealValues": [
+      600
+    ],
+    "q": "У березні 2020 року через технічну несправність у невеликому італійському містечку мешканці кількох будинків отримали несподіваний сюрприз.\n\nЩо замість води почало текти з їхніх кранів?",
+    "a": "Червоне вино — ламбруско."
+  },
+  "updatedAt": "2026-12-02",
+  "updateSource": "origin/main@9fcb0072ec8fd181327d91ae002309e24f4aef64"
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+### Культура, спорт і суспільство
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "season3-streamers-vs-reality:R1:C5:Q1",
+  "themeId": "culture",
+  "category": "Література: Рей Бредбері",
+  "kind": "main",
+  "difficulty": 1,
+  "difficultyNote": "Основний мотив відомого роману.",
+  "approvedAt": "2026-12-02",
+  "status": "затверджено, ще не використано",
+  "source": "games/season3_streamers_vs_reality.json#/rounds/0/categories/4/questions/0",
+  "placement": {
+    "gameId": "season3-streamers-vs-reality",
+    "round": 1,
+    "category": "Питання від чемпіона",
+    "question": 1,
+    "special": "cat"
+  },
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 100,
+    "q": "У романі Рея Бредбері «451° за Фаренгейтом» пожежники не гасять пожежі. Навпаки, вони навмисно влаштовують їх, виконуючи накази влади. Що саме вони спалюють?",
+    "a": "Книжки."
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "season3-streamers-vs-reality:R1:C5:Q4",
+  "themeId": "culture",
+  "category": "Література: міфи Ктулху",
+  "kind": "main",
+  "difficulty": 3,
+  "difficultyNote": "Поєднання двох відомих всесвітів допомагає назвати місто.",
+  "approvedAt": "2026-12-02",
+  "status": "затверджено, ще не використано",
+  "source": "games/season3_streamers_vs_reality.json#/rounds/0/categories/4/questions/3",
+  "placement": {
+    "gameId": "season3-streamers-vs-reality",
+    "round": 1,
+    "category": "Питання від чемпіона",
+    "question": 4
+  },
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 400,
+    "q": "У творах Говарда Лавкрафта в цьому вигаданому містечку штату Массачусетс розташований Міскатонікський університет. Назва містечка також знайома фанатам Бетмена, адже її використовують у назві відомої психіатричної лікарні в Ґотемі. Назвіть містечко Лавкрафта.",
+    "a": "Аркем (Arkham)."
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "season3-streamers-vs-reality:R1:C5:Q5",
+  "themeId": "culture",
+  "category": "Скандинавська міфологія",
+  "kind": "main",
+  "difficulty": 4,
+  "difficultyNote": "Потрібно пригадати обидва власні імені.",
+  "approvedAt": "2026-12-02",
+  "status": "затверджено, ще не використано",
+  "source": "games/season3_streamers_vs_reality.json#/rounds/0/categories/4/questions/4",
+  "placement": {
+    "gameId": "season3-streamers-vs-reality",
+    "round": 1,
+    "category": "Питання від чемпіона",
+    "question": 5
+  },
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 500,
+    "answerImage": "/media/s3_r1_c5_500_odin_ravens_reveal.jpg.jpeg",
+    "q": "У скандинавській міфології верховний бог Одін мав двох воронів, які облітали світ і приносили йому відомості. Імена цих птахів традиційно пов'язують із поняттями «думка» та «пам'ять». Назвіть обох воронів.",
+    "a": "Хуґін і Мунін."
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "season3-streamers-vs-reality:R2:C2:Q2",
+  "themeId": "culture",
+  "category": "Українська література",
+  "kind": "main",
+  "difficulty": 2,
+  "difficultyNote": "Потрібно скласти назву відомого твору з візуальних підказок.",
+  "approvedAt": "2026-12-02",
+  "status": "затверджено, ще не використано",
+  "source": "games/season3_streamers_vs_reality.json#/rounds/1/categories/1/questions/1",
+  "placement": {
+    "gameId": "season3-streamers-vs-reality",
+    "round": 2,
+    "category": "Хто це закодував?",
+    "question": 2
+  },
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": [],
+    "note": "Текст запиту збігається з season3-streamers-vs-reality:R2:C2:Q4, але зображення й відповідь різні; це не повтор питання."
+  },
+  "payload": {
+    "value": 400,
+    "type": "imageReveal",
+    "image": "/media/SMOKERLOL_S3_R2_C2_400_LISOVA_PISNYA.jpg",
+    "revealValues": [
+      400
+    ],
+    "q": "Яку відому назву зашифровано на зображенні?",
+    "a": "«Лісова пісня»."
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "season3-streamers-vs-reality:R2:C3:Q1",
+  "themeId": "culture",
+  "category": "Незвичайні змагання",
+  "kind": "main",
+  "difficulty": 2,
+  "difficultyNote": "Заборони та пульс дають достатньо підказок до задуму.",
+  "approvedAt": "2026-12-02",
+  "status": "затверджено, ще не використано",
+  "source": "games/season3_streamers_vs_reality.json#/rounds/1/categories/2/questions/0",
+  "placement": {
+    "gameId": "season3-streamers-vs-reality",
+    "round": 2,
+    "category": "Поза конкурсом",
+    "question": 1
+  },
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "factSources": [
+    "https://world.seoul.go.kr/ever-so-competitive-2025-hangang-space-out-competition/"
+  ],
+  "payload": {
+    "value": 200,
+    "q": "У Південній Кореї проводять змагання, на яких учасника можуть дискваліфікувати за розмову, сміх, користування телефоном або навіть за те, що він заснув. Судді регулярно вимірюють пульс конкурсантів.\n\nУ чому змагаються учасники?",
+    "a": "Хто краще нічого не робить."
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "season3-streamers-vs-reality:R2:C3:Q2",
+  "themeId": "culture",
+  "category": "Мистецтво та аукціони",
+  "kind": "main",
+  "difficulty": 3,
+  "difficultyNote": "Потрібно знати незвичайний спосіб вирішення реальної угоди.",
+  "approvedAt": "2026-12-02",
+  "status": "затверджено, ще не використано",
+  "source": "games/season3_streamers_vs_reality.json#/rounds/1/categories/2/questions/1",
+  "placement": {
+    "gameId": "season3-streamers-vs-reality",
+    "round": 2,
+    "category": "Поза конкурсом",
+    "question": 2
+  },
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "factSources": [
+    "https://www.abc.net.au/news/2005-04-30/scissors-paper-rock-pays-off-for-christies/1560806"
+  ],
+  "payload": {
+    "value": 400,
+    "q": "У 2005 році дві всесвітньо відомі аукціонні компанії боролися за право продати колекцію картин вартістю понад 20 мільйонів доларів. Власник колекції запропонував незвичайний спосіб визначити переможця.\n\nПредставники однієї з компаній навіть звернулися за стратегічною порадою до дітей.\n\nЯким способом вирішили долю багатомільйонної угоди?",
+    "a": "Зіграли в «Камінь, ножиці, папір»."
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "season3-streamers-vs-reality:R2:C3:Q3",
+  "themeId": "culture",
+  "category": "Незвичайні змагання",
+  "kind": "main",
+  "difficulty": 3,
+  "difficultyNote": "Потрібно знати, кого виманюють вібрацією на змаганні.",
+  "approvedAt": "2026-12-02",
+  "status": "затверджено, ще не використано",
+  "source": "games/season3_streamers_vs_reality.json#/rounds/1/categories/2/questions/2",
+  "placement": {
+    "gameId": "season3-streamers-vs-reality",
+    "round": 2,
+    "category": "Поза конкурсом",
+    "question": 3
+  },
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "factSources": [
+    "https://www.worldalternativegames.com/World_Alternative_Games_2018_Events_Brochure.pdf"
+  ],
+  "payload": {
+    "value": 600,
+    "type": "imageReveal",
+    "image": "/media/SMOKERLOL_S3_R2_C3_600_WORM_CHARMING.jpg",
+    "revealValues": [
+      600
+    ],
+    "q": "Перед вами учасник справжнього чемпіонату світу в Англії. Він грає на музичному інструменті просто посеред поля, але журі зовсім не оцінює його музичні здібності.\n\nКого він намагається виманити із землі?",
+    "a": "Дощових черв’яків."
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "season3-streamers-vs-reality:R2:C3:Q4",
+  "themeId": "culture",
+  "category": "Незвичайні конкурси та суспільство",
+  "kind": "main",
+  "difficulty": 3,
+  "difficultyNote": "Потрібно поєднати країну, конкурс і специфічний скандал.",
+  "approvedAt": "2026-12-02",
+  "status": "затверджено, ще не використано",
+  "source": "games/season3_streamers_vs_reality.json#/rounds/1/categories/2/questions/3",
+  "placement": {
+    "gameId": "season3-streamers-vs-reality",
+    "round": 2,
+    "category": "Поза конкурсом",
+    "question": 4,
+    "special": "duel"
+  },
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "factSources": [
+    "https://www.abc.net.au/news/2021-12-09/camel-beauty-pageant-disqualified-over-botox-injections/100685840"
+  ],
+  "payload": {
+    "value": 800,
+    "q": "У 2021 році на одному з найбільших конкурсів краси в Саудівській Аравії вибухнув скандал. Понад 40 конкурсантів дискваліфікували через ботокс та інші косметичні процедури.\n\nНайцікавіше, що самі конкурсанти навряд чи давали згоду на ці процедури.\n\nХто брав участь у цьому конкурсі краси?",
+    "a": "Верблюди."
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "season3-streamers-vs-reality:R2:C4:Q5",
+  "themeId": "culture",
+  "category": "Телебачення та імпровізація",
+  "kind": "main",
+  "difficulty": 3,
+  "difficultyNote": "Потрібно передбачити конкретне продовження події у відео.",
+  "approvedAt": "2026-12-02",
+  "status": "затверджено, ще не використано",
+  "source": "games/season3_streamers_vs_reality.json#/rounds/1/categories/3/questions/4",
+  "placement": {
+    "gameId": "season3-streamers-vs-reality",
+    "round": 2,
+    "category": "За лаштунками хайпу",
+    "question": 5
+  },
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 1000,
+    "type": "video",
+    "media": "/media/s3_r2_c4_1000_weather_glitch_stop.mp4",
+    "pauseAt": 9,
+    "resumeOnAnswer": true,
+    "q": "Під час прямого ефіру прогнозу погоди стався технічний збій. Як ведуча відреагує на те, що відбувається?",
+    "a": "Почне імпровізувати, жартувати та взаємодіяти зі своїми екранними копіями, перетворивши технічний збій на справжнє шоу."
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "season3-streamers-vs-reality:first-turn",
+  "themeId": "culture",
+  "category": "Світові рекорди",
+  "kind": "firstTurn",
+  "difficulty": null,
+  "approvedAt": "2026-12-02",
+  "status": "затверджено, ще не використано",
+  "source": "games/season3_streamers_vs_reality.json#/firstTurnQuiz",
+  "placement": {
+    "gameId": "season3-streamers-vs-reality",
+    "round": "стартове",
+    "category": "Розіграш першого ходу"
+  },
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "factSources": [
+    "https://www.guinnessworldrecords.com/news/charity/2019/3/dad-puts-on-260-t-shirts-after-son-asks-him-if-he-can-set-a-record-563926"
+  ],
+  "payload": {
+    "title": "Розіграш першого ходу",
+    "question": "У 2019 році канадець Тед Гастінгс встановив світовий рекорд, одягнувши на себе одночасно неймовірну кількість футболок. Скільки футболок він зміг одягнути?",
+    "answer": 260,
+    "unit": "футболок"
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+### Логіка та числа
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "season3-streamers-vs-reality:R1:C3:Q1",
+  "themeId": "logic",
+  "category": "Числа й округлення",
+  "kind": "main",
+  "difficulty": 1,
+  "difficultyNote": "Достатньо зрозуміти різницю між точним і показаним часом.",
+  "approvedAt": "2026-12-02",
+  "status": "затверджено, ще не використано",
+  "source": "games/season3_streamers_vs_reality.json#/rounds/0/categories/2/questions/0",
+  "placement": {
+    "gameId": "season3-streamers-vs-reality",
+    "round": 1,
+    "category": "Чат, остання відповідь?",
+    "question": 1
+  },
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": [],
+    "note": "0,16 с та 0,24 с при округленні до десятих обидва дають 0,2 с."
+  },
+  "payload": {
+    "value": 100,
+    "q": "На турнірі два гравці натиснули BUZZ. На табло біля обох висвітилося 0,2 секунди. Але суддя безпомилково визначив, хто натиснув раніше. Як це можливо?",
+    "a": "Табло округлює час до десятих секунди, а система фіксує його точніше. Наприклад, 0,16 с і 0,24 с обидва відобразяться як 0,2 с."
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "season3-streamers-vs-reality:R1:C3:Q2",
+  "themeId": "logic",
+  "category": "Арифметика та суми",
+  "kind": "main",
+  "difficulty": 1,
+  "difficultyNote": "Одна дія після обчислення суми цифр 0–9.",
+  "approvedAt": "2026-12-02",
+  "status": "затверджено, ще не використано",
+  "source": "games/season3_streamers_vs_reality.json#/rounds/0/categories/2/questions/1",
+  "placement": {
+    "gameId": "season3-streamers-vs-reality",
+    "round": 1,
+    "category": "Чат, остання відповідь?",
+    "question": 2
+  },
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": [],
+    "note": "Сума цифр 0–9 дорівнює 45; 45 − 42 = 3."
+  },
+  "payload": {
+    "value": 200,
+    "q": "Ведучий виклав у ряд десять карток із цифрами від 0 до 9, кожну рівно один раз. Потім непомітно прибрав одну картку. Сума чисел на дев'яти картках, що залишилися, дорівнює 42. Яку цифру прибрали?",
+    "a": "3 (сума цифр 0–9 дорівнює 45; 45 − 42 = 3)."
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "season3-streamers-vs-reality:R1:C3:Q3",
+  "themeId": "logic",
+  "category": "Латеральне мислення",
+  "kind": "main",
+  "difficulty": 2,
+  "difficultyNote": "Потрібно відмовитися від припущення про читання очима.",
+  "approvedAt": "2026-12-02",
+  "status": "затверджено, ще не використано",
+  "source": "games/season3_streamers_vs_reality.json#/rounds/0/categories/2/questions/2",
+  "placement": {
+    "gameId": "season3-streamers-vs-reality",
+    "round": 1,
+    "category": "Чат, остання відповідь?",
+    "question": 3,
+    "special": "duel"
+  },
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 300,
+    "type": "emoji",
+    "emoji": "🌑 💡🚫 📖 ☝️",
+    "q": "У студії повністю зникло світло. Один глядач продовжив читати паперову книжку. Ні телефона, ні ліхтарика, ні свічки в нього не було. Як він міг читати в повній темряві?",
+    "a": "Книжка була надрукована шрифтом Брайля, її можна читати пальцями."
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "season3-streamers-vs-reality:R1:C3:Q5",
+  "themeId": "logic",
+  "category": "Статистика та когнітивні помилки",
+  "kind": "main",
+  "difficulty": 4,
+  "difficultyNote": "Потрібно пояснити зміщення вибірки та наслідок для бронювання.",
+  "approvedAt": "2026-12-02",
+  "status": "затверджено, ще не використано",
+  "source": "games/season3_streamers_vs_reality.json#/rounds/0/categories/2/questions/4",
+  "placement": {
+    "gameId": "season3-streamers-vs-reality",
+    "round": 1,
+    "category": "Чат, остання відповідь?",
+    "question": 5
+  },
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 500,
+    "q": "Під час Другої світової війни інженери вивчали пробоїни на літаках, які повернулися з бойових завдань. Статистик Авраам Вальд запропонував посилювати броню не там, де пробоїн було найбільше. Які ділянки він радив захищати і чому?",
+    "a": "Місця, де на літаках, що повернулися, пробоїн було мало або не було: влучання туди часто не дозволяли літаку повернутися. Це помилка вижившого."
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "season3-streamers-vs-reality:R2:C2:Q3",
+  "themeId": "logic",
+  "category": "Мовні ігри та словотвір",
+  "kind": "main",
+  "difficulty": 3,
+  "difficultyNote": "Потрібно знайти накладання спільних літер у двох словах.",
+  "approvedAt": "2026-12-02",
+  "status": "затверджено, ще не використано",
+  "source": "games/season3_streamers_vs_reality.json#/rounds/1/categories/1/questions/2",
+  "placement": {
+    "gameId": "season3-streamers-vs-reality",
+    "round": 2,
+    "category": "Хто це закодував?",
+    "question": 3
+  },
+  "similarity": {
+    "result": "схоже",
+    "matches": [
+      "season2-grand-final:R2:C5:Q1",
+      "season2-grand-final:R2:C5:Q2",
+      "season2-grand-final:R2:C5:Q5"
+    ],
+    "note": "Спільний задум авторського словотвору «тварина + професія/заняття»: Мавпапараці, Крокодилер, Кобраузер. Тут інший персонаж, зображення та відповідь «Ламасажист»; це схожий задум, а не точний повтор."
+  },
+  "payload": {
+    "value": 600,
+    "type": "imageReveal",
+    "image": "/media/SMOKERLOL_S3_R2_C2_600_LAMASAZHYST.jpg",
+    "revealValues": [
+      600
+    ],
+    "q": "Поєднайте назву тварини та її професію в одне слово так, щоб жодна літера не загубилася.",
+    "a": "Ламасажист"
+  },
+  "updatedAt": "2026-12-02",
+  "updateSource": "origin/main@9fcb0072ec8fd181327d91ae002309e24f4aef64"
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+
+### Перенесення гри сезону 3 — 02.12.2026
+
+Власник прямо доручив розподілити поточні питання гри за темами й записати їх до банку 02.12.2026; пізніше попросив підтягнути всі останні зміни цієї гри з main. Повні payload відповідають поточній грі. Статус проведення всієї гри не підтверджений, тому записи позначено «затверджено, ще не використано». Рівні призначено за змістовою складністю, початкові ціни збережено. [Розподіл і перевірки](audits/season3-bank-2026-12-02/distribution.md).
+
+### Ігри та технології
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "season3-streamers-vs-reality:AUD1:Q1",
+  "themeId": "technology",
+  "category": "Історія створення Minecraft",
+  "kind": "audience",
+  "difficulty": null,
+  "approvedAt": "2026-12-02",
+  "status": "затверджено, ще не використано",
+  "source": "games/season3_streamers_vs_reality.json#/audienceRounds/0/questions/0",
+  "placement": {
+    "gameId": "season3-streamers-vs-reality",
+    "round": "глядацький 1",
+    "category": "Розробники, ви серйозно?",
+    "question": 1,
+    "seconds": 30
+  },
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "factSources": [
+    "https://www.minecraft.net/en-us/article/meet-creeper"
+  ],
+  "payload": {
+    "q": "Один із найвідоміших монстрів Minecraft з'явився через помилку розробника під час створення тривимірної моделі звичайної домашньої тварини. Так народився Кріпер.\n\nМодель якої тварини намагався створити розробник?",
+    "options": [
+      "Корови",
+      "Курки",
+      "Свині",
+      "Вівці"
+    ],
+    "correct": 2
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "season3-streamers-vs-reality:AUD1:Q2",
+  "themeId": "technology",
+  "category": "Історія розробки аркадних ігор",
+  "kind": "audience",
+  "difficulty": null,
+  "approvedAt": "2026-12-02",
+  "status": "затверджено, ще не використано",
+  "source": "games/season3_streamers_vs_reality.json#/audienceRounds/0/questions/1",
+  "placement": {
+    "gameId": "season3-streamers-vs-reality",
+    "round": "глядацький 1",
+    "category": "Розробники, ви серйозно?",
+    "question": 2,
+    "seconds": 30
+  },
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "factSources": [
+    "https://shmuplations.com/nishikado/"
+  ],
+  "payload": {
+    "q": "У легендарній грі Space Invaders що менше ворогів залишалося на екрані, то швидше вони рухалися. Спочатку це навіть не було задумом розробника.\n\nЧому так відбувалося?",
+    "options": [
+      "Перегрівався ігровий автомат",
+      "Процесор швидше обробляв меншу кількість ворогів",
+      "Вороги реагували на звук пострілів",
+      "Гра прискорювалася після кожної хвилини"
+    ],
+    "correct": 1
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "season3-streamers-vs-reality:AUD1:Q3",
+  "themeId": "technology",
+  "category": "Історія ігрових франшиз",
+  "kind": "audience",
+  "difficulty": null,
+  "approvedAt": "2026-12-02",
+  "status": "затверджено, ще не використано",
+  "source": "games/season3_streamers_vs_reality.json#/audienceRounds/0/questions/2",
+  "placement": {
+    "gameId": "season3-streamers-vs-reality",
+    "round": "глядацький 1",
+    "category": "Розробники, ви серйозно?",
+    "question": 3,
+    "seconds": 30
+  },
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "factSources": [
+    "https://gameinformer.com/b/features/archive/2014/07/14/total-recall-assassin-s-creed-announcement-trailers.aspx"
+  ],
+  "payload": {
+    "q": "Першу Assassin's Creed спочатку розробляли як частину іншої популярної ігрової франшизи. Однак задум настільки змінився, що проєкт перетворився на самостійну гру.\n\nЧастиною якої франшизи вона мала стати?",
+    "options": [
+      "Tomb Raider",
+      "Hitman",
+      "Splinter Cell",
+      "Prince of Persia"
+    ],
+    "correct": 3
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "season3-streamers-vs-reality:AUD2:Q2",
+  "themeId": "technology",
+  "category": "Історія сервісів розпізнавання музики",
+  "kind": "audience",
+  "difficulty": null,
+  "approvedAt": "2026-12-02",
+  "status": "затверджено, ще не використано",
+  "source": "games/season3_streamers_vs_reality.json#/audienceRounds/1/questions/1",
+  "placement": {
+    "gameId": "season3-streamers-vs-reality",
+    "round": "глядацький 2",
+    "category": "До того, як стало мейнстримом",
+    "question": 2,
+    "seconds": 30
+  },
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "factSources": [
+    "https://www.apple.com/au/newsroom/2022/08/shazam-turns-20/"
+  ],
+  "payload": {
+    "q": "У 2002 році британці могли зателефонувати на короткий номер 2580, потримати телефон біля джерела звуку й отримати SMS із результатом.\n\nЯкий відомий сьогодні сервіс так розпочинав свою історію?",
+    "options": [
+      "Spotify",
+      "SoundCloud",
+      "Shazam",
+      "Deezer"
+    ],
+    "correct": 2
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+### Інтернет і меми
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "season3-streamers-vs-reality:AUD2:Q1",
+  "themeId": "internet",
+  "category": "Історія стримінгових платформ",
+  "kind": "audience",
+  "difficulty": null,
+  "approvedAt": "2026-12-02",
+  "status": "затверджено, ще не використано",
+  "source": "games/season3_streamers_vs_reality.json#/audienceRounds/1/questions/0",
+  "placement": {
+    "gameId": "season3-streamers-vs-reality",
+    "round": "глядацький 2",
+    "category": "До того, як стало мейнстримом",
+    "question": 1,
+    "seconds": 30
+  },
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "factSources": [
+    "https://www.youtube.com/watch?v=UcM75WX-dPI"
+  ],
+  "payload": {
+    "q": "Історія Twitch почалася з експериментального інтернет-шоу у 2007 році. Тоді один із засновників платформи майже цілодобово транслював дещо зовсім не пов'язане з відеоіграми.\n\nЩо саме він транслював?",
+    "options": [
+      "Власне повсякденне життя",
+      "Життя кота",
+      "Рух автомобілів на перехресті",
+      "Роботу ресторану"
+    ],
+    "correct": 0
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "season3-streamers-vs-reality:AUD2:Q3",
+  "themeId": "internet",
+  "category": "Історія відеоплатформ",
+  "kind": "audience",
+  "difficulty": null,
+  "approvedAt": "2026-12-02",
+  "status": "затверджено, ще не використано",
+  "source": "games/season3_streamers_vs_reality.json#/audienceRounds/1/questions/2",
+  "placement": {
+    "gameId": "season3-streamers-vs-reality",
+    "round": "глядацький 2",
+    "category": "До того, як стало мейнстримом",
+    "question": 3,
+    "seconds": 30
+  },
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": [],
+    "note": "Порівняно з friends-super-final:R2:C5:Q2: спільний YouTube, але там перший ролик, тут початкове призначення платформи; різні факти."
+  },
+  "factSources": [
+    "https://www.youtube.com/watch?v=lVI_J1cbFb4"
+  ],
+  "payload": {
+    "q": "Сьогодні YouTube — це музика, меми, стріми та мільйони різноманітних відео. Однак його засновники спочатку мали зовсім іншу ідею щодо призначення платформи.\n\nЯким сервісом мав стати YouTube?",
+    "options": [
+      "Відеорезюме для пошуку роботи",
+      "Сайт знайомств",
+      "Відеоаукціон",
+      "Платформа дистанційного навчання"
+    ],
+    "correct": 1
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
 <!-- QUESTION_TOPIC_INDEX_START -->
 ## Спільний тематичний покажчик
 
@@ -12596,11 +14681,11 @@
 
 Для архіву рівень 1–5 — початковий рядок у категорії; для нових основних питань — призначений редактором рівень. Стартові, фінальні, глядацькі й суто класичні питання можуть не мати рядка ціни. Збережено всі формати, включно з тими, які потребують перегляду; наявність у покажчику не означає автоматичний допуск у кожну випадкову гру.
 
-Разом: **540 посилань** — 516 основних записів і 24 вкладених питань.
+Разом: **598 посилань** — 574 основних записів і 24 вкладених питань.
 
 ### Кіно, серіали та анімація
 
-**188 записів.**
+**198 записів.**
 
 | Початковий ID | Категорія / роль | Рівень | Питання — орієнтир для пошуку |
 |---|---|---|---|
@@ -12792,10 +14877,20 @@
 | `halloween-special-2026:AUD1:Q2` | Глядацьке питання | — | У мультфільмі «Корпорація монстрів» чудовиська добували електроенергію з дитячих криків. Але наприкінці історії Саллі та Майк виявили джерело енергії,… |
 | `halloween-special-2026:AUD1:Q3` | Глядацьке питання | — | У фільмах «Аннабель» головна лялька виглядає як моторошна порцелянова іграшка. Але існує справжня лялька, яка надихнула цю кіноісторію, і зовні вона з… |
 | `halloween-special-2026:AUD2:Q3` | Глядацьке питання | — | У фільмі жахів «Полтергейст» (1982) є сцена, для якої використали незвичайний реквізит. Акторка Джобет Вільямс була впевнена, що всі ці предмети спеці… |
+| `season3-streamers-vs-reality:R1:C2:Q3` | Звукорежисура та кіновиробництво | 4 | Звуки яких сучасних тварин використали, коли створювали голос цих динозаврів? |
+| `season3-streamers-vs-reality:R2:C2:Q1` | Мультсеріали: персонажі та символи | 1 | Що зашифровано цими емоджі? |
+| `season3-streamers-vs-reality:R2:C2:Q4` | Кінофраншизи та візуальні ребуси | 3 | Яку відому назву зашифровано на зображенні? |
+| `season3-streamers-vs-reality:R2:C2:Q5` | Кіно й телешоу: авторські поєднання | 4 | Перед вами кадр із телешоу, якого ніколи не існувало. Як би називалося це шоу? |
+| `season3-streamers-vs-reality:R2:C4:Q2` | Анімація та звукові ефекти | 2 | У мультсеріалі «Губка Боб» цей звук використовували не зовсім за призначенням. Що саме автори мультсеріалу приховували цим звуком? |
+| `season3-streamers-vs-reality:R2:C4:Q3` | Кінореквізит і числові факти | 5 | Під час створення трилогії «Володар перснів» найбільш волохатою проблемою костюмерів стали ноги гобітів. Для зйомок майстерня виготовила величезну кіл… |
+| `season3-streamers-vs-reality:R2:C4:Q4` | Історія створення кінореквізиту | 4 | У 1970-х роках художник-постановник знайшов у магазині фототехніки цей старий аксесуар. Після невеликої модифікації він перетворився на один із найвід… |
+| `season3-streamers-vs-reality:R2:C5:Q3` | Аніме: персонажі та артефакти | 4 | Власник цього голосу настільки дратував оточення, що від його неймовірної сили добровільно відмовлялися навіть найамбітніші персонажі. Яку легендарну … |
+| `season3-streamers-vs-reality:R2:C5:Q4` | Гаррі Поттер: сюжет екранізацій | 4 | У першій частині «Смертельних реліквій» шестеро добровольців набули зовнішності Гаррі Поттера, щоб заплутати смертежерів. Однак під час польоту вороги… |
+| `season3-streamers-vs-reality:final` | Кінопремії: історія Оскара | — | Протягом трьох років у період Другої світової війни переможцям однієї престижної премії вручали пофарбовані гіпсові нагороди. Після війни власникам за… |
 
 ### Музика
 
-**22 записів.**
+**25 записів.**
 
 | Початковий ID | Категорія / роль | Рівень | Питання — орієнтир для пошуку |
 |---|---|---|---|
@@ -12821,10 +14916,13 @@
 | `halloween-special-2026:R1:C3:Q3` | Мертвий хіт-парад | 3 | У 1962 році пісня «Monster Mash» про танці чудовиськ очолила американський чарт Billboard. Але британська BBC відмовилася пускати її в радіоефір. Прич… |
 | `halloween-special-2026:R1:C3:Q4` | Мертвий хіт-парад | 4 | Біллі Айліш випустила моторошний трек «bury a friend». За її словами, пісня написана з погляду незвичайного персонажа, який ніби спостерігає за людино… |
 | `halloween-special-2026:R2:C5:Q4` | Ой, мамо, що це було?! | 4 | Прослухайте цей незвичайний звук. Він схожий на моторошний людський крик. Але це не людина й не тварина. У Мексиці археологи знайшли стародавні керамі… |
+| `season3-streamers-vs-reality:R1:C2:Q4` | Євробачення та музичні меми | 2 | На якому міжнародному музичному конкурсі цей виступ став інтернет-сенсацією? |
+| `season3-streamers-vs-reality:R1:C2:Q5` | Попмузика: пісні та виконавці | 2 | Прослухайте фрагменти й назвіть пісню та виконавця. |
+| `season3-streamers-vs-reality:R2:C3:Q5` | Музичні винаходи та караоке | 4 | У 2004 році японський винахідник отримав Шнобелівську премію миру за створення розваги, яка, на думку організаторів премії, дала людям абсолютно новий… |
 
 ### Ігри та технології
 
-**56 записів.**
+**75 записів.**
 
 | Початковий ID | Категорія / роль | Рівень | Питання — орієнтир для пошуку |
 |---|---|---|---|
@@ -12884,10 +14982,29 @@
 | `halloween-special-2026:R2:C2:Q1` | Зомбі теж люди | 1 | Яку культову відеогру зашифровано? |
 | `halloween-special-2026:R2:C2:Q5` | Зомбі теж люди | 5 | Прослухайте звук зараженого з гри The Last of Us. Під час його створення звукорежисери довго експериментували, намагаючись отримати щось схоже на клац… |
 | `halloween-special-2026:R2:C5:Q5` | Ой, мамо, що це було?! | 5 | Перед вами звук, який більше нагадує голос із потойбіччя. Його записали в XIX столітті, але людина, яка створила запис, ніколи його не чула. Лише чере… |
+| `season3-streamers-vs-reality:R1:C1:Q1` | Історія відеоігор та Google | 2 | У 2014 році Google влаштував першоквітневий жарт: користувачам запропонували шукати покемонів у звичайному сервісі. Згодом цей експеримент став одним … |
+| `season3-streamers-vs-reality:R1:C1:Q2` | Історія розробки відеоігор | 2 | Вілл Райт спочатку задумував гру про проєктування будинків. Віртуальні мешканці мали допомагати оцінювати, наскільки зручним вийшло житло. Але згодом … |
+| `season3-streamers-vs-reality:R1:C1:Q3` | Графіка ретроігор | 3 | Яку хитрість розробників приховано на цьому зображенні? |
+| `season3-streamers-vs-reality:R1:C1:Q4` | Баги відеоігор | 3 | У GTA IV існував баг, який міг запустити автомобіль у повітря так, наче його вистрілили з гармати. Який звичайний предмет дитячого майданчика працював… |
+| `season3-streamers-vs-reality:R1:C1:Q5` | Механіки Minecraft | 2 | Що станеться із цим селянином після удару блискавки? |
+| `season3-streamers-vs-reality:R1:C2:Q1` | Мобільні телефони та звукові бренди | 1 | Телефони якого бренду прославили цю мелодію? |
+| `season3-streamers-vs-reality:R1:C2:Q2` | Звуки відеоігор | 1 | У якій легендарній серії файтингів звучав цей вигук? |
+| `season3-streamers-vs-reality:R1:C4:Q1` | Інженерні рішення та оптика | 3 | Норвезьке місто Р'юкан узимку опиняється в тіні навколишніх гір. У 2013 році жителі вирішили повернути сонячне світло на центральну площу. Що для цьог… |
+| `season3-streamers-vs-reality:R1:C5:Q2` | Історія письмової техніки | 2 | У мета-оповідях на кшталт Alan Wake або «Сяйва» Стівена Кінга цей звук символізує владу слова та одержимість текстом, який починає диктувати реальніст… |
+| `season3-streamers-vs-reality:R1:C5:Q3` | Світи та сюжети відеоігор | 4 | У мультивсесвітах ігор та літератури маяк часто слугує точкою переходу або порогом між звичайним світом і замкнутою реальністю — зокрема на початку Bi… |
+| `season3-streamers-vs-reality:R2:C1:Q4` | Побутова робототехніка | 3 | У 2019 році в американському Орегоні люди викликали поліцію через підозрілого незнайомця, який нібито зачинився у ванній. Правоохоронці оточили приміщ… |
+| `season3-streamers-vs-reality:R2:C4:Q1` | Браузерні ігри та їхнє походження | 1 | Розробники Google вирішили, що життя без інтернету нагадує повернення в доісторичні часи. Саме цей жарт став основою для створення маленької відеогри.… |
+| `season3-streamers-vs-reality:R2:C5:Q1` | Механіки Valorant | 2 | У Valorant є агент, для якого стояти посеред власного вогню не лише безпечно, а й корисно для здоров'я. Його ім'я також пов'язане з міфологією. Як зва… |
+| `season3-streamers-vs-reality:R2:C5:Q2` | Виживання у Project Zomboid | 3 | Після відключення комунальних послуг цей предмет стає особливо цінним для гравців Project Zomboid. Для чого його використовують досвідчені гравці? |
+| `season3-streamers-vs-reality:R2:C5:Q5` | Hollow Knight: персонажі та історія світу | 5 | Огрім, один із п'яти великих лицарів Галлоунесту, навіть після падіння королівства продовжував зберігати пам'ять про своїх товаришів, створюючи їхні с… |
+| `season3-streamers-vs-reality:AUD1:Q1` | Історія створення Minecraft | — | Один із найвідоміших монстрів Minecraft з'явився через помилку розробника під час створення тривимірної моделі звичайної домашньої тварини. Так народи… |
+| `season3-streamers-vs-reality:AUD1:Q2` | Історія розробки аркадних ігор | — | У легендарній грі Space Invaders що менше ворогів залишалося на екрані, то швидше вони рухалися. Спочатку це навіть не було задумом розробника. Чому т… |
+| `season3-streamers-vs-reality:AUD1:Q3` | Історія ігрових франшиз | — | Першу Assassin's Creed спочатку розробляли як частину іншої популярної ігрової франшизи. Однак задум настільки змінився, що проєкт перетворився на сам… |
+| `season3-streamers-vs-reality:AUD2:Q2` | Історія сервісів розпізнавання музики | — | У 2002 році британці могли зателефонувати на короткий номер 2580, потримати телефон біля джерела звуку й отримати SMS із результатом. Який відомий сьо… |
 
 ### Інтернет і меми
 
-**58 записів.**
+**60 записів.**
 
 | Початковий ID | Категорія / роль | Рівень | Питання — орієнтир для пошуку |
 |---|---|---|---|
@@ -12949,10 +15066,12 @@
 | `halloween-special-2026:R1:C5:Q3` | Меми з того світу | 3 | У 2018 році ця фотографія породила цілу хвилю абсурдних мемів. Користувачі приписували герою майже романтичну одержимість одним предметом. Яким саме? |
 | `halloween-special-2026:R1:C5:Q4` | Меми з того світу | 4 | Перед вами три фотографії. У кожній начебто немає нічого надприродного, але всі вони викликають однакове відчуття: ніби реальність десь зламалася. Яко… |
 | `halloween-special-2026:R1:C5:Q5` | Меми з того світу | 5 | У 1998 році ця сторінка з танцюючими гризунами перетворилася на один із перших вірусних хітів інтернету. Звучала там сильно прискорена мелодія, яку ав… |
+| `season3-streamers-vs-reality:AUD2:Q1` | Історія стримінгових платформ | — | Історія Twitch почалася з експериментального інтернет-шоу у 2007 році. Тоді один із засновників платформи майже цілодобово транслював дещо зовсім не п… |
+| `season3-streamers-vs-reality:AUD2:Q3` | Історія відеоплатформ | — | Сьогодні YouTube — це музика, меми, стріми та мільйони різноманітних відео. Однак його засновники спочатку мали зовсім іншу ідею щодо призначення плат… |
 
 ### Наука та природа
 
-**93 записів.**
+**98 записів.**
 
 | Початковий ID | Категорія / роль | Рівень | Питання — орієнтир для пошуку |
 |---|---|---|---|
@@ -13049,10 +15168,15 @@
 | `halloween-special-2026:R2:C4:Q5` | Впізнай по кісточках | 5 | У 1912 році британські дослідники оголосили про знахідку «бракуючої ланки» між людьми та людиноподібними мавпами. Скам'янілий череп здавався сенсацією… |
 | `halloween-special-2026:R2:C5:Q2` | Ой, мамо, що це було?! | 2 | Уявіть, що вночі зі старого горища ви чуєте цей моторошний крик. Здається, там оселилося щось надприродне. Але насправді звук належить птаху, якого мо… |
 | `halloween-special-2026:AUD2:Q1` | Глядацьке питання | — | У тропіках росте гігантська рослина, яку прозвали «трупною квіткою». Під час цвітіння вона виділяє запах, що нагадує зіпсоване м'ясо. Це не випадковіс… |
+| `season3-streamers-vs-reality:R1:C4:Q2` | Тварини та їхня поведінка | 2 | У 2021 році майже 900 мешканців канадського Тамблер-Рідж залишилися без інтернету. Працівники знайшли перегризений оптоволоконний кабель, частини яког… |
+| `season3-streamers-vs-reality:R1:C4:Q3` | Гриби та природні явища | 4 | Перед вами незвичайне «крижане волосся» — тонкі білі крижані нитки на мертвій деревині. Який живий організм допомагає цьому природному явищу виникати? |
+| `season3-streamers-vs-reality:R1:C4:Q5` | Зоологія: морські безхребетні | 1 | Яку істоту зашифровано цими емоджі? |
+| `season3-streamers-vs-reality:R2:C1:Q2` | Астрономія та геомагнетизм | 4 | У 1859 році телеграфісти в Бостоні зіткнулися з неймовірним явищем. Під час потужних магнітних збурень вони від'єднали батареї, але деякий час все одн… |
+| `season3-streamers-vs-reality:R2:C1:Q5` | Поведінка тварин та властивості речовин | 2 | Перед вами єнот, який отримав незвичайний смаколик. Що станеться в наступні кілька секунд? |
 
 ### Історія та географія
 
-**38 записів.**
+**42 записів.**
 
 | Початковий ID | Категорія / роль | Рівень | Питання — орієнтир для пошуку |
 |---|---|---|---|
@@ -13094,10 +15218,14 @@
 | `season2-grand-final:AUD1:Q1` | Глядацьке питання | — | Bluetooth є майже в кожному смартфоні. Але свою назву ця технологія отримала на честь реальної історичної особи. Ким вона була? |
 | `halloween-special-2026:R2:C1:Q2` | Не придумав би й мрець | 2 | У Лондоні 1853 року групу науковців запросили на незвичайний обід. Стіл стояв не в ресторані, не в музеї й навіть не в будівлі. Гості буквально сиділи… |
 | `halloween-special-2026:AUD2:Q2` | Глядацьке питання | — | У 1518 році в місті Страсбург сталася дивна масова подія. Десятки людей не могли припинити одну звичайну дію. Місцева влада навіть облаштувала спеціал… |
+| `season3-streamers-vs-reality:R1:C3:Q4` | Географія: полюси та напрямки | 3 | Дослідник побудував маленький будинок із вікнами на всіх чотирьох стінах. Та хоч у яке вікно він дивився, перед ним завжди був тільки південь. Де розт… |
+| `season3-streamers-vs-reality:R1:C4:Q4` | Незвичайні історичні події | 3 | У 1970 році на узбережжі Орегону влада зіткнулася з величезною тушею мертвого кита. Спроба прибрати її перетворилася на справжній хаос. Яким способом … |
+| `season3-streamers-vs-reality:R2:C1:Q1` | Історія рятувальних операцій | 2 | У 2010 році 33 чилійські шахтарі провели 69 днів під землею після обвалу шахти. Коли рятувальники почали піднімати їх на поверхню, кожному дали один з… |
+| `season3-streamers-vs-reality:R2:C1:Q3` | Незвичайні події в Італії | 4 | У березні 2020 року через технічну несправність у невеликому італійському містечку мешканці кількох будинків отримали несподіваний сюрприз. Що замість… |
 
 ### Культура, спорт і суспільство
 
-**54 записів.**
+**64 записів.**
 
 | Початковий ID | Категорія / роль | Рівень | Питання — орієнтир для пошуку |
 |---|---|---|---|
@@ -13155,10 +15283,20 @@
 | `halloween-special-2026:R2:C2:Q3` | Зомбі теж люди | 3 | У 2011 році американський Центр контролю та профілактики захворювань опублікував рекомендації щодо підготовки до зомбі-апокаліпсису. Там радили запаст… |
 | `halloween-special-2026:R2:C5:Q1` | Ой, мамо, що це було?! | 1 | Рівно 100 років тому, 31 жовтня 1926 року, помер знаменитий ілюзіоніст, який прославився втечами з кайданів, замкнених камер та інших пасток. Окрім сц… |
 | `halloween-special-2026:final` | Фінальне питання | — | У 1917 році дві дівчинки в Англії зробили фотографії, які нібито доводили існування справжніх фей. Знімки стали сенсацією. У їхню справжність повірив … |
+| `season3-streamers-vs-reality:R1:C5:Q1` | Література: Рей Бредбері | 1 | У романі Рея Бредбері «451° за Фаренгейтом» пожежники не гасять пожежі. Навпаки, вони навмисно влаштовують їх, виконуючи накази влади. Що саме вони сп… |
+| `season3-streamers-vs-reality:R1:C5:Q4` | Література: міфи Ктулху | 3 | У творах Говарда Лавкрафта в цьому вигаданому містечку штату Массачусетс розташований Міскатонікський університет. Назва містечка також знайома фаната… |
+| `season3-streamers-vs-reality:R1:C5:Q5` | Скандинавська міфологія | 4 | У скандинавській міфології верховний бог Одін мав двох воронів, які облітали світ і приносили йому відомості. Імена цих птахів традиційно пов'язують і… |
+| `season3-streamers-vs-reality:R2:C2:Q2` | Українська література | 2 | Яку відому назву зашифровано на зображенні? |
+| `season3-streamers-vs-reality:R2:C3:Q1` | Незвичайні змагання | 2 | У Південній Кореї проводять змагання, на яких учасника можуть дискваліфікувати за розмову, сміх, користування телефоном або навіть за те, що він засну… |
+| `season3-streamers-vs-reality:R2:C3:Q2` | Мистецтво та аукціони | 3 | У 2005 році дві всесвітньо відомі аукціонні компанії боролися за право продати колекцію картин вартістю понад 20 мільйонів доларів. Власник колекції з… |
+| `season3-streamers-vs-reality:R2:C3:Q3` | Незвичайні змагання | 3 | Перед вами учасник справжнього чемпіонату світу в Англії. Він грає на музичному інструменті просто посеред поля, але журі зовсім не оцінює його музичн… |
+| `season3-streamers-vs-reality:R2:C3:Q4` | Незвичайні конкурси та суспільство | 3 | У 2021 році на одному з найбільших конкурсів краси в Саудівській Аравії вибухнув скандал. Понад 40 конкурсантів дискваліфікували через ботокс та інші … |
+| `season3-streamers-vs-reality:R2:C4:Q5` | Телебачення та імпровізація | 3 | Під час прямого ефіру прогнозу погоди стався технічний збій. Як ведуча відреагує на те, що відбувається? |
+| `season3-streamers-vs-reality:first-turn` | Світові рекорди | — | У 2019 році канадець Тед Гастінгс встановив світовий рекорд, одягнувши на себе одночасно неймовірну кількість футболок. Скільки футболок він зміг одяг… |
 
 ### Логіка та числа
 
-**31 записів.**
+**36 записів.**
 
 | Початковий ID | Категорія / роль | Рівень | Питання — орієнтир для пошуку |
 |---|---|---|---|
@@ -13193,5 +15331,10 @@
 | `season2-grand-final:R2:C5:Q3` | Зоотрополіс | 3 | Перед вами авторський персонаж. Як його правильно назвати? |
 | `season2-grand-final:R2:C5:Q4` | Зоотрополіс | 4 | Перед вами авторський персонаж. Як його правильно назвати? |
 | `season2-grand-final:R2:C5:Q5` | Зоотрополіс | 5 | Перед вами авторський персонаж. Як його правильно назвати? |
+| `season3-streamers-vs-reality:R1:C3:Q1` | Числа й округлення | 1 | На турнірі два гравці натиснули BUZZ. На табло біля обох висвітилося 0,2 секунди. Але суддя безпомилково визначив, хто натиснув раніше. Як це можливо? |
+| `season3-streamers-vs-reality:R1:C3:Q2` | Арифметика та суми | 1 | Ведучий виклав у ряд десять карток із цифрами від 0 до 9, кожну рівно один раз. Потім непомітно прибрав одну картку. Сума чисел на дев'яти картках, що… |
+| `season3-streamers-vs-reality:R1:C3:Q3` | Латеральне мислення | 2 | У студії повністю зникло світло. Один глядач продовжив читати паперову книжку. Ні телефона, ні ліхтарика, ні свічки в нього не було. Як він міг читати… |
+| `season3-streamers-vs-reality:R1:C3:Q5` | Статистика та когнітивні помилки | 4 | Під час Другої світової війни інженери вивчали пробоїни на літаках, які повернулися з бойових завдань. Статистик Авраам Вальд запропонував посилювати … |
+| `season3-streamers-vs-reality:R2:C2:Q3` | Мовні ігри та словотвір | 3 | Поєднайте назву тварини та її професію в одне слово так, щоб жодна літера не загубилася. |
 
 <!-- QUESTION_TOPIC_INDEX_END -->

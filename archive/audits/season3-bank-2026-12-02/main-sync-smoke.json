@@ -1,0 +1,21 @@
+{
+  "gameId": "season3-streamers-vs-reality",
+  "passed": true,
+  "checked": 50,
+  "firstTurn": true,
+  "audienceQuestions": 6,
+  "assets": 23,
+  "formats": [
+    "text",
+    "imageReveal",
+    "video",
+    "audio",
+    "audioReveal",
+    "duel",
+    "va_bank",
+    "emoji",
+    "cat",
+    "numericClosest"
+  ],
+  "fallbacks": []
+}

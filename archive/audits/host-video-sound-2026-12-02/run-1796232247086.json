@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-02",
+  "sourceCommit": "72b1ab3a83d7e1c7b3a687e97b6385bdaaa07bab",
+  "gameId": "season3-streamers-vs-reality",
+  "scope": "Isolated real Edge HOST; decoded audio signal via MediaElementAudioSourceNode. Browser output muted; physical speakers, system mixer and OBS capture not tested.",
+  "checks": [],
+  "passed": false,
+  "error": "Error: CDP timeout: Runtime.enable\n    at Timeout._onTimeout (C:\\Users\\user\\smokerlol-local\\tests\\ai_repro\\lib\\edge.js:61:69)\n    at listOnTimeout (node:internal/timers:635:17)\n    at process.processTimers (node:internal/timers:571:7)"
+}
