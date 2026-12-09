@@ -1043,8 +1043,8 @@
         } else if (state.phase === "va_bank_question")
           h +=
             state.vaBankPlayer === playerId
-              ? `<div class="center"><div class="huge">🎰</div><h2>${GameUI.esc(halloweenSpecialLabel("va_bank") || "ВА-БАНК")} — відповідаєте ви!</h2><p>Ставка: ${state.vaBankBet}</p></div>${playerEmojiHTML(activeQuestion)}`
-              : `<div class="center"><h2>${GameUI.esc(halloweenSpecialLabel("va_bank") || "🎰 ВА-БАНК")}</h2><p>Відповідає інший гравець.</p>${playerEmojiHTML(activeQuestion)}</div>`;
+              ? `<div class="center"><div class="huge">🎰</div><h2>${GameUI.esc(halloweenSpecialLabel("va_bank") || "ВА-БАНК")} — відповідаєте ви!</h2><p>Ставка: ${state.vaBankBet}</p></div>${playerEmojiHTML(activeQuestion)}${playerImageRevealHTML(activeQuestion)}`
+              : `<div class="center"><h2>${GameUI.esc(halloweenSpecialLabel("va_bank") || "🎰 ВА-БАНК")}</h2><p>Відповідає інший гравець.</p>${playerEmojiHTML(activeQuestion)}${playerImageRevealHTML(activeQuestion)}</div>`;
         else if (state.phase === "duel_choose") {
           if (state.turnPlayerId === playerId) {
             h += `<div class="center"><div class="huge">⚔️</div><h2>${GameUI.esc(halloweenSpecialLabel("duel") || "ДУЕЛЬ!")}</h2><p>Оберіть суперника</p></div><div class="row" style="justify-content:center">${state.players
@@ -1054,7 +1054,7 @@
           } else
             h += `<div class="center"><div class="huge">⚔️</div><h2>${GameUI.esc(halloweenSpecialLabel("duel") || "ДУЕЛЬ!")}</h2><p class="muted">Суперника обирає ${GameUI.esc(state.players.find(x => x.id === state.turnPlayerId)?.name || "гравець")}.</p></div>`;
         } else if (state.phase === "duel_question")
-          h += playerEmojiHTML(activeQuestion)
+          h += playerEmojiHTML(activeQuestion) + playerImageRevealHTML(activeQuestion)
             + (state.duelPlayers.includes(playerId)
               ? buzzButtonHTML(false)
               : `<div class="center"><h2>${GameUI.esc(halloweenSpecialLabel("duel") || "⚔️ Триває дуель")}</h2><p class="muted">У цьому питанні відповідають двоє гравців.</p></div>`);

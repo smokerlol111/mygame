@@ -1,6 +1,10 @@
 // Public payload for the existing board game. Keep hidden answers and HOST secrets out.
 function createBoardState({ getRoomGame }) {
   function publicState(room) {
+    // A fixed photo special is not disclosed before the stake/opponent is chosen.
+    const hideSpecialImage = room.current?.questionType === "imageReveal"
+      && ((room.current.type === "va_bank" && room.phase === "va_bank_bet")
+        || (room.current.type === "duel" && room.phase === "duel_choose"));
     return {
       code: room.code,
       title: getRoomGame(room).title,
@@ -28,7 +32,7 @@ function createBoardState({ getRoomGame }) {
             q: room.current.q,
             questionType: room.current.questionType || null,
             emoji: room.current.emoji || "",
-            image: room.current.image || "",
+            image: hideSpecialImage ? "" : room.current.image || "",
             media: room.current.media || "",
             revealStage: room.current.revealStage,
             revealValues: room.current.revealValues,
@@ -71,7 +75,7 @@ function createBoardState({ getRoomGame }) {
             q: room.current.q || "",
             questionType: room.current.questionType || null,
             emoji: room.current.emoji || "",
-            image: room.current.image || "",
+            image: hideSpecialImage ? "" : room.current.image || "",
             media: room.current.media || "",
             revealStage: room.current.revealStage,
             revealValues: room.current.revealValues,

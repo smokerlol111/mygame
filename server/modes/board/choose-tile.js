@@ -38,7 +38,14 @@ function registerChooseTileHandler(socket, {
       room.players.forEach(p => (p.falseStartUntil = 0));
       // Question-defined formats (emoji, Triplet, numeric/media) must never be replaced
       // by a randomly assigned special cell. Otherwise their payload/mechanic disappears.
-      const formatLocked =
+      const fixedImageSpecial = game.specialSetup?.allowImageSpecials === true
+        && q.type === "imageReveal" && !q.cat && !q.media && !q.audio && !q.video
+        && !q.numericAnswer && !q.answerImage && !q.answerVideo
+        && /^\/media\/[a-zA-Z0-9._-]+\.(jpg|jpeg|png|webp)$/i.test(q.image || "")
+        && Array.isArray(q.revealValues) && q.revealValues.length === 1 && Number(q.revealValues[0]) === Number(q.value)
+        && ["va_bank", "duel"].includes(game.specialSetup.fixed?.[key])
+        && game.specialSetup.fixed[key] === room.specialCells[key];
+      const formatLocked = !fixedImageSpecial &&
         ["emoji", "triplet", "numericClosest", "audio", "audioReveal", "video", "imageReveal"].includes(q.type)
         && !(q.type === "emoji" && (["cat", "va_bank"].includes(room.specialCells[key])
           || (game.specialSetup?.allowEmojiSpecials === true && room.specialCells[key] === "duel")));
@@ -115,7 +122,7 @@ function registerChooseTileHandler(socket, {
         room.current.emoji = String(q.emoji || "").trim();
         if (!room.current.emoji) return cb({ ok: false, error: "Для emoji-питання потрібне поле emoji." });
       }
-      if (q.type === "imageReveal" && special === "normal") {
+      if (q.type === "imageReveal" && (special === "normal" || fixedImageSpecial)) {
         room.current.questionType = "imageReveal";
         room.current.image = q.image;
         room.current.revealValues = Array.isArray(q.revealValues) && q.revealValues.length ? q.revealValues : [q.value];

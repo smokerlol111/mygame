@@ -14674,6 +14674,1579 @@
 ```
 <!-- APPROVED_QUESTION_END -->
 
+### League of Legends Special — 09.12.2026
+
+### Музика
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:R1:C3:Q3",
+  "themeId": "music",
+  "category": "Розлом FM",
+  "kind": "main",
+  "difficulty": 3,
+  "source": "games/league_of_legends_special.json#/rounds/0/categories/2/questions/2",
+  "payload": {
+    "value": 300,
+    "q": "Якому чемпіону належить ця музична тема?",
+    "a": "Tahm Kench.",
+    "type": "audio",
+    "media": "/media/lol_r1_c3_300_tahm_kench.mp3"
+  },
+  "approvedAt": "2026-12-09",
+  "status": "затверджено, ще не використано",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:R1:C3:Q5",
+  "themeId": "music",
+  "category": "Розлом FM",
+  "kind": "main",
+  "difficulty": 5,
+  "source": "games/league_of_legends_special.json#/rounds/0/categories/2/questions/4",
+  "payload": {
+    "value": 500,
+    "q": "Яка відома композиція League of Legends звучить в оркестровому виконанні?",
+    "a": "Silver Scrapes (назву оркестрової версії вимагати не потрібно).",
+    "type": "audioReveal",
+    "media": "/media/lol_r1_c3_500_silver_scrapes_orchestral.mp3",
+    "revealValues": [
+      500,
+      400,
+      300,
+      200,
+      100
+    ],
+    "revealSeconds": [
+      2,
+      5,
+      10,
+      17,
+      "full"
+    ]
+  },
+  "approvedAt": "2026-12-09",
+  "status": "затверджено, ще не використано",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:AUD1:Q1",
+  "themeId": "music",
+  "category": "Музика League of Legends",
+  "kind": "audience",
+  "difficulty": null,
+  "source": "games/league_of_legends_special.json#/audienceRounds/0/questions/0",
+  "payload": {
+    "q": "У 2018 році Riot представили віртуальний музичний гурт K/DA. Як називався його дебютний сингл?",
+    "options": [
+      "MORE",
+      "POP/STARS",
+      "THE BADDEST",
+      "DRUM GO DUM"
+    ],
+    "correct": 1
+  },
+  "approvedAt": "2026-12-09",
+  "status": "затверджено, ще не використано",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+### Ігри та технології
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:R1:C1:Q1",
+  "themeId": "technology",
+  "category": "Одного разу в Рунтеррі",
+  "kind": "main",
+  "difficulty": 1,
+  "source": "games/league_of_legends_special.json#/rounds/0/categories/0/questions/0",
+  "payload": {
+    "value": 100,
+    "q": "Колись цей чемпіон був жорстоким воїном, який вирушив до Іонії та зрубав священне дерево. Наслідки цього вчинку настільки змінили його, що тепер він присвячує своє існування захисту природи. Хто це?",
+    "a": "Ivern."
+  },
+  "approvedAt": "2026-12-09",
+  "status": "затверджено, ще не використано",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:R1:C1:Q2",
+  "themeId": "technology",
+  "category": "Одного разу в Рунтеррі",
+  "kind": "main",
+  "difficulty": 2,
+  "source": "games/league_of_legends_special.json#/rounds/0/categories/0/questions/1",
+  "payload": {
+    "value": 200,
+    "q": "Мешканці Таргону подарували цьому чемпіону корону на знак захоплення його могутністю. Він охоче прийняв подарунок, навіть не підозрюючи, що саме цей прояв марнославства коштуватиме йому свободи. Хто попався на таку хитрість?",
+    "a": "Aurelion Sol."
+  },
+  "approvedAt": "2026-12-09",
+  "status": "затверджено, ще не використано",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:R1:C1:Q3",
+  "themeId": "technology",
+  "category": "Одного разу в Рунтеррі",
+  "kind": "main",
+  "difficulty": 3,
+  "source": "games/league_of_legends_special.json#/rounds/0/categories/0/questions/2",
+  "payload": {
+    "value": 300,
+    "q": "Цей чемпіон настільки захопився однією дівчиною, що навіть назвав на її честь свій найбільший інженерний винахід. Щоправда, освідчитися їй він так і не наважився, хоча воювати на своєму винаході йому сміливості вистачає. Назвіть цього романтика.",
+    "a": "Rumble."
+  },
+  "approvedAt": "2026-12-09",
+  "status": "затверджено, ще не використано",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:R1:C1:Q4",
+  "themeId": "technology",
+  "category": "Одного разу в Рунтеррі",
+  "kind": "main",
+  "difficulty": 4,
+  "source": "games/league_of_legends_special.json#/rounds/0/categories/0/questions/3",
+  "payload": {
+    "value": 400,
+    "q": "Одного разу ця чемпіонка вирішила врятувати групу дітей від нудного уроку історії. Поки батьки та місцева варта майже місяць шукали зниклих, діти перебували на галявині у вигляді грибів. Хто організував таке дозвілля?",
+    "a": "Lulu."
+  },
+  "approvedAt": "2026-12-09",
+  "status": "затверджено, ще не використано",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:R1:C1:Q5",
+  "themeId": "technology",
+  "category": "Одного разу в Рунтеррі",
+  "kind": "main",
+  "difficulty": 5,
+  "source": "games/league_of_legends_special.json#/rounds/0/categories/0/questions/4",
+  "payload": {
+    "value": 500,
+    "q": "У Демасії цього чемпіона знають під ім'ям Джарро Лайтфезер. Під вигаданим іменем він навіть здобув репутацію національного героя, хоча насправді походить із зовсім іншого регіону Рунтерри. Хто ховається за цією особистістю?",
+    "a": "Ezreal."
+  },
+  "approvedAt": "2026-12-09",
+  "status": "затверджено, ще не використано",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:R1:C2:Q1",
+  "themeId": "technology",
+  "category": "Чат обмежено",
+  "kind": "main",
+  "difficulty": 1,
+  "source": "games/league_of_legends_special.json#/rounds/0/categories/1/questions/0",
+  "payload": {
+    "value": 100,
+    "q": "Якого чемпіона League of Legends зашифровано цими емоджі?",
+    "a": "Singed.",
+    "type": "emoji",
+    "emoji": "🧪 🏃 💨 ☠️"
+  },
+  "approvedAt": "2026-12-09",
+  "status": "затверджено, ще не використано",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:R1:C2:Q2",
+  "themeId": "technology",
+  "category": "Чат обмежено",
+  "kind": "main",
+  "difficulty": 2,
+  "source": "games/league_of_legends_special.json#/rounds/0/categories/1/questions/1",
+  "payload": {
+    "value": 200,
+    "q": "Якого чемпіона League of Legends зашифровано цими емоджі?",
+    "a": "Draven.",
+    "type": "emoji",
+    "emoji": "🪙 🪓 🩸 🔄"
+  },
+  "approvedAt": "2026-12-09",
+  "status": "затверджено, ще не використано",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:R1:C2:Q3",
+  "themeId": "technology",
+  "category": "Чат обмежено",
+  "kind": "main",
+  "difficulty": 3,
+  "source": "games/league_of_legends_special.json#/rounds/0/categories/1/questions/2",
+  "payload": {
+    "value": 300,
+    "q": "Якого чемпіона League of Legends зашифровано цими емоджі?",
+    "a": "LeBlanc.",
+    "type": "emoji",
+    "emoji": "🪞 🌹 ⛓️ 🎭"
+  },
+  "approvedAt": "2026-12-09",
+  "status": "затверджено, ще не використано",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:R1:C2:Q4",
+  "themeId": "technology",
+  "category": "Чат обмежено",
+  "kind": "main",
+  "difficulty": 4,
+  "source": "games/league_of_legends_special.json#/rounds/0/categories/1/questions/3",
+  "payload": {
+    "value": 400,
+    "q": "Якого чемпіона League of Legends зашифровано цими емоджі?",
+    "a": "Bel'Veth.",
+    "type": "emoji",
+    "emoji": "🧬 🍽️ 🪽 📈"
+  },
+  "approvedAt": "2026-12-09",
+  "status": "затверджено, ще не використано",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:R1:C2:Q5",
+  "themeId": "technology",
+  "category": "Чат обмежено",
+  "kind": "main",
+  "difficulty": 5,
+  "source": "games/league_of_legends_special.json#/rounds/0/categories/1/questions/4",
+  "payload": {
+    "value": 500,
+    "q": "Якого чемпіона League of Legends зашифровано цими емоджі?",
+    "a": "Renata Glasc.",
+    "type": "emoji",
+    "emoji": "💼 🤝 ⏳ ⚔️"
+  },
+  "approvedAt": "2026-12-09",
+  "status": "затверджено, ще не використано",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:R1:C3:Q1",
+  "themeId": "technology",
+  "category": "Розлом FM",
+  "kind": "main",
+  "difficulty": 1,
+  "source": "games/league_of_legends_special.json#/rounds/0/categories/2/questions/0",
+  "payload": {
+    "value": 100,
+    "q": "Якому чемпіону належить ця репліка?",
+    "a": "Kled.",
+    "type": "audio",
+    "media": "/media/lol_r1_c3_100_kled.mp3"
+  },
+  "approvedAt": "2026-12-09",
+  "status": "затверджено, ще не використано",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:R1:C3:Q2",
+  "themeId": "technology",
+  "category": "Розлом FM",
+  "kind": "main",
+  "difficulty": 2,
+  "source": "games/league_of_legends_special.json#/rounds/0/categories/2/questions/1",
+  "payload": {
+    "value": 200,
+    "q": "Якому чемпіону належить ця здібність?",
+    "a": "Jhin.",
+    "type": "audio",
+    "media": "/media/lol_r1_c3_200_jhin.mp3"
+  },
+  "approvedAt": "2026-12-09",
+  "status": "затверджено, ще не використано",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:R1:C3:Q4",
+  "themeId": "technology",
+  "category": "Розлом FM",
+  "kind": "main",
+  "difficulty": 4,
+  "source": "games/league_of_legends_special.json#/rounds/0/categories/2/questions/3",
+  "payload": {
+    "value": 400,
+    "q": "До якого чемпіона звертається Smolder у цій репліці?",
+    "a": "Jarvan IV.",
+    "type": "audio",
+    "media": "/media/lol_r1_c3_400_smolder_jarvan.mp3"
+  },
+  "approvedAt": "2026-12-09",
+  "status": "затверджено, ще не використано",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:R1:C4:Q1",
+  "themeId": "technology",
+  "category": "Riot, у нас дитина",
+  "kind": "main",
+  "difficulty": 1,
+  "source": "games/league_of_legends_special.json#/rounds/0/categories/3/questions/0",
+  "payload": {
+    "value": 100,
+    "q": "Яких двох чемпіонів League of Legends поєднано на цьому зображенні?",
+    "a": "Gragas + Ahri.",
+    "type": "imageReveal",
+    "image": "/media/lol_r1_c4_100_gragas_ahri.jpg",
+    "revealValues": [
+      100
+    ]
+  },
+  "approvedAt": "2026-12-09",
+  "status": "затверджено, ще не використано",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:R1:C4:Q2",
+  "themeId": "technology",
+  "category": "Riot, у нас дитина",
+  "kind": "main",
+  "difficulty": 2,
+  "source": "games/league_of_legends_special.json#/rounds/0/categories/3/questions/1",
+  "payload": {
+    "value": 200,
+    "q": "Яких двох чемпіонів League of Legends поєднано на цьому зображенні?",
+    "a": "Malphite + Seraphine.",
+    "type": "imageReveal",
+    "image": "/media/lol_r1_c4_200_malphite_seraphine.jpg",
+    "revealValues": [
+      200
+    ]
+  },
+  "approvedAt": "2026-12-09",
+  "status": "затверджено, ще не використано",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:R1:C4:Q3",
+  "themeId": "technology",
+  "category": "Riot, у нас дитина",
+  "kind": "main",
+  "difficulty": 3,
+  "source": "games/league_of_legends_special.json#/rounds/0/categories/3/questions/2",
+  "payload": {
+    "value": 300,
+    "q": "Яких двох чемпіонів League of Legends поєднано на цьому зображенні?",
+    "a": "Karthus + Yorick.",
+    "type": "imageReveal",
+    "image": "/media/lol_r1_c4_300_karthus_yorick.jpg",
+    "revealValues": [
+      300
+    ]
+  },
+  "approvedAt": "2026-12-09",
+  "status": "затверджено, ще не використано",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:R1:C4:Q4",
+  "themeId": "technology",
+  "category": "Riot, у нас дитина",
+  "kind": "main",
+  "difficulty": 4,
+  "source": "games/league_of_legends_special.json#/rounds/0/categories/3/questions/3",
+  "payload": {
+    "value": 400,
+    "q": "Яких двох чемпіонів League of Legends поєднано на цьому зображенні?",
+    "a": "Maokai + Gangplank.",
+    "type": "imageReveal",
+    "image": "/media/lol_r1_c4_400_maokai_gangplank.jpg",
+    "revealValues": [
+      400
+    ]
+  },
+  "approvedAt": "2026-12-09",
+  "status": "затверджено, ще не використано",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:R1:C4:Q5",
+  "themeId": "technology",
+  "category": "Riot, у нас дитина",
+  "kind": "main",
+  "difficulty": 5,
+  "source": "games/league_of_legends_special.json#/rounds/0/categories/3/questions/4",
+  "payload": {
+    "value": 500,
+    "q": "Яких двох чемпіонів League of Legends поєднано на цьому зображенні?",
+    "a": "Kog'Maw + Urgot.",
+    "type": "imageReveal",
+    "image": "/media/lol_r1_c4_500_kogmaw_urgot.jpg",
+    "revealValues": [
+      500
+    ]
+  },
+  "approvedAt": "2026-12-09",
+  "status": "затверджено, ще не використано",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:R2:C1:Q1",
+  "themeId": "technology",
+  "category": "Лор глибший за твій пул",
+  "kind": "main",
+  "difficulty": 1,
+  "source": "games/league_of_legends_special.json#/rounds/1/categories/0/questions/0",
+  "payload": {
+    "value": 200,
+    "q": "У Демасії готували весілля, на якому мав бути присутній навіть король. Однак наречена публічно відмовилася від шлюбу, спричинивши скандал, який зрештою призвів до її смертельної дуелі з власним батьком. Хто був цією нареченою?",
+    "a": "Fiora."
+  },
+  "approvedAt": "2026-12-09",
+  "status": "затверджено, ще не використано",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:R2:C1:Q2",
+  "themeId": "technology",
+  "category": "Лор глибший за твій пул",
+  "kind": "main",
+  "difficulty": 2,
+  "source": "games/league_of_legends_special.json#/rounds/1/categories/0/questions/1",
+  "payload": {
+    "value": 400,
+    "q": "Колись цей чемпіон був допитливим мандрівником, який хотів опанувати небесну магію. Однак один із наймогутніших тиранів Рунтерри ув'язнив його в Безсмертному бастіоні та змусив використовувати магію у власних цілях. Кого Mordekaiser таким чином перетворив на лиходія?",
+    "a": "Veigar."
+  },
+  "approvedAt": "2026-12-09",
+  "status": "затверджено, ще не використано",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:R2:C1:Q3",
+  "themeId": "technology",
+  "category": "Лор глибший за твій пул",
+  "kind": "main",
+  "difficulty": 3,
+  "source": "games/league_of_legends_special.json#/rounds/1/categories/0/questions/2",
+  "payload": {
+    "value": 600,
+    "q": "У Рунтеррі є чемпіонка, яка проникає у чужі сни, щоб підтримувати сон стародавніх істот, пробудження яких загрожує існуванню всього світу. Іронія полягає в тому, що колись вона сама сприяла їхньому проникненню в цей світ. Хто ця хранителька снів?",
+    "a": "Lissandra."
+  },
+  "approvedAt": "2026-12-09",
+  "status": "затверджено, ще не використано",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:R2:C1:Q4",
+  "themeId": "technology",
+  "category": "Лор глибший за твій пул",
+  "kind": "main",
+  "difficulty": 4,
+  "source": "games/league_of_legends_special.json#/rounds/1/categories/0/questions/3",
+  "payload": {
+    "value": 800,
+    "q": "Колись у Фрельйорді існувала спільнота майстрів Hearthblood, представники якої присвятили своє життя ремеслу. Однак за одну катастрофічну ніч усе, що вони створювали поколіннями, було знищено внаслідок конфлікту двох братів. Назвіть обох братів, через яких загинула ця спільнота.",
+    "a": "Ornn та Volibear (обидва, порядок неважливий — пропозиція редактора)."
+  },
+  "approvedAt": "2026-12-09",
+  "status": "затверджено, ще не використано",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:R2:C1:Q5",
+  "themeId": "technology",
+  "category": "Лор глибший за твій пул",
+  "kind": "main",
+  "difficulty": 5,
+  "source": "games/league_of_legends_special.json#/rounds/1/categories/0/questions/4",
+  "payload": {
+    "value": 1000,
+    "q": "Протягом століть воїн на ім'я Ledros намагався повернути спогади своєї коханої, показуючи їй срібний медальйон із двома переплетеними трояндами. Коли він нарешті втратив надію та відмовився від подальших спроб, з'ясувалося, що саме останнього разу він був найближче до успіху. Яку чемпіонку намагався врятувати Ledros?",
+    "a": "Kalista."
+  },
+  "approvedAt": "2026-12-09",
+  "status": "затверджено, ще не використано",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:R2:C2:Q1",
+  "themeId": "technology",
+  "category": "Пік всліпу",
+  "kind": "main",
+  "difficulty": 1,
+  "source": "games/league_of_legends_special.json#/rounds/1/categories/1/questions/0",
+  "payload": {
+    "value": 200,
+    "q": "Якого чемпіона League of Legends зашифровано цими емоджі?",
+    "a": "Twisted Fate.",
+    "type": "emoji",
+    "emoji": "🎲 🪙 👁️ 🌍"
+  },
+  "approvedAt": "2026-12-09",
+  "status": "затверджено, ще не використано",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:R2:C2:Q2",
+  "themeId": "technology",
+  "category": "Пік всліпу",
+  "kind": "main",
+  "difficulty": 2,
+  "source": "games/league_of_legends_special.json#/rounds/1/categories/1/questions/1",
+  "payload": {
+    "value": 400,
+    "q": "Якого чемпіона League of Legends зашифровано цими емоджі?",
+    "a": "Taliyah.",
+    "type": "emoji",
+    "emoji": "🧵 🏄 🪨 🧱"
+  },
+  "approvedAt": "2026-12-09",
+  "status": "затверджено, ще не використано",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:R2:C2:Q3",
+  "themeId": "technology",
+  "category": "Пік всліпу",
+  "kind": "main",
+  "difficulty": 3,
+  "source": "games/league_of_legends_special.json#/rounds/1/categories/1/questions/2",
+  "payload": {
+    "value": 600,
+    "q": "Якого чемпіона League of Legends зашифровано цими емоджі?",
+    "a": "Pyke.",
+    "type": "emoji",
+    "emoji": "❤️ ➡️ ⚔️ ❌ 💰"
+  },
+  "approvedAt": "2026-12-09",
+  "status": "затверджено, ще не використано",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:R2:C2:Q4",
+  "themeId": "technology",
+  "category": "Пік всліпу",
+  "kind": "main",
+  "difficulty": 4,
+  "source": "games/league_of_legends_special.json#/rounds/1/categories/1/questions/3",
+  "payload": {
+    "value": 800,
+    "q": "Якого чемпіона League of Legends зашифровано цими емоджі?",
+    "a": "Vel'Koz.",
+    "type": "emoji",
+    "emoji": "📐 3️⃣ 🔬 🧬 ☠️"
+  },
+  "approvedAt": "2026-12-09",
+  "status": "затверджено, ще не використано",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:R2:C2:Q5",
+  "themeId": "technology",
+  "category": "Пік всліпу",
+  "kind": "main",
+  "difficulty": 5,
+  "source": "games/league_of_legends_special.json#/rounds/1/categories/1/questions/4",
+  "payload": {
+    "value": 1000,
+    "q": "Якого чемпіона League of Legends зашифровано цими емоджі?",
+    "a": "Kassadin.",
+    "type": "emoji",
+    "emoji": "👨‍👧 🏜️ 🔍 1️⃣6️⃣ 💧 ✖️2️⃣"
+  },
+  "approvedAt": "2026-12-09",
+  "status": "затверджено, ще не використано",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:R2:C3:Q1",
+  "themeId": "technology",
+  "category": "Це був флеш?!",
+  "kind": "main",
+  "difficulty": 1,
+  "source": "games/league_of_legends_special.json#/rounds/1/categories/2/questions/0",
+  "payload": {
+    "value": 200,
+    "q": "Якому чемпіону належить цей звук здібності?",
+    "a": "Lee Sin.",
+    "type": "audio",
+    "media": "/media/lol_r2_c3_200_lee_sin.mp3"
+  },
+  "approvedAt": "2026-12-09",
+  "status": "затверджено, ще не використано",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:R2:C3:Q2",
+  "themeId": "technology",
+  "category": "Це був флеш?!",
+  "kind": "main",
+  "difficulty": 2,
+  "source": "games/league_of_legends_special.json#/rounds/1/categories/2/questions/1",
+  "payload": {
+    "value": 400,
+    "q": "Якому чемпіону належить цей звук здібності?",
+    "a": "Nasus.",
+    "type": "audio",
+    "media": "/media/lol_r2_c3_400_nasus.mp3"
+  },
+  "approvedAt": "2026-12-09",
+  "status": "затверджено, ще не використано",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:R2:C3:Q3",
+  "themeId": "technology",
+  "category": "Це був флеш?!",
+  "kind": "main",
+  "difficulty": 3,
+  "source": "games/league_of_legends_special.json#/rounds/1/categories/2/questions/2",
+  "payload": {
+    "value": 600,
+    "q": "Якому чемпіону належить цей звук здібності?",
+    "a": "Mordekaiser.",
+    "type": "audio",
+    "media": "/media/lol_r2_c3_600_mordekaiser.mp3"
+  },
+  "approvedAt": "2026-12-09",
+  "status": "затверджено, ще не використано",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:R2:C3:Q4",
+  "themeId": "technology",
+  "category": "Це був флеш?!",
+  "kind": "main",
+  "difficulty": 4,
+  "source": "games/league_of_legends_special.json#/rounds/1/categories/2/questions/3",
+  "payload": {
+    "value": 800,
+    "q": "Якому чемпіону належить цей звук здібності?",
+    "a": "Sona.",
+    "type": "audio",
+    "media": "/media/lol_r2_c3_800_sona.mp3"
+  },
+  "approvedAt": "2026-12-09",
+  "status": "затверджено, ще не використано",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:R2:C3:Q5",
+  "themeId": "technology",
+  "category": "Це був флеш?!",
+  "kind": "main",
+  "difficulty": 5,
+  "source": "games/league_of_legends_special.json#/rounds/1/categories/2/questions/4",
+  "payload": {
+    "value": 1000,
+    "q": "Якому чемпіону належить цей звук здібності?",
+    "a": "Ziggs.",
+    "type": "audioReveal",
+    "media": "/media/lol_r2_c3_1000_ziggs.mp3",
+    "revealValues": [
+      1000,
+      800,
+      600,
+      400,
+      200
+    ],
+    "revealSeconds": [
+      2,
+      5,
+      10,
+      17,
+      "full"
+    ]
+  },
+  "approvedAt": "2026-12-09",
+  "status": "затверджено, ще не використано",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:R2:C4:Q1",
+  "themeId": "technology",
+  "category": "200 років фотошопу",
+  "kind": "main",
+  "difficulty": 1,
+  "source": "games/league_of_legends_special.json#/rounds/1/categories/3/questions/0",
+  "payload": {
+    "value": 200,
+    "q": "Здібність якого чемпіона не мала з'явитися в цьому тімфайті?",
+    "a": "Jinx — R, Super Mega Death Rocket!",
+    "type": "imageReveal",
+    "image": "/media/lol_r2_c4_200_jinx_worlds.jpg",
+    "revealValues": [
+      200
+    ]
+  },
+  "approvedAt": "2026-12-09",
+  "status": "затверджено, ще не використано",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:R2:C4:Q2",
+  "themeId": "technology",
+  "category": "200 років фотошопу",
+  "kind": "main",
+  "difficulty": 2,
+  "source": "games/league_of_legends_special.json#/rounds/1/categories/3/questions/1",
+  "payload": {
+    "value": 400,
+    "q": "Що на цьому скриншоті суперечить ігровій механіці чемпіона?",
+    "a": "Jhin має п'ять поділок індикатора патронів замість чотирьох (на кадрі заряджена одна поділка, не всі п'ять).",
+    "type": "imageReveal",
+    "image": "/media/lol_r2_c4_400_jhin_five_bullets.jpg",
+    "revealValues": [
+      400
+    ]
+  },
+  "approvedAt": "2026-12-09",
+  "status": "затверджено, ще не використано",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:R2:C4:Q3",
+  "themeId": "technology",
+  "category": "200 років фотошопу",
+  "kind": "main",
+  "difficulty": 3,
+  "source": "games/league_of_legends_special.json#/rounds/1/categories/3/questions/2",
+  "payload": {
+    "value": 600,
+    "q": "Яка ігрова механіка порушена на цьому скриншоті?",
+    "a": "Farsight Ward (синій вард від Farsight Alteration) не може бути ціллю Teleport / Unleashed Teleport.",
+    "type": "imageReveal",
+    "image": "/media/lol_r2_c4_600_farsight_teleport_final.jpg",
+    "revealValues": [
+      600
+    ]
+  },
+  "approvedAt": "2026-12-09",
+  "status": "затверджено, ще не використано",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:R2:C4:Q4",
+  "themeId": "technology",
+  "category": "200 років фотошопу",
+  "kind": "main",
+  "difficulty": 4,
+  "source": "games/league_of_legends_special.json#/rounds/1/categories/3/questions/3",
+  "payload": {
+    "value": 800,
+    "q": "Яка ігрова механіка порушена на цьому скриншоті?",
+    "a": "Elder Dragon з'явився до отримання однією з команд душі дракона.",
+    "type": "imageReveal",
+    "image": "/media/lol_r2_c4_400_elder_dragon_clean.jpg",
+    "revealValues": [
+      800
+    ]
+  },
+  "approvedAt": "2026-12-09",
+  "status": "затверджено, ще не використано",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:R2:C4:Q5",
+  "themeId": "technology",
+  "category": "200 років фотошопу",
+  "kind": "main",
+  "difficulty": 5,
+  "source": "games/league_of_legends_special.json#/rounds/1/categories/3/questions/4",
+  "payload": {
+    "value": 1000,
+    "q": "Який предмет на цьому скриншоті має неможливі показники та чому?",
+    "a": "Dark Seal у Zeka (Ahri). За KDA 2/0/3 за звичайною механікою предмета максимум 2 × 2 + 3 × 1 = 7 стаків, а не 10.",
+    "type": "imageReveal",
+    "image": "/media/lol_r2_c4_1000_dark_seal_draft.jpg",
+    "revealValues": [
+      1000
+    ]
+  },
+  "approvedAt": "2026-12-09",
+  "status": "затверджено, ще не використано",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:R2:C5:Q1",
+  "themeId": "technology",
+  "category": "Ганк від ведучого",
+  "kind": "main",
+  "difficulty": 1,
+  "source": "games/league_of_legends_special.json#/rounds/1/categories/4/questions/0",
+  "payload": {
+    "value": 200,
+    "q": "Спочатку цей шлюб був політичною угодою. Вона потребувала воїна, здатного захистити її право на владу, а він — прихистку для залишків свого племені. Згодом між ними виникли справжні почуття. Назвіть обох чемпіонів.",
+    "a": "Ashe та Tryndamere."
+  },
+  "approvedAt": "2026-12-09",
+  "status": "затверджено, ще не використано",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:R2:C5:Q2",
+  "themeId": "technology",
+  "category": "Ганк від ведучого",
+  "kind": "main",
+  "difficulty": 2,
+  "source": "games/league_of_legends_special.json#/rounds/1/categories/4/questions/1",
+  "payload": {
+    "value": 400,
+    "q": "Представники цієї шляхетної родини з дитинства виховувалися на героїчних історіях своєї держави. Їхній дід урятував життя королю, а тітка очолила елітний військовий підрозділ. Проте вроджений дар молодшої дитини суперечив законам країни, яку захищав її старший брат. Назвіть їх.",
+    "a": "Garen та Lux."
+  },
+  "approvedAt": "2026-12-09",
+  "status": "затверджено, ще не використано",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:R2:C5:Q3",
+  "themeId": "technology",
+  "category": "Ганк від ведучого",
+  "kind": "main",
+  "difficulty": 3,
+  "source": "games/league_of_legends_special.json#/rounds/1/categories/4/questions/2",
+  "payload": {
+    "value": 600,
+    "q": "Двоє майбутніх чемпіонів виросли разом і були близькими друзями. Один із них був заручений із дівчиною на ім'я Yevnai, яка таємно мала романтичні стосунки з іншим. Згодом їхні шляхи розійшлися, а колишні друзі стали ворогами. Назвіть обох чоловіків.",
+    "a": "Shen та Zed."
+  },
+  "approvedAt": "2026-12-09",
+  "status": "затверджено, ще не використано",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:R2:C5:Q4",
+  "themeId": "technology",
+  "category": "Ганк від ведучого",
+  "kind": "main",
+  "difficulty": 4,
+  "source": "games/league_of_legends_special.json#/rounds/1/categories/4/questions/3",
+  "payload": {
+    "value": 800,
+    "q": "Між цими двома чемпіонами — тисячі років історії, але їх об'єднує спільна кров. Коли один із них опинився на межі смерті, його кров повернула іншого до життя. Воскреслий родич, своєю чергою, врятував життя власного нащадка. Назвіть обох.",
+    "a": "Azir та Sivir."
+  },
+  "approvedAt": "2026-12-09",
+  "status": "затверджено, ще не використано",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:R2:C5:Q5",
+  "themeId": "technology",
+  "category": "Ганк від ведучого",
+  "kind": "main",
+  "difficulty": 5,
+  "source": "games/league_of_legends_special.json#/rounds/1/categories/4/questions/4",
+  "payload": {
+    "value": 1000,
+    "q": "Історія кохання цих двох чемпіонів почалася з того, що жінка принесла чоловікові звістку про загибель його батька, учнівкою якого вона була. Вони разом вирушили в подорож, щоб ушанувати пам'ять загиблого, і поступово зблизилися, розповідаючи одне одному історії про нього. Назвіть майбутнє подружжя.",
+    "a": "Lucian та Senna."
+  },
+  "approvedAt": "2026-12-09",
+  "status": "затверджено, ще не використано",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:first-turn",
+  "themeId": "technology",
+  "category": "Кіберспорт: League of Legends",
+  "kind": "firstTurn",
+  "difficulty": null,
+  "source": "games/league_of_legends_special.json#/firstTurnQuiz",
+  "payload": {
+    "title": "Розіграш першого ходу",
+    "question": "20 січня 2018 року в матчі між Jin Air Green Wings та SK Telecom T1 гравець Teddy встановив неймовірний рекорд фарму в професійній грі League of Legends. З яким показником CS він завершив цей матч?",
+    "answer": 1465,
+    "unit": "CS"
+  },
+  "approvedAt": "2026-12-09",
+  "status": "затверджено, ще не використано",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:final",
+  "themeId": "technology",
+  "category": "Лор League of Legends",
+  "kind": "final",
+  "difficulty": null,
+  "source": "games/league_of_legends_special.json#/final",
+  "payload": {
+    "q": "У різні часи це місце називали Цитадельним мостом, Виючою аркою та Мостом скорботи. Колись тут відбулася битва, від якої залежала доля цілого регіону Рунтерри. Сьогодні гравці регулярно відтворюють битви в цьому місці, навіть не замислюючись про його минуле. Під якою назвою ця локація відома гравцям League of Legends?",
+    "a": "Howling Abyss — Виюча безодня (класична карта ARAM)."
+  },
+  "approvedAt": "2026-12-09",
+  "status": "затверджено, ще не використано",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:AUD1:Q2",
+  "themeId": "technology",
+  "category": "Механіки League of Legends",
+  "kind": "audience",
+  "difficulty": null,
+  "source": "games/league_of_legends_special.json#/audienceRounds/0/questions/1",
+  "payload": {
+    "q": "Пасивна здібність якого чемпіона заохочує його залишати свою лінію та збирати особливі предмети, розкидані по карті, за які він отримує досвід і відновлює ману?",
+    "options": [
+      "Ivern",
+      "Kindred",
+      "Thresh",
+      "Bard"
+    ],
+    "correct": 3
+  },
+  "approvedAt": "2026-12-09",
+  "status": "затверджено, ще не використано",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:AUD1:Q3",
+  "themeId": "technology",
+  "category": "Історія League of Legends",
+  "kind": "audience",
+  "difficulty": null,
+  "source": "games/league_of_legends_special.json#/audienceRounds/0/questions/2",
+  "payload": {
+    "q": "До 2019 року в League of Legends існувала карта, на якій команди з трьох гравців могли битися з гігантським павуком Vilemaw. Як називалася ця карта?",
+    "options": [
+      "Dominion",
+      "Twisted Treeline",
+      "Nexus Blitz",
+      "Howling Abyss"
+    ],
+    "correct": 1
+  },
+  "approvedAt": "2026-12-09",
+  "status": "затверджено, ще не використано",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:AUD2:Q1",
+  "themeId": "technology",
+  "category": "Лор League of Legends",
+  "kind": "audience",
+  "difficulty": null,
+  "source": "games/league_of_legends_special.json#/audienceRounds/1/questions/0",
+  "payload": {
+    "q": "Ця чемпіонка роками шукає легендарного героя Демасії, щоб передати йому могутній артефакт. Іронія полягає в тому, що вона сама, найімовірніше, і є тим героєм. Назвіть її.",
+    "options": [
+      "Quinn",
+      "Poppy",
+      "Kayle",
+      "Shyvana"
+    ],
+    "correct": 1
+  },
+  "approvedAt": "2026-12-09",
+  "status": "затверджено, ще не використано",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:AUD2:Q2",
+  "themeId": "technology",
+  "category": "Лор League of Legends",
+  "kind": "audience",
+  "difficulty": null,
+  "source": "games/league_of_legends_special.json#/audienceRounds/1/questions/1",
+  "payload": {
+    "q": "Яка чемпіонка служить божеству на ім'я Nagakabouros, одним із головних принципів якого є постійний рух?",
+    "options": [
+      "Leona",
+      "Karma",
+      "Illaoi",
+      "Diana"
+    ],
+    "correct": 2
+  },
+  "approvedAt": "2026-12-09",
+  "status": "затверджено, ще не використано",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:AUD2:Q3",
+  "themeId": "technology",
+  "category": "Історія предметів League of Legends",
+  "kind": "audience",
+  "difficulty": null,
+  "source": "games/league_of_legends_special.json#/audienceRounds/1/questions/2",
+  "payload": {
+    "q": "У 2011 році один предмет розділили на два: Rabadon's Deathcap отримав його атакувальні властивості, а Zhonya's Hourglass — захисні. Як називався оригінальний предмет?",
+    "options": [
+      "Deathfire Grasp",
+      "Zhonya's Ring",
+      "Will of the Ancients",
+      "Rod of Ages"
+    ],
+    "correct": 1
+  },
+  "approvedAt": "2026-12-09",
+  "status": "затверджено, ще не використано",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+### Інтернет і меми
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:R1:C5:Q1",
+  "themeId": "internet",
+  "category": "Ліга головного мозку",
+  "kind": "main",
+  "difficulty": 1,
+  "source": "games/league_of_legends_special.json#/rounds/0/categories/4/questions/0",
+  "payload": {
+    "value": 100,
+    "q": "Який чемпіон зайняв місце володаря пекла?",
+    "a": "Teemo.",
+    "type": "imageReveal",
+    "image": "/media/lol_r1_c5_100_teemo_satan.jpg",
+    "revealValues": [
+      100
+    ]
+  },
+  "approvedAt": "2026-12-09",
+  "status": "затверджено, ще не використано",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:R1:C5:Q2",
+  "themeId": "internet",
+  "category": "Ліга головного мозку",
+  "kind": "main",
+  "difficulty": 2,
+  "source": "games/league_of_legends_special.json#/rounds/0/categories/4/questions/1",
+  "payload": {
+    "value": 200,
+    "q": "Який чемпіон довів ShowMaker до такого стану?",
+    "a": "K'Sante.",
+    "type": "imageReveal",
+    "image": "/media/lol_r1_c5_200_ksante_showmaker_draft.jpg",
+    "revealValues": [
+      200
+    ]
+  },
+  "approvedAt": "2026-12-09",
+  "status": "затверджено, ще не використано",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:R1:C5:Q3",
+  "themeId": "internet",
+  "category": "Ліга головного мозку",
+  "kind": "main",
+  "difficulty": 3,
+  "source": "games/league_of_legends_special.json#/rounds/0/categories/4/questions/2",
+  "payload": {
+    "value": 300,
+    "q": "Хто зі стрімерів перетворив подібну статистику на власну філософію гри?",
+    "a": "TheBausffs (Baus).",
+    "type": "imageReveal",
+    "image": "/media/lol_r1_c5_300_thebausffs_good_death.jpg",
+    "revealValues": [
+      300
+    ]
+  },
+  "approvedAt": "2026-12-09",
+  "status": "затверджено, ще не використано",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:R1:C5:Q4",
+  "themeId": "internet",
+  "category": "Ліга головного мозку",
+  "kind": "main",
+  "difficulty": 4,
+  "source": "games/league_of_legends_special.json#/rounds/0/categories/4/questions/3",
+  "payload": {
+    "value": 400,
+    "q": "Якого анонсованого жартома чемпіона Riot перетворили на скін для його ж убивці?",
+    "a": "Urf — ламантин.",
+    "type": "imageReveal",
+    "image": "/media/lol_r1_c5_400_urf_investigation.jpg",
+    "revealValues": [
+      400
+    ]
+  },
+  "approvedAt": "2026-12-09",
+  "status": "затверджено, ще не використано",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:R1:C5:Q5",
+  "themeId": "internet",
+  "category": "Ліга головного мозку",
+  "kind": "main",
+  "difficulty": 5,
+  "source": "games/league_of_legends_special.json#/rounds/0/categories/4/questions/4",
+  "payload": {
+    "value": 500,
+    "q": "Згідно з легендарною мемною теорією League of Legends, деякі чемпіони досягають піку своєї сили не завдяки предметам чи рівню. Після якої кількості смертей активується цей феномен?",
+    "a": "10 (0/10 powerspike).",
+    "type": "imageReveal",
+    "image": "/media/lol_r1_c5_500_0_10_powerspike.jpg",
+    "revealValues": [
+      500
+    ]
+  },
+  "approvedAt": "2026-12-09",
+  "status": "затверджено, ще не використано",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
 <!-- QUESTION_TOPIC_INDEX_START -->
 ## Спільний тематичний покажчик
 
@@ -14681,7 +16254,7 @@
 
 Для архіву рівень 1–5 — початковий рядок у категорії; для нових основних питань — призначений редактором рівень. Стартові, фінальні, глядацькі й суто класичні питання можуть не мати рядка ціни. Збережено всі формати, включно з тими, які потребують перегляду; наявність у покажчику не означає автоматичний допуск у кожну випадкову гру.
 
-Разом: **598 посилань** — 574 основних записів і 24 вкладених питань.
+Разом: **656 посилань** — 632 основних записів і 24 вкладених питань.
 
 ### Кіно, серіали та анімація
 
@@ -14890,7 +16463,7 @@
 
 ### Музика
 
-**25 записів.**
+**28 записів.**
 
 | Початковий ID | Категорія / роль | Рівень | Питання — орієнтир для пошуку |
 |---|---|---|---|
@@ -14919,10 +16492,13 @@
 | `season3-streamers-vs-reality:R1:C2:Q4` | Євробачення та музичні меми | 2 | На якому міжнародному музичному конкурсі цей виступ став інтернет-сенсацією? |
 | `season3-streamers-vs-reality:R1:C2:Q5` | Попмузика: пісні та виконавці | 2 | Прослухайте фрагменти й назвіть пісню та виконавця. |
 | `season3-streamers-vs-reality:R2:C3:Q5` | Музичні винаходи та караоке | 4 | У 2004 році японський винахідник отримав Шнобелівську премію миру за створення розваги, яка, на думку організаторів премії, дала людям абсолютно новий… |
+| `league-of-legends-special:R1:C3:Q3` | Розлом FM | 3 | Якому чемпіону належить ця музична тема? |
+| `league-of-legends-special:R1:C3:Q5` | Розлом FM | 5 | Яка відома композиція League of Legends звучить в оркестровому виконанні? |
+| `league-of-legends-special:AUD1:Q1` | Музика League of Legends | — | У 2018 році Riot представили віртуальний музичний гурт K/DA. Як називався його дебютний сингл? |
 
 ### Ігри та технології
 
-**75 записів.**
+**125 записів.**
 
 | Початковий ID | Категорія / роль | Рівень | Питання — орієнтир для пошуку |
 |---|---|---|---|
@@ -15001,10 +16577,60 @@
 | `season3-streamers-vs-reality:AUD1:Q2` | Історія розробки аркадних ігор | — | У легендарній грі Space Invaders що менше ворогів залишалося на екрані, то швидше вони рухалися. Спочатку це навіть не було задумом розробника. Чому т… |
 | `season3-streamers-vs-reality:AUD1:Q3` | Історія ігрових франшиз | — | Першу Assassin's Creed спочатку розробляли як частину іншої популярної ігрової франшизи. Однак задум настільки змінився, що проєкт перетворився на сам… |
 | `season3-streamers-vs-reality:AUD2:Q2` | Історія сервісів розпізнавання музики | — | У 2002 році британці могли зателефонувати на короткий номер 2580, потримати телефон біля джерела звуку й отримати SMS із результатом. Який відомий сьо… |
+| `league-of-legends-special:R1:C1:Q1` | Одного разу в Рунтеррі | 1 | Колись цей чемпіон був жорстоким воїном, який вирушив до Іонії та зрубав священне дерево. Наслідки цього вчинку настільки змінили його, що тепер він п… |
+| `league-of-legends-special:R1:C1:Q2` | Одного разу в Рунтеррі | 2 | Мешканці Таргону подарували цьому чемпіону корону на знак захоплення його могутністю. Він охоче прийняв подарунок, навіть не підозрюючи, що саме цей п… |
+| `league-of-legends-special:R1:C1:Q3` | Одного разу в Рунтеррі | 3 | Цей чемпіон настільки захопився однією дівчиною, що навіть назвав на її честь свій найбільший інженерний винахід. Щоправда, освідчитися їй він так і н… |
+| `league-of-legends-special:R1:C1:Q4` | Одного разу в Рунтеррі | 4 | Одного разу ця чемпіонка вирішила врятувати групу дітей від нудного уроку історії. Поки батьки та місцева варта майже місяць шукали зниклих, діти пере… |
+| `league-of-legends-special:R1:C1:Q5` | Одного разу в Рунтеррі | 5 | У Демасії цього чемпіона знають під ім'ям Джарро Лайтфезер. Під вигаданим іменем він навіть здобув репутацію національного героя, хоча насправді поход… |
+| `league-of-legends-special:R1:C2:Q1` | Чат обмежено | 1 | Якого чемпіона League of Legends зашифровано цими емоджі? |
+| `league-of-legends-special:R1:C2:Q2` | Чат обмежено | 2 | Якого чемпіона League of Legends зашифровано цими емоджі? |
+| `league-of-legends-special:R1:C2:Q3` | Чат обмежено | 3 | Якого чемпіона League of Legends зашифровано цими емоджі? |
+| `league-of-legends-special:R1:C2:Q4` | Чат обмежено | 4 | Якого чемпіона League of Legends зашифровано цими емоджі? |
+| `league-of-legends-special:R1:C2:Q5` | Чат обмежено | 5 | Якого чемпіона League of Legends зашифровано цими емоджі? |
+| `league-of-legends-special:R1:C3:Q1` | Розлом FM | 1 | Якому чемпіону належить ця репліка? |
+| `league-of-legends-special:R1:C3:Q2` | Розлом FM | 2 | Якому чемпіону належить ця здібність? |
+| `league-of-legends-special:R1:C3:Q4` | Розлом FM | 4 | До якого чемпіона звертається Smolder у цій репліці? |
+| `league-of-legends-special:R1:C4:Q1` | Riot, у нас дитина | 1 | Яких двох чемпіонів League of Legends поєднано на цьому зображенні? |
+| `league-of-legends-special:R1:C4:Q2` | Riot, у нас дитина | 2 | Яких двох чемпіонів League of Legends поєднано на цьому зображенні? |
+| `league-of-legends-special:R1:C4:Q3` | Riot, у нас дитина | 3 | Яких двох чемпіонів League of Legends поєднано на цьому зображенні? |
+| `league-of-legends-special:R1:C4:Q4` | Riot, у нас дитина | 4 | Яких двох чемпіонів League of Legends поєднано на цьому зображенні? |
+| `league-of-legends-special:R1:C4:Q5` | Riot, у нас дитина | 5 | Яких двох чемпіонів League of Legends поєднано на цьому зображенні? |
+| `league-of-legends-special:R2:C1:Q1` | Лор глибший за твій пул | 1 | У Демасії готували весілля, на якому мав бути присутній навіть король. Однак наречена публічно відмовилася від шлюбу, спричинивши скандал, який зрешто… |
+| `league-of-legends-special:R2:C1:Q2` | Лор глибший за твій пул | 2 | Колись цей чемпіон був допитливим мандрівником, який хотів опанувати небесну магію. Однак один із наймогутніших тиранів Рунтерри ув'язнив його в Безсм… |
+| `league-of-legends-special:R2:C1:Q3` | Лор глибший за твій пул | 3 | У Рунтеррі є чемпіонка, яка проникає у чужі сни, щоб підтримувати сон стародавніх істот, пробудження яких загрожує існуванню всього світу. Іронія поля… |
+| `league-of-legends-special:R2:C1:Q4` | Лор глибший за твій пул | 4 | Колись у Фрельйорді існувала спільнота майстрів Hearthblood, представники якої присвятили своє життя ремеслу. Однак за одну катастрофічну ніч усе, що … |
+| `league-of-legends-special:R2:C1:Q5` | Лор глибший за твій пул | 5 | Протягом століть воїн на ім'я Ledros намагався повернути спогади своєї коханої, показуючи їй срібний медальйон із двома переплетеними трояндами. Коли … |
+| `league-of-legends-special:R2:C2:Q1` | Пік всліпу | 1 | Якого чемпіона League of Legends зашифровано цими емоджі? |
+| `league-of-legends-special:R2:C2:Q2` | Пік всліпу | 2 | Якого чемпіона League of Legends зашифровано цими емоджі? |
+| `league-of-legends-special:R2:C2:Q3` | Пік всліпу | 3 | Якого чемпіона League of Legends зашифровано цими емоджі? |
+| `league-of-legends-special:R2:C2:Q4` | Пік всліпу | 4 | Якого чемпіона League of Legends зашифровано цими емоджі? |
+| `league-of-legends-special:R2:C2:Q5` | Пік всліпу | 5 | Якого чемпіона League of Legends зашифровано цими емоджі? |
+| `league-of-legends-special:R2:C3:Q1` | Це був флеш?! | 1 | Якому чемпіону належить цей звук здібності? |
+| `league-of-legends-special:R2:C3:Q2` | Це був флеш?! | 2 | Якому чемпіону належить цей звук здібності? |
+| `league-of-legends-special:R2:C3:Q3` | Це був флеш?! | 3 | Якому чемпіону належить цей звук здібності? |
+| `league-of-legends-special:R2:C3:Q4` | Це був флеш?! | 4 | Якому чемпіону належить цей звук здібності? |
+| `league-of-legends-special:R2:C3:Q5` | Це був флеш?! | 5 | Якому чемпіону належить цей звук здібності? |
+| `league-of-legends-special:R2:C4:Q1` | 200 років фотошопу | 1 | Здібність якого чемпіона не мала з'явитися в цьому тімфайті? |
+| `league-of-legends-special:R2:C4:Q2` | 200 років фотошопу | 2 | Що на цьому скриншоті суперечить ігровій механіці чемпіона? |
+| `league-of-legends-special:R2:C4:Q3` | 200 років фотошопу | 3 | Яка ігрова механіка порушена на цьому скриншоті? |
+| `league-of-legends-special:R2:C4:Q4` | 200 років фотошопу | 4 | Яка ігрова механіка порушена на цьому скриншоті? |
+| `league-of-legends-special:R2:C4:Q5` | 200 років фотошопу | 5 | Який предмет на цьому скриншоті має неможливі показники та чому? |
+| `league-of-legends-special:R2:C5:Q1` | Ганк від ведучого | 1 | Спочатку цей шлюб був політичною угодою. Вона потребувала воїна, здатного захистити її право на владу, а він — прихистку для залишків свого племені. З… |
+| `league-of-legends-special:R2:C5:Q2` | Ганк від ведучого | 2 | Представники цієї шляхетної родини з дитинства виховувалися на героїчних історіях своєї держави. Їхній дід урятував життя королю, а тітка очолила еліт… |
+| `league-of-legends-special:R2:C5:Q3` | Ганк від ведучого | 3 | Двоє майбутніх чемпіонів виросли разом і були близькими друзями. Один із них був заручений із дівчиною на ім'я Yevnai, яка таємно мала романтичні стос… |
+| `league-of-legends-special:R2:C5:Q4` | Ганк від ведучого | 4 | Між цими двома чемпіонами — тисячі років історії, але їх об'єднує спільна кров. Коли один із них опинився на межі смерті, його кров повернула іншого д… |
+| `league-of-legends-special:R2:C5:Q5` | Ганк від ведучого | 5 | Історія кохання цих двох чемпіонів почалася з того, що жінка принесла чоловікові звістку про загибель його батька, учнівкою якого вона була. Вони разо… |
+| `league-of-legends-special:first-turn` | Кіберспорт: League of Legends | — | 20 січня 2018 року в матчі між Jin Air Green Wings та SK Telecom T1 гравець Teddy встановив неймовірний рекорд фарму в професійній грі League of Legen… |
+| `league-of-legends-special:final` | Лор League of Legends | — | У різні часи це місце називали Цитадельним мостом, Виючою аркою та Мостом скорботи. Колись тут відбулася битва, від якої залежала доля цілого регіону … |
+| `league-of-legends-special:AUD1:Q2` | Механіки League of Legends | — | Пасивна здібність якого чемпіона заохочує його залишати свою лінію та збирати особливі предмети, розкидані по карті, за які він отримує досвід і відно… |
+| `league-of-legends-special:AUD1:Q3` | Історія League of Legends | — | До 2019 року в League of Legends існувала карта, на якій команди з трьох гравців могли битися з гігантським павуком Vilemaw. Як називалася ця карта? |
+| `league-of-legends-special:AUD2:Q1` | Лор League of Legends | — | Ця чемпіонка роками шукає легендарного героя Демасії, щоб передати йому могутній артефакт. Іронія полягає в тому, що вона сама, найімовірніше, і є тим… |
+| `league-of-legends-special:AUD2:Q2` | Лор League of Legends | — | Яка чемпіонка служить божеству на ім'я Nagakabouros, одним із головних принципів якого є постійний рух? |
+| `league-of-legends-special:AUD2:Q3` | Історія предметів League of Legends | — | У 2011 році один предмет розділили на два: Rabadon's Deathcap отримав його атакувальні властивості, а Zhonya's Hourglass — захисні. Як називався оригі… |
 
 ### Інтернет і меми
 
-**60 записів.**
+**65 записів.**
 
 | Початковий ID | Категорія / роль | Рівень | Питання — орієнтир для пошуку |
 |---|---|---|---|
@@ -15068,6 +16694,11 @@
 | `halloween-special-2026:R1:C5:Q5` | Меми з того світу | 5 | У 1998 році ця сторінка з танцюючими гризунами перетворилася на один із перших вірусних хітів інтернету. Звучала там сильно прискорена мелодія, яку ав… |
 | `season3-streamers-vs-reality:AUD2:Q1` | Історія стримінгових платформ | — | Історія Twitch почалася з експериментального інтернет-шоу у 2007 році. Тоді один із засновників платформи майже цілодобово транслював дещо зовсім не п… |
 | `season3-streamers-vs-reality:AUD2:Q3` | Історія відеоплатформ | — | Сьогодні YouTube — це музика, меми, стріми та мільйони різноманітних відео. Однак його засновники спочатку мали зовсім іншу ідею щодо призначення плат… |
+| `league-of-legends-special:R1:C5:Q1` | Ліга головного мозку | 1 | Який чемпіон зайняв місце володаря пекла? |
+| `league-of-legends-special:R1:C5:Q2` | Ліга головного мозку | 2 | Який чемпіон довів ShowMaker до такого стану? |
+| `league-of-legends-special:R1:C5:Q3` | Ліга головного мозку | 3 | Хто зі стрімерів перетворив подібну статистику на власну філософію гри? |
+| `league-of-legends-special:R1:C5:Q4` | Ліга головного мозку | 4 | Якого анонсованого жартома чемпіона Riot перетворили на скін для його ж убивці? |
+| `league-of-legends-special:R1:C5:Q5` | Ліга головного мозку | 5 | Згідно з легендарною мемною теорією League of Legends, деякі чемпіони досягають піку своєї сили не завдяки предметам чи рівню. Після якої кількості см… |
 
 ### Наука та природа
 

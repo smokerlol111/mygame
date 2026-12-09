@@ -105,5 +105,13 @@
     "description": "Сезон 3 • Гра #1 • 50 основних питань, старт, фінал і 6 спецклітинок • тестова версія",
     "file": "season3_streamers_vs_reality.json",
     "enabled": true
+  },
+  {
+    "id": "league-of-legends-special",
+    "title": "LEAGUE OF LEGENDS SPECIAL — ТЕСТ 50 ПИТАНЬ",
+    "icon": "🎮",
+    "description": "50 основних питань, старт, фінал, 6 спецклітинок та 2 глядацькі раунди • тестова версія",
+    "file": "league_of_legends_special.json",
+    "enabled": true
   }
 ]

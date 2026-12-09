@@ -22,12 +22,18 @@ function createSpecialCells({ getRoomGame }) {
         && !!String(q.emoji || "").trim()
         && !q.media && !q.image && !q.audio && !q.video
         && !q.numericAnswer && !q.answerImage && !q.answerVideo;
+      // Only explicitly opted-in, fixed, single-stage photo questions can be specials.
+      const fixedImageEligible = q => game.specialSetup.allowImageSpecials === true
+        && q?.type === "imageReveal" && !q.cat && !q.media && !q.audio && !q.video
+        && !q.numericAnswer && !q.answerImage && !q.answerVideo
+        && /^\/media\/[a-zA-Z0-9._-]+\.(jpg|jpeg|png|webp)$/i.test(q.image || "")
+        && Array.isArray(q.revealValues) && q.revealValues.length === 1 && Number(q.revealValues[0]) === Number(q.value);
       // Keep existing fixed emoji cats/VA-BANKs; a fixed emoji duel requires opt-in.
       for (const [key, kind] of Object.entries(game.specialSetup.fixed || {})) {
         const [ri, ci, qi] = key.split(":").map(Number);
         const q = game.rounds?.[ri]?.categories?.[ci]?.questions?.[qi];
         if (
-          (normal(q) || (q?.type === "emoji" && (["cat", "va_bank"].includes(kind) || (kind === "duel" && emojiEligible(q)))))
+          (normal(q) || (fixedImageEligible(q) && ["va_bank", "duel"].includes(kind)) || (q?.type === "emoji" && (["cat", "va_bank"].includes(kind) || (kind === "duel" && emojiEligible(q)))))
           && ["cat", "duel", "va_bank"].includes(kind)
         )
           out[key] = kind;
