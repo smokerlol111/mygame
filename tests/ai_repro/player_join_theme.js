@@ -101,7 +101,7 @@ async function main() {
     const lateReply=win.lookupReplies[2].reply;
     win.eval('socket.timeout=originalTimeout');
     doc.getElementById('join').click();
-    await waitFor(()=>doc.getElementById('leaveRoom'),'actual join still works');
+    await waitFor(()=>doc.getElementById('leaveRoom')?.hidden === false,'actual join still works');
     assert.equal(doc.body.dataset.uiTheme,'halloween');
     lateReply(null,{ok:true,code:room.code,uiTheme:null});
     assert.equal(doc.body.dataset.uiTheme,'halloween','pending login response cannot override joined state');

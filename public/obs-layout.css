@@ -1,0 +1,147 @@
+/* Standard OBS layout. Edit this block to resize the entire scene.
+ * vw/vh are percentages of the Browser Source width/height.
+ * Text/media grow to their content size, within their caps and shared area.
+ * Derived values below keep the main area and four camera slots aligned.
+ * Configuration guide: docs/OBS_LAYOUT.md.
+ */
+body.screen:not([data-ui-theme="halloween"]) {
+  --obs-host-width: 16.5vw;
+  --obs-column-gap: 1.2vw;
+  --obs-right-inset: 1.25vw;
+  --obs-top-inset: 1.1vh;
+  --obs-bottom-inset: 1.1vh;
+  --obs-row-gap: .75vh;
+  --obs-player-gap: .8vw;
+  --obs-caption-height: 4vh;
+  --obs-frame-border: 2px;
+  --obs-corner-radius: 14px;
+  --obs-text-max-height: 35vh;
+  --obs-text-empty-height: 4vh;
+  --obs-media-max-height: 55vh;
+  --obs-media-empty-height: 4vh;
+  --obs-answer-height: 8.5vh;
+
+  --obs-main-left: calc(var(--obs-host-width) + var(--obs-column-gap));
+  --obs-main-width: calc(100vw - var(--obs-main-left) - var(--obs-right-inset));
+  --obs-player-width: calc((var(--obs-main-width) - 3 * var(--obs-player-gap)) / 4);
+  /* Default camera window is 16:9; this height can also be set in vh or px. */
+  --obs-player-video-height: calc((var(--obs-player-width) - 2 * var(--obs-frame-border)) * 9 / 16);
+  --obs-players-height: calc(var(--obs-player-video-height) + var(--obs-caption-height) + 2 * var(--obs-frame-border));
+}
+
+body.screen:not([data-ui-theme="halloween"]) .wrap {
+  left: var(--obs-main-left);
+  right: var(--obs-right-inset);
+  top: var(--obs-top-inset);
+  bottom: calc(var(--obs-bottom-inset) + var(--obs-players-height) + var(--obs-row-gap));
+  padding: 0 !important;
+  min-width: 0;
+}
+body.screen:not([data-ui-theme="halloween"]) .cameraSafe {
+  width: var(--obs-host-width) !important;
+}
+body.screen:not([data-ui-theme="halloween"]) .obsGameLayout {
+  grid-template-rows: minmax(0, 1fr) minmax(0, var(--obs-answer-height));
+  gap: var(--obs-row-gap);
+}
+body.screen:not([data-ui-theme="halloween"]) .obsSegment {
+  border-radius: var(--obs-corner-radius);
+}
+body.screen:not([data-ui-theme="halloween"]) .obsQuestionContent { position: relative; min-height: 0; display: flex; flex-direction: column; gap: var(--obs-row-gap); }
+body.screen:not([data-ui-theme="halloween"]) .obsSegmentQuestion { flex: 0 0 auto; max-height: var(--obs-text-max-height); margin: 0; }
+body.screen:not([data-ui-theme="halloween"]) .obsSegmentAnswer { grid-row: 2; margin: 0; }
+body.screen:not([data-ui-theme="halloween"]) #app :is(.obsSegmentQuestion, .obsSegmentAnswer) { margin: 0; }
+body.screen:not([data-ui-theme="halloween"]) .obsSegmentMedia {
+  position: relative;
+  flex: 0 0 auto;
+  display: flex;
+  max-height: var(--obs-media-max-height);
+  overflow: hidden;
+}
+body.screen:not([data-ui-theme="halloween"]) #app .scorebar,
+body.screen:not([data-ui-theme="halloween"]) .obsSegmentPlayers { display: none; }
+
+body.screen:not([data-ui-theme="halloween"]) #app .obsSegmentMedia :is(.media-question, .imageRevealWrap) {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 0;
+  height: auto !important;
+  max-height: none;
+  margin: 0 !important;
+}
+body.screen:not([data-ui-theme="halloween"]) #app .obsSegmentMedia .imageRevealFrame {
+  flex: 0 0 auto;
+  min-height: 0;
+  height: auto !important;
+  max-height: none;
+}
+body.screen:not([data-ui-theme="halloween"]) #app .obsSegmentMedia :is(img, video) {
+  min-height: 0;
+  flex: 0 0 auto;
+  width: auto !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  object-fit: contain !important;
+}
+body.screen:not([data-ui-theme="halloween"]) #app .obsSegmentMedia .emojiQuestion {
+  font-size: clamp(30px, 5vw, 90px);
+  overflow-wrap: anywhere;
+}
+body.screen:not([data-ui-theme="halloween"]) .obsMediaContent { position: absolute; display: flex; flex-direction: column; align-items: center; transform-origin: top left; }
+body.screen:not([data-ui-theme="halloween"]) .obsLayoutMeasure { position: absolute; width: 0; visibility: hidden; pointer-events: none; }
+body.screen:not([data-ui-theme="halloween"]) .obsSegmentQuestion .question:empty { display: none; }
+body.screen:not([data-ui-theme="halloween"]) .obsFitViewport { position: relative; overflow: clip; }
+body.screen:not([data-ui-theme="halloween"]) .obsFitContent { position: absolute; display: flow-root; transform-origin: top left; }
+body.screen:not([data-ui-theme="halloween"]) .obsFitContent > .panel:first-child { margin-top: 0 !important; }
+body.screen:not([data-ui-theme="halloween"]) :is(.obsSegmentQuestion, .obsSegmentAnswer) > .obsFitContent { display: flex; flex-direction: column; align-items: center; }
+body.screen:not([data-ui-theme="halloween"]) #app > .center { margin: 0 !important; height: 5vh; display: flex; align-items: center; justify-content: center; gap: .4em; line-height: 1.5 !important; font-size: clamp(18px, 1.5vw, 28px) !important; }
+body.screen:not([data-ui-theme="halloween"]) #app > .center b { font-size: inherit !important; max-width: 55%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+body.screen:not([data-ui-theme="halloween"]) #app .grid {
+  margin: 0;
+  box-sizing: border-box;
+  height: calc(100% - 5vh);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-rows: minmax(0, .8fr) repeat(5, minmax(0, 1fr));
+  gap: var(--obs-row-gap) var(--obs-player-gap);
+}
+body.screen:not([data-ui-theme="halloween"]) #app :is(.cat, .tile) { min-height: 0; padding: .6vh; }
+body.screen:not([data-ui-theme="halloween"]) #app .tile { font-size: clamp(18px, 2.7vw, 52px); line-height: 1.2; display: grid; place-items: center; }
+body.screen:not([data-ui-theme="halloween"]) #app .cat { font-size: clamp(12px, 1.1vw, 23px); line-height: 1.2; display: grid; place-items: center; }
+
+#obsPlayerCameras {
+  position: fixed;
+  left: var(--obs-main-left);
+  right: var(--obs-right-inset);
+  bottom: var(--obs-bottom-inset);
+  height: var(--obs-players-height);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--obs-player-gap);
+}
+.obs-player-camera {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  box-sizing: border-box;
+  border: var(--obs-frame-border) solid #63527d;
+  border-radius: var(--obs-corner-radius);
+  background: #100d20;
+  overflow: hidden;
+}
+.obs-player-camera .camera-window { position: relative; flex: 1; min-height: 0; display: grid; place-items: center; background: radial-gradient(ellipse at bottom, #302445, #100d20); }
+.obs-player-camera .camera-placeholder { color: #9588aa; font-size: clamp(11px, 1vw, 18px); letter-spacing: .12em; }
+.obs-player-camera .camera-status { position: absolute; top: .7vh; right: .4vw; padding: .3vh .4vw; border-radius: 6px; background: #191224; color: #ffe3a1; font-size: clamp(10px, .8vw, 16px); }
+.obs-player-camera .camera-status:empty { display: none; }
+.obs-player-camera .camera-caption { flex: 0 0 var(--obs-caption-height); min-height: 0; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: .5vw; padding: 0 .7vw; border-top: 1px solid #63527d; background: linear-gradient(#2e233f, #1a1428); }
+.obs-player-camera .camera-caption b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: clamp(12px, 1.15vw, 23px); }
+.obs-player-camera .camera-caption > span { flex-shrink: 0; font-weight: 900; font-size: clamp(16px, 1.5vw, 30px); font-variant-numeric: tabular-nums; color: #ffd86b; }
+.obs-player-camera.is-empty { border-style: dashed; }
+.obs-player-camera.is-speaking { border-color: #8ee8b5; box-shadow: 0 0 12px #8ee8b550; }
+.obs-player-camera.is-speaking .camera-caption { background: #1d4432; }
+.obs-player-camera.is-answering { border-color: #e4bd59; box-shadow: 0 0 16px #e4bd5960; }
+.obs-player-camera.is-answering .camera-caption { background: #55401d; }
+.obs-player-camera.answer-wrong { border-color: #e68a96; }
+.obs-player-camera.answer-wrong .camera-caption { background: #502733; }

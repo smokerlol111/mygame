@@ -1,0 +1,122 @@
+<div id="obs-segments">
+  <style>
+    #obs-segments { color: var(--foreground); }
+    #obs-segments .scene-label { margin-bottom: 12px; padding-right: 95px; }
+    #obs-segments .obs-scene {
+      --obs-bg: light-dark(#f3f1f8, #100b20);
+      --obs-panel: light-dark(#e8e2f2, #211634);
+      --obs-text: light-dark(#30233f, #f1e9fa);
+      --obs-line: light-dark(#9c8eaf, #78618e);
+      --obs-camera: light-dark(#e4e7ec, #18202d);
+      --obs-media: light-dark(#e2e5f1, #1b223b);
+      --obs-answer: light-dark(#eee5cd, #3b3020);
+      --obs-answer-line: light-dark(#9b7a36, #c3a45d);
+      aspect-ratio: 16 / 9; width: 100%; box-sizing: border-box;
+      background: var(--obs-bg); color: var(--obs-text);
+      padding: 1.1%; display: grid; gap: 1.1%;
+      font: 400 14px system-ui, sans-serif;
+    }
+    #obs-segments .standard-scene { grid-template-columns: 16.5% minmax(0,1fr); }
+    #obs-segments .standard-main { display: grid; grid-template-rows: 32fr 43fr 9fr 11fr; gap: 1.6%; min-height: 0; min-width: 0; }
+    #obs-segments .zone {
+      box-sizing: border-box; min-width: 0; min-height: 0;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      padding: 8px; gap: 5px; border: 1px solid var(--obs-line);
+      background: var(--obs-panel); text-align: center; overflow-wrap: anywhere;
+    }
+    #obs-segments .zone b { font-weight: 500; }
+    #obs-segments .zone .zone-note { font-size: 12px; }
+    #obs-segments .external { border-style: dashed; background: var(--obs-camera); }
+    #obs-segments .media-zone { background: var(--obs-media); }
+    #obs-segments .answer-zone { background: var(--obs-answer); border-color: var(--obs-answer-line); padding: 4px; }
+    #obs-segments .zone-key { font-weight: 500; }
+    #obs-segments .zone-short { display: none; font-weight: 500; }
+    #obs-segments .score-strip, #obs-segments .camera-strip { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 1.4%; min-width: 0; min-height: 0; }
+    #obs-segments .score-strip .zone { padding: 3px; gap: 2px; }
+    #obs-segments .halloween-scene { grid-template-columns: minmax(0,1fr) 21%; grid-template-rows: 11% minmax(0,1fr) 23%; padding: 1.1% 2.2%; gap: 1.5%; }
+    #obs-segments .header-zone { grid-column: 1 / -1; flex-direction: row; justify-content: space-between; text-align: left; }
+    #obs-segments .header-zone .zone-note { text-align: right; }
+    #obs-segments .halloween-main { display: grid; grid-template-columns: 1.45fr 1fr; grid-template-rows: minmax(0,1fr) 18%; gap: 2%; min-width: 0; min-height: 0; }
+    #obs-segments .halloween-main .answer-zone { grid-column: 1 / -1; }
+    #obs-segments .broadcast { grid-column: 2; grid-row: 2 / 4; display: grid; grid-template-rows: 29fr 46fr 22fr; gap: 2%; min-height: 0; }
+    #obs-segments .camera-strip { grid-column: 1; grid-row: 3; }
+    #obs-segments .camera-strip .zone { padding: 4px; justify-content: space-between; }
+    #obs-segments .camera-strip .caption { width: 100%; border-top: 1px solid var(--obs-line); padding-top: 5px; }
+    #obs-segments .map-legend { margin-top: 14px; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px 24px; }
+    #obs-segments .legend-item { display: flex; align-items: baseline; gap: 9px; }
+    #obs-segments .legend-key { font-weight: 500; min-width: 16px; }
+    #obs-segments .drawing-note { margin-top: 12px; }
+    @media(max-width:700px) {
+      #obs-segments .obs-scene { font-size: 12px; }
+      #obs-segments .zone { padding: 5px; gap: 3px; }
+      #obs-segments .zone .zone-note { display: none; }
+    }
+    @media(max-width:520px) {
+      #obs-segments .zone-label, #obs-segments .zone .caption { display: none; }
+      #obs-segments .zone-short { display: inline; font-size: 11px; line-height: 1; }
+      #obs-segments .zone { padding: 0; }
+      #obs-segments .header-zone { justify-content: center; }
+      #obs-segments .map-legend { grid-template-columns: 1fr; gap: 6px; }
+    }
+  </style>
+  <div class="viz-carousel" aria-label="Сегментні схеми поточних компонувань OBS" data-previous-label="Попереднє" data-next-label="Наступне">
+    <section data-variant="Стандартне" aria-label="Стандартне компонування OBS">
+      <div class="scene-label">Стандартне компонування · екран питання · 16:9</div>
+      <div class="obs-scene standard-scene" role="img" aria-label="Ліворуч постійна зона камери A. Праворуч зверху вниз: питання B, медіа C, відповідь D, чотири картки гравців E.">
+        <div class="zone external"><b class="zone-label">A · Зона камери</b><span class="zone-note">Окреме джерело OBS</span><span class="zone-short">A</span></div>
+        <div class="standard-main">
+          <div class="zone"><b class="zone-label">B · Питання</b><span class="zone-note">Текст · категорія / ціна · стан раунду</span><span class="zone-short">B</span></div>
+          <div class="zone media-zone"><b class="zone-label">C · Медіа</b><span class="zone-note">Фото / відео / аудіо / емоджі</span><span class="zone-short">C</span></div>
+          <div class="zone answer-zone"><b class="zone-label">D · Відповідь або хто відповідає</b><span class="zone-short">D</span></div>
+          <div class="score-strip">
+            <div class="zone"><b class="zone-label">E · Гравець 1</b><span class="zone-note">Ім’я · бали</span><span class="zone-short">E₁</span></div>
+            <div class="zone"><b class="zone-label">E · Гравець 2</b><span class="zone-note">Ім’я · бали</span><span class="zone-short">E₂</span></div>
+            <div class="zone"><b class="zone-label">E · Гравець 3</b><span class="zone-note">Ім’я · бали</span><span class="zone-short">E₃</span></div>
+            <div class="zone"><b class="zone-label">E · Гравець 4</b><span class="zone-note">Ім’я · бали</span><span class="zone-short">E₄</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="map-legend">
+        <div class="legend-item"><span class="legend-key">A</span><span>Ліва зона під камеру OBS; резерв на всю висоту.</span></div>
+        <div class="legend-item"><span class="legend-key">B</span><span>Текст питання та інформація про поточний етап.</span></div>
+        <div class="legend-item"><span class="legend-key">C</span><span>Медіапідказка; без медіа блок прихований.</span></div>
+        <div class="legend-item"><span class="legend-key">D</span><span>Правильна відповідь або ім’я того, хто відповідає.</span></div>
+        <div class="legend-item"><span class="legend-key">E</span><span>Чотири картки: імена, бали та стан гравців.</span></div>
+      </div>
+      <div class="drawing-note text-small">Схема зон, не креслення точних відступів. На дошці центральну область займає поле категорій і питань.</div>
+    </section>
+    <section data-variant="Halloween" aria-label="Компонування OBS у темі Halloween" hidden>
+      <div class="scene-label">Halloween · екран питання з медіа · 16:9</div>
+      <div class="obs-scene halloween-scene" role="img" aria-label="Шапка F зверху. У центрі ліворуч медіа C, поруч питання B, під ними відповідь D. Унизу чотири камери гравців E з іменами й балами. Праворуч постійна колонка: камера ведучого A, чат G, донати H.">
+        <div class="zone header-zone"><b class="zone-label">F · Назва квізу · категорія / ціна</b><span class="zone-note">Раунд · код кімнати</span><span class="zone-short">F</span></div>
+        <div class="halloween-main">
+          <div class="zone media-zone"><b class="zone-label">C · Медіа</b><span class="zone-note">Фото / відео / аудіо / емоджі</span><span class="zone-short">C</span></div>
+          <div class="zone"><b class="zone-label">B · Питання</b><span class="zone-note">Текст · таймер при відповідній механіці</span><span class="zone-short">B</span></div>
+          <div class="zone answer-zone"><b class="zone-label">D · Відповідь / хто відповідає</b><span class="zone-short">D</span></div>
+        </div>
+        <div class="broadcast">
+          <div class="zone external"><b class="zone-label">A · Камера ведучого</b><span class="zone-note">Окреме джерело OBS</span><span class="zone-short">A</span></div>
+          <div class="zone external"><b class="zone-label">G · Чат</b><span class="zone-note">Чат трансляції</span><span class="zone-short">G</span></div>
+          <div class="zone external"><b class="zone-label">H · Донати</b><span class="zone-short">H</span></div>
+        </div>
+        <div class="camera-strip">
+          <div class="zone external"><span class="zone-label">E · Камера 1</span><span class="caption zone-label">Ім’я · бали</span><span class="zone-short">E₁</span></div>
+          <div class="zone external"><span class="zone-label">E · Камера 2</span><span class="caption zone-label">Ім’я · бали</span><span class="zone-short">E₂</span></div>
+          <div class="zone external"><span class="zone-label">E · Камера 3</span><span class="caption zone-label">Ім’я · бали</span><span class="zone-short">E₃</span></div>
+          <div class="zone external"><span class="zone-label">E · Камера 4</span><span class="caption zone-label">Ім’я · бали</span><span class="zone-short">E₄</span></div>
+        </div>
+      </div>
+      <div class="map-legend">
+        <div class="legend-item"><span class="legend-key">A</span><span>Постійна камера ведучого праворуч.</span></div>
+        <div class="legend-item"><span class="legend-key">B</span><span>Текст питання поруч із медіа; без медіа — ширше.</span></div>
+        <div class="legend-item"><span class="legend-key">C</span><span>Велика медіапідказка зліва від питання.</span></div>
+        <div class="legend-item"><span class="legend-key">D</span><span>Смуга відповіді під питанням і медіа.</span></div>
+        <div class="legend-item"><span class="legend-key">E</span><span>Чотири камери гравців унизу, з іменами та балами.</span></div>
+        <div class="legend-item"><span class="legend-key">F</span><span>Шапка: назва, категорія, ціна, раунд і код.</span></div>
+        <div class="legend-item"><span class="legend-key">G</span><span>Постійний блок чату трансляції.</span></div>
+        <div class="legend-item"><span class="legend-key">H</span><span>Постійний блок донатів і підтримки.</span></div>
+      </div>
+      <div class="drawing-note text-small">Пунктир — місця під окремі джерела OBS. Центральний вміст змінюється, позиції камер, чату й донатів зберігаються.</div>
+    </section>
+  </div>
+</div>

@@ -189,7 +189,8 @@ async function main() {
       if (view === 'host') assert.ok(doc.querySelector('#halloweenIdentity strong').textContent.includes('HALLOWEEN'));
       else {
         assert.equal(doc.getElementById('halloweenIdentity'), null, 'PLAYER keeps the standard header geometry');
-        assert.ok(doc.querySelector('.wrap > .brand'), 'standard PLAYER brand is retained');
+        assert.ok(doc.querySelector('.wrap > .playerPageHeader > .brand'), 'PLAYER brand is retained in the persistent header');
+        assert.equal(doc.querySelectorAll('#playerCameras .playerCameraWindow').length, 4, 'PLAYER has its own fixed windows');
       }
       assert.equal(win.eval('socket === QuizPreview.socket'), true, 'preview never connects the real socket');
       const identity = doc.getElementById('halloweenIdentity'), emblem = identity?.querySelector('img');
@@ -286,7 +287,7 @@ async function main() {
     const hostPage = await loadPage('/host', { sgHostKey: 'theme-regression', sgHostToken: switchRoom.hostToken, sgRoomCode: switchRoom.code });
     const playerPage = await loadPage(`/play?room=${switchRoom.code}`, { sgCode: switchRoom.code, sgPlayerKey: switchJoin.playerKey, sgPlayerName: 'Theme player', sgPlayerId: switchJoin.playerId });
     const obsPage = await loadPage(`/screen/${switchRoom.code}`);
-    await waitFor(() => hostPage.window.document.getElementById('toggleTheme') && playerPage.window.document.getElementById('leaveRoom'), 'real HOST and PLAYER joined');
+    await waitFor(() => hostPage.window.document.getElementById('toggleTheme') && playerPage.window.document.getElementById('leaveRoom')?.hidden === false, 'real HOST and PLAYER joined');
     await waitFor(() => obsPage.window.document.querySelector('.roomCode'), 'real OBS lobby');
     for (const page of [playerPage, obsPage]) assert.equal(page.window.document.getElementById('toggleTheme'), null, 'no theme control on PLAYER/OBS');
     const phaseBefore = switchHost.state.phase;

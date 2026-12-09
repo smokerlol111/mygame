@@ -837,6 +837,7 @@
       }
     </style>
     <link rel="stylesheet" href="/themes/halloween/theme.css" />
+    <link rel="stylesheet" href="/obs-layout.css" />
   </head>
   <body class="screen" data-ui-view="obs">
     <div class="cameraSafe"></div>
@@ -931,7 +932,7 @@
       let data = null,
         state = null,
         loadedGameId = "";
-      QuizTheme.bind(socket, () => state, () => fitQuestionToOBS());
+      QuizTheme.bind(socket, () => state);
 
       let firstTurnClockHandle = null;
       function armFirstTurnClock() {
@@ -989,7 +990,7 @@
       });
       socket.on("disconnect", () => setObsNet(false));
       socket.on("playerPresence", x => {
-        if (!state || x.code !== code || state.uiTheme !== "halloween") return;
+        if (!state || x.code !== code) return;
         const player = state.players?.find(p => p.id === x.playerId);
         if (!player) return;
         player.connected = !!x.connected;
@@ -1054,7 +1055,7 @@
         if (!state || x.code !== code) return;
         state.voice = { ...(state.voice || {}), speakingPlayerIds: x.playerIds || [] };
         applyVoiceHighlight();
-        if (state.uiTheme === "halloween") QuizTheme.renderOBS(state, app);
+        QuizTheme.renderOBS(state, app);
       });
       socket.on("firstTurnProgress", x => {
         if (!state || x.code !== code || state.phase !== "first_turn_quiz") return;
@@ -1384,42 +1385,6 @@
         tick();
         numericClockHandle = setInterval(tick, 200);
       }
-      function fitQuestionToOBS() {
-        if (state?.uiTheme === "halloween") return; // The theme reserves a separate camera row.
-        if (
-          ![
-            "question",
-            "buzz",
-            "answering",
-            "cat_question",
-            "result",
-            "video_result",
-            "va_bank_question",
-            "duel_question",
-            "triplet_question",
-            "triplet_result",
-          ].includes(state?.phase)
-        )
-          return;
-        const panel = app.querySelector(".panel"),
-          question = panel?.querySelector(".question"),
-          scores = app.querySelector(".scorebar");
-        if (!panel || !question) return;
-        const available = Math.max(280, window.innerHeight - (scores?.offsetHeight || 70) - 34);
-        let size = parseFloat(getComputedStyle(question).fontSize);
-        for (let i = 0; i < 14 && panel.getBoundingClientRect().height > available && size > 17; i++) {
-          size = Math.max(17, size - 1.5);
-          question.style.fontSize = size + "px";
-        }
-        if (panel.getBoundingClientRect().height > available) {
-          const image = panel.querySelector('img[alt="Ілюстрація правильної відповіді"],.imageRevealImg');
-          if (image)
-            image.style.maxHeight =
-              Math.max(90, available - panel.getBoundingClientRect().height + image.getBoundingClientRect().height - 12)
-              + "px";
-        }
-      }
-
       /* UI-03: VS panel uses actual duelPlayers ids, not player list order. */
       let lastDuelPairKey = null;
       function halloweenSpecialLabel(kind) {
@@ -1803,7 +1768,6 @@
         flushPendingObsMedia();
         applyAnswererHighlight();
         applyVoiceHighlight();
-        fitQuestionToOBS();
         armFirstTurnClock();
         armNumericClock();
         armAudienceClock();

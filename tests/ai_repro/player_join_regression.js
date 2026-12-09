@@ -65,7 +65,7 @@ async function loadPlayer(url, savedSession = {}) {
     await waitFor(() => page.doc.getElementById('join'), 'login form', page.errors);
     page.doc.getElementById('name').value = 'Test Player';
     page.doc.getElementById('join').click();
-    await waitFor(() => page.doc.getElementById('leaveRoom'), 'manual join renders lobby', page.errors);
+    await waitFor(() => page.doc.getElementById('leaveRoom')?.hidden === false, 'manual join renders lobby', page.errors);
     assert.match(page.doc.getElementById('app').textContent, /Ви в грі/);
     await waitFor(() => hostState?.players.length === 1, 'host sees player');
     const playerId = hostState.players[0].id;
@@ -118,6 +118,7 @@ async function loadPlayer(url, savedSession = {}) {
     // Render server-shaped snapshots through the real PLAYER page in jsdom.
     // Disconnect first so live state updates cannot replace the UI fixtures.
     page.dom.window.eval('socket.disconnect()');
+    const ownCaption = () => page.doc.querySelector(`#playerCameras [data-player-id="${playerId}"] .playerCameraName`);
     const renderReaction = (phase, reactionMs, extra = {}) => {
       const snapshot = {
         ...hostState, phase, activeQuestion: null, current: { type: 'normal' },
@@ -129,20 +130,21 @@ async function loadPlayer(url, savedSession = {}) {
       };
       page.dom.window.eval(`state = ${JSON.stringify(snapshot)}; render();`);
       assert.equal(page.errors.length, 0, page.errors.join('; '));
-      return page.doc.querySelector('.top .player-reaction');
+      return ownCaption().querySelector('.player-reaction');
     };
     assert.equal(renderReaction('buzz', null).textContent, '-');
     assert.equal(renderReaction('answering', 0).textContent, '0 мс');
     assert.equal(renderReaction('answering', 123.4).textContent, '123 мс');
-    assert.match(page.doc.querySelector('.top').textContent, /Час реакції:/);
-    assert.equal(page.doc.querySelectorAll('.player-reaction').length, 1);
+    assert.ok(ownCaption().querySelector('[aria-label="Час реакції"]'));
+    assert.equal(ownCaption().querySelectorAll('.player-reaction').length, 1);
+    assert.equal(page.doc.querySelector('#app .top'), null, 'old identity block removed');
     const wrongPlayers = [{ ...hostState.players[0], reactionMs: 234, reactionWrong: true }];
     assert.equal(renderReaction('buzz', null, { players: wrongPlayers }).classList.contains('wrong'), true);
     assert.equal(renderReaction('result', null, { players: wrongPlayers }).textContent, '234 мс');
     assert.equal(renderReaction('question', null).textContent, '-');
     assert.equal(renderReaction('buzz', 345, { current: { type: 'duel' }, duelPlayers: [playerId, 'other-player'] }).textContent, '345 мс');
     assert.equal(renderReaction('buzz', 345, { current: { type: 'duel' }, duelPlayers: ['other-player'] }), null);
-    const delta = () => page.doc.querySelector('.top .player-reaction.late');
+    const delta = () => ownCaption().querySelector('.player-reaction.late');
     const answerer = { id: 'other-player', name: 'Answerer', score: 0, reactionMs: 100 };
     const renderCompared = (reactionMs, extra = {}) => renderReaction('answering', reactionMs, {
       buzzer: answerer.id,
@@ -173,7 +175,7 @@ async function loadPlayer(url, savedSession = {}) {
     assert.equal(delta().textContent, '(+50 мс)');
     for (const phase of ['lobby', 'paused', 'final_ready', 'numeric_result']) {
       assert.equal(renderReaction(phase, 123), null);
-      assert.doesNotMatch(page.doc.querySelector('.top').textContent, /Час реакції:/);
+      assert.equal(page.doc.querySelector('#app .top'), null);
     }
     assert.equal(renderReaction('result', 123, { current: { type: 'cat' } }), null);
     console.log('PASS: PLAYER shows its own reaction, red late-press difference, missing-time dash, resets and duel/phase visibility (simulated states)');

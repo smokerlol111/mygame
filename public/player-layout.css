@@ -1,0 +1,165 @@
+/* PLAYER geometry: one parameter block, independent of game phase and theme.
+ * vw = % viewport width; dvh = % dynamic viewport height.
+ * Configuration guide: docs/PLAYER_LAYOUT.md.
+ */
+body[data-ui-view="player"] {
+  --player-sidebar-width: 16.5vw;
+  --player-column-gap: 1.2vw;
+  --player-edge: 1.1dvh;
+  --player-right-inset: 1.25vw;
+  --player-gap: .75dvh;
+  --player-board-gap: clamp(4px, .65vw, 12px);
+  --player-camera-gap: .8vw;
+  --player-camera-scale: .9;
+  --player-cameras-bottom: var(--player-edge);
+  --player-cameras-top: var(--player-cameras-bottom);
+  --player-caption-height: 4dvh;
+  --player-header-height: 5dvh;
+  --player-text-max-height: 35dvh;
+  --player-text-only-font-size: clamp(28px, 3.25vw, 52px);
+  --player-media-max-height: 65dvh;
+  --player-media-min-height: 10dvh;
+  --player-buzz-scale: .75;
+  --player-buzz-base-height: clamp(72px, 12dvh, 140px);
+  --player-buzz-height: calc(var(--player-buzz-base-height) * var(--player-buzz-scale));
+  --player-main-left: calc(var(--player-sidebar-width) + var(--player-column-gap));
+  --player-main-width: calc(100vw - var(--player-main-left) - var(--player-right-inset));
+  --player-camera-width: calc((var(--player-main-width) - 3 * var(--player-camera-gap)) / 4);
+  --player-camera-video-height: calc((var(--player-camera-width) - 4px) * 9 / 16);
+  --player-camera-card-height: calc(var(--player-camera-video-height) + var(--player-caption-height) + 4px);
+  --player-visible-camera-width: calc(var(--player-camera-width) * var(--player-camera-scale));
+  --player-visible-camera-height: calc(var(--player-camera-card-height) * var(--player-camera-scale));
+  --player-cameras-height: var(--player-visible-camera-height);
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+html:has(body[data-ui-view="player"]) { height: 100%; overflow: hidden; }
+body[data-ui-view="player"] > .wrap {
+  position: fixed;
+  left: var(--player-main-left);
+  right: var(--player-right-inset);
+  top: var(--player-edge);
+  bottom: calc(var(--player-cameras-bottom) + var(--player-cameras-height) + var(--player-cameras-top));
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--player-gap);
+}
+body[data-ui-view="player"] .playerPageHeader { flex: 0 0 var(--player-header-height); min-height: 28px; display: flex; align-items: center; gap: 1vw; position: relative; }
+body[data-ui-view="player"] .playerPageHeader .brand { font-size: clamp(10px, 1vw, 18px); }
+body[data-ui-view="player"] .playerSessionControls { position: relative; z-index: 1; margin-left: auto; display: flex; align-items: center; gap: .4vw; flex-shrink: 0; }
+body[data-ui-view="player"] #netBadge { position: static !important; padding: 3px 6px !important; font-size: clamp(9px, .8vw, 13px) !important; white-space: nowrap; }
+body[data-ui-view="player"] #leaveRoom { font-size: 12px; min-height: 32px; padding: 5px 10px; white-space: nowrap; }
+body[data-ui-view="player"] #leaveRoom[hidden] { display: none; }
+body[data-ui-view="player"] #playerCueMixer { position: relative; z-index: 100; margin: 0 !important; font-size: clamp(11px, .9vw, 15px); }
+body[data-ui-view="player"] #playerCueMixer .playerVolumePanel { position: absolute; top: calc(100% + 6px); left: 0; width: min(430px, var(--player-main-width)); background: #211833; border: 1px solid #63527d; border-radius: 12px; padding: 12px; }
+body[data-ui-view="player"] #playerCueMixer .playerVolumeRow { display: grid; grid-template-columns: minmax(90px, 1fr) minmax(60px, 1fr) 4.5ch; align-items: center; gap: 8px; font-size: 12px; }
+body[data-ui-view="player"] #playerCueMixer .playerVolumeRow input { min-width: 0; width: 100%; margin: 0; }
+body[data-ui-view="player"] #playerCueMixer .playerVolumeRow output { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+body[data-ui-view="player"] #playerStage { flex: 1; min-height: 0; min-width: 0; display: flex; flex-direction: column; gap: var(--player-gap); container-type: size; }
+body[data-ui-view="player"] #app { position: relative; flex: 1; min-height: 0; min-width: 0; margin: 0; padding: clamp(8px, 1dvh, 16px); overflow: clip; }
+body[data-ui-view="player"] .playerFitContent { position: absolute; display: flow-root; transform-origin: top left; }
+body[data-ui-view="player"] .playerQuestionArea { display: flow-root; min-height: 0; }
+body[data-ui-view="player"] #app :is(h1,h2,p) { margin-top: .5em; margin-bottom: .5em; overflow-wrap: anywhere; }
+body[data-ui-view="player"] #app h1 { font-size: clamp(22px, 2.2vw, 34px); }
+body[data-ui-view="player"] #app h2 { font-size: clamp(18px, 1.6vw, 26px); }
+body[data-ui-view="player"] #app .huge { font-size: clamp(34px, 4vw, 70px); }
+body[data-ui-view="player"] #app .question { margin: 8px 0 !important; }
+body[data-ui-view="player"] #app .playerQuestionViewport { position: relative; overflow: clip; padding: 0 !important; line-height: 1.5 !important; white-space: normal; overflow-wrap: anywhere; }
+body[data-ui-view="player"] #app .playerQuestionContent { position: absolute; left: 0; top: 0; width: 100%; transform-origin: top left; }
+body[data-ui-view="player"] #app .playerAction { display: flex; justify-content: center; align-items: center; }
+body[data-ui-view="player"] #app :is(.buzz,.playerAnswerStatus) { display: inline-flex; align-items: center; justify-content: center; gap: .4em; width: calc(100% * var(--player-buzz-scale)); height: calc(var(--player-buzz-height) / var(--player-buzz-fit-scale, 1)); min-height: calc(var(--player-buzz-height) / var(--player-buzz-fit-scale, 1)); max-height: calc(var(--player-buzz-height) / var(--player-buzz-fit-scale, 1)); padding: calc(12px * var(--player-buzz-scale) / var(--player-buzz-fit-scale, 1)); font-size: calc(clamp(22px, 2.8vw, 42px) * var(--player-buzz-scale) / var(--player-buzz-fit-scale, 1)); line-height: 1.2; white-space: nowrap; font-variant-numeric: tabular-nums; }
+body[data-ui-view="player"] #app .playerAnswerStatus { flex-direction: column; gap: .15em; padding: .25em; border: 2px solid #63527d; border-radius: 14px; background: #281e3b; font-weight: 800; }
+body[data-ui-view="player"] #app .playerAnswerStatus.is-self { border-color: #e4bd59; color: #fff0c1; background: #47371c; }
+body[data-ui-view="player"] #app .playerAnswerStatus > b { line-height: 1; }
+body[data-ui-view="player"] #app .playerAnswerStatus > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; font-size: .65em; }
+body[data-ui-view="player"] .playerFitContent.playerTextOnly { display: flex; flex-direction: column; }
+body[data-ui-view="player"] .playerTextOnly .playerQuestionArea { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+body[data-ui-view="player"] #app .playerTextOnly .playerQuestionViewport { flex: 1; min-height: 0; margin: 0 !important; text-align: center; font-size: var(--player-text-only-font-size) !important; }
+body[data-ui-view="player"] #app .playerTextOnly .playerAction { flex: 0 0 auto; margin-top: var(--player-gap); }
+body[data-ui-view="player"] #app .buzzPenaltyTimer { white-space: nowrap; }
+body[data-ui-view="player"] #app .mobileBoard { gap: var(--player-gap); margin-top: var(--player-gap); }
+body[data-ui-view="player"] #app .mobileCategory { padding: 6px 8px; }
+body[data-ui-view="player"] #app .mobileCategoryName { font-size: clamp(12px, 1.1vw, 18px); margin-bottom: 4px; }
+body[data-ui-view="player"] #app .phoneTile { min-height: 38px !important; padding: 6px 2px; }
+body[data-ui-view="player"] .playerFitContent.playerBoardView { display: flex; flex-direction: column; gap: var(--player-board-gap); }
+body[data-ui-view="player"] #app .playerBoardHeader { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 4px 8px; text-align: left; }
+body[data-ui-view="player"] #app .playerBoardHeader h2 { margin: 0; font-size: clamp(16px, 1.8vw, 28px); }
+body[data-ui-view="player"] #app .playerBoardRound { margin: 0; flex-shrink: 0; padding: 5px 12px; border: 1px solid #7458b8; border-radius: 999px; background: #30204c; color: #e1d4fa; font-size: clamp(12px, 1vw, 16px); font-weight: 700; white-space: nowrap; }
+body[data-ui-view="player"] #app .playerBoard { flex: 1; min-height: 0; margin: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--player-board-gap); container-type: size; }
+body[data-ui-view="player"] #app .playerBoard .mobileCategory { min-width: 0; min-height: 0; display: grid; grid-template-rows: minmax(0, .9fr) minmax(0, 5fr); gap: var(--player-board-gap); padding: 0; border: 0; background: none; }
+body[data-ui-view="player"] #app .playerBoard .mobileCategoryName { min-height: 0; min-width: 0; margin: 0; padding: clamp(2px, .6cqh, 8px); display: flex; align-items: center; justify-content: center; text-align: center; font-size: clamp(11px, min(1.35vw, 4cqh), 22px); line-height: 1.2; font-weight: 800; overflow-wrap: anywhere; color: #f1eaff; border: 1px solid #7458b8; border-radius: 12px; background: linear-gradient(155deg, #332063, #211442); box-shadow: inset 0 1px 0 #ffffff10; }
+body[data-ui-view="player"] #app .playerBoard .mobileCategoryName > span { display: block; width: 100%; }
+body[data-ui-view="player"] #app .playerBoard .mobileValues { min-height: 0; display: grid; grid-template-columns: 1fr; grid-template-rows: repeat(5, minmax(0, 1fr)); gap: var(--player-board-gap); }
+body[data-ui-view="player"] #app .playerBoard .phoneTile { min-height: 0 !important; min-width: 0; padding: 2px; display: grid; place-items: center; font-size: clamp(14px, min(3.6vw, 8cqh), 48px); line-height: 1.1; font-weight: 900; font-variant-numeric: tabular-nums; color: var(--gold); border: 1px solid #8b6ee0; border-radius: 12px; background: linear-gradient(145deg, #3b2377, #201345 72%); box-shadow: inset 0 1px 0 #ffffff10, inset 0 -6px 18px #0004; transform: none; }
+body[data-ui-view="player"] #app .playerBoard .phoneTile:hover:not(:disabled) { border-color: #d8b4fe; box-shadow: 0 0 18px #c084fc55, inset 0 0 14px #c084fc20; }
+body[data-ui-view="player"] #app .playerBoard .phoneTile:disabled { opacity: .65; cursor: default; }
+body[data-ui-view="player"] #app .playerBoard .phoneTile.is-used { opacity: .25; color: #b1a1b6; box-shadow: none; }
+body[data-ui-view="player"] #app :is(input:not([type="range"]),textarea) { font-size: 16px; min-height: 42px; padding: 8px 10px; }
+body[data-ui-view="player"] #app textarea { height: 90px; resize: none; }
+body[data-ui-view="player"] #app .playerImageRevealWrap { margin: 8px 0; }
+body[data-ui-view="player"] #app .playerImageRevealValue { font-size: 16px; padding: 4px 10px; margin-bottom: 4px; }
+body[data-ui-view="player"] #app .playerImageRevealImg { max-height: var(--player-image-limit, var(--player-media-max-height)); width: 100%; object-fit: contain; }
+body[data-ui-view="player"] #app img[alt="Ілюстрація правильної відповіді"] { max-height: var(--player-image-limit, var(--player-media-max-height)) !important; object-fit: contain; }
+body[data-ui-view="player"] :is(#playerVideoPanel,#playerAudioPanel) { flex: 0 0 auto; max-width: none !important; width: 100%; margin: 0 !important; padding: 6px; }
+body[data-ui-view="player"] #playerVideo { display: block; width: auto !important; max-width: 100%; height: auto; max-height: var(--player-media-max-height) !important; margin: auto; object-fit: contain; }
+body[data-ui-view="player"] #playerAudioInfo { margin: 0 !important; font-size: 13px; }
+
+#playerBroadcast { position: fixed; left: var(--player-edge); top: var(--player-edge); bottom: var(--player-edge); width: calc(var(--player-sidebar-width) - var(--player-edge)); display: flex; flex-direction: column; gap: var(--player-gap); }
+#playerBroadcast > section { min-height: 0; border: 1px solid #63527d; border-radius: 12px; background: #100d2080; }
+#playerBroadcast [data-player-slot="host-camera"] { flex: 0 0 auto; aspect-ratio: 16 / 9; }
+#playerBroadcast [data-player-slot="chat"] { flex: 1; }
+#playerCameras { position: fixed; left: var(--player-main-left); right: var(--player-right-inset); bottom: var(--player-cameras-bottom); height: var(--player-cameras-height); overflow: clip; }
+.playerCamera { position: absolute; top: 0; left: 0; width: var(--player-camera-width); height: var(--player-camera-card-height); min-width: 0; min-height: 0; display: flex; flex-direction: column; border: 2px solid #63527d; border-radius: 12px; overflow: hidden; background: #100d20; transform: scale(var(--player-camera-scale)); transform-origin: left top; }
+.playerCamera:nth-child(2) { left: calc((100% - var(--player-visible-camera-width)) / 3); }
+.playerCamera:nth-child(3) { left: calc((100% - var(--player-visible-camera-width)) * 2 / 3); }
+.playerCamera:nth-child(4) { left: calc(100% - var(--player-visible-camera-width)); }
+.playerCameraWindow { flex: 1; min-height: 0; background: #100d20; }
+.playerCameraCaption { flex: 0 0 var(--player-caption-height); min-height: 0; display: flex; justify-content: space-between; align-items: center; gap: .4vw; padding: 0 .6vw; background: #281e3b; border-top: 1px solid #63527d; }
+.playerCameraCaption b { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: clamp(10px, 1.15vw, 22px); }
+.playerCameraName { min-width: 0; display: flex; align-items: center; gap: .4vw; }
+.playerCameraScore { flex-shrink: 0; color: #ffd86b; font-weight: 900; font-size: clamp(12px, 1.5vw, 28px); }
+.playerCameraReaction { flex-shrink: 0; display: inline-flex; align-items: center; gap: .25vw; white-space: nowrap; font-size: clamp(9px, .9vw, 14px); }
+.playerCameraReaction .player-reaction { font-size: inherit; margin-left: 0; }
+.playerCameraReaction:empty { display: none; }
+.playerCamera.is-speaking { border-color: #8ee8b5; }
+.playerCamera.is-answering { border-color: #e4bd59; }
+.playerCamera.is-answering .playerCameraCaption { background: #55401d; }
+.playerCamera.answer-wrong { border-color: #e68a96; }
+.playerCamera.is-offline { border-style: dashed; }
+
+@media (max-width: 600px) {
+  body[data-ui-view="player"] {
+    --player-sidebar-width: 16vw;
+    --player-column-gap: 1.5vw;
+    --player-caption-height: 22px;
+    --player-camera-width: calc((var(--player-main-width) - var(--player-camera-gap)) / 2);
+    --player-cameras-height: calc(2 * var(--player-visible-camera-height) + var(--player-camera-gap));
+    --player-header-height: 32px;
+  }
+  .playerCamera:nth-child(2), .playerCamera:nth-child(4) { left: calc(100% - var(--player-visible-camera-width)); }
+  .playerCamera:nth-child(3) { left: 0; }
+  .playerCamera:nth-child(3), .playerCamera:nth-child(4) { top: calc(var(--player-visible-camera-height) + var(--player-camera-gap)); }
+  body[data-ui-view="player"] .playerPageHeader .brand { flex: 1; min-width: 0; max-width: 28%; font-size: 9px; overflow-wrap: anywhere; }
+  body[data-ui-view="player"] #playerCueMixer { position: static; min-width: 0; flex-shrink: 1; }
+  body[data-ui-view="player"] #playerCueMixer summary { max-width: 90px; font-size: 9px; }
+  body[data-ui-view="player"] #leaveRoom { font-size: 10px; min-height: 28px; padding: 3px 6px; }
+  .playerCameraReaction { flex-direction: column; gap: 0; font-size: 8px; line-height: 1.1; }
+  body[data-ui-view="player"] #app .muted { font-size: 12px; }
+  body[data-ui-view="player"] #app .mobileCategory { padding: 4px 5px; }
+  body[data-ui-view="player"] #app .mobileCategoryName { font-size: 12px; }
+  body[data-ui-view="player"] #app .phoneTile { min-height: 32px !important; }
+  body[data-ui-view="player"] #app .playerBoardHeader { flex-direction: column; gap: 4px; padding-bottom: 2px; text-align: center; }
+  body[data-ui-view="player"] #app .playerBoardHeader h2 { font-size: 15px; }
+  body[data-ui-view="player"] #app .playerBoardRound { font-size: 11px; padding: 2px 9px; }
+  body[data-ui-view="player"] #app .playerBoard { grid-template-columns: 1fr; grid-template-rows: repeat(5, minmax(0, 1fr)); }
+  body[data-ui-view="player"] #app .playerBoard .mobileCategory { grid-template-rows: auto minmax(0, 1fr); gap: 4px; }
+  body[data-ui-view="player"] #app .playerBoard .mobileCategoryName { padding: 3px 6px; font-size: 12px; border-radius: 8px; }
+  body[data-ui-view="player"] #app .playerBoard .mobileValues { grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: 1fr; gap: 4px; }
+  body[data-ui-view="player"] #app .playerBoard .phoneTile { font-size: clamp(12px, 3.3vw, 16px); border-radius: 8px; }
+}

@@ -2,13 +2,9 @@
 window.QuizTheme = (() => {
   const cameraContent = new WeakMap();
   const questionFits = new WeakMap();
-  let fittedApp = null, fitFrame = 0, forceFit = false;
-  function fitOBSPanel(panel, force = false) {
-    const style = getComputedStyle(panel);
-    const left = parseFloat(style.paddingLeft) || 0, top = parseFloat(style.paddingTop) || 0;
-    const width = panel.clientWidth - left - (parseFloat(style.paddingRight) || 0);
-    const height = panel.clientHeight - top - (parseFloat(style.paddingBottom) || 0);
-    if (width <= 0 || height <= 0) return;
+  const fitPanels = new Set();
+  let fittedApp = null, fitFrame = 0, forceFit = false, fitResizeObserver = null;
+  function fitContent(panel) {
     let content = panel.querySelector(':scope > .obsFitContent');
     if (!content) {
       content = document.createElement('div');
@@ -17,6 +13,91 @@ window.QuizTheme = (() => {
       panel.append(content);
       panel.classList.add('obsFitViewport');
     }
+    return content;
+  }
+  function observeFitPanel(panel) {
+    fitResizeObserver?.observe(panel);
+    fitPanels.add(panel);
+  }
+  function standardQuestionLayout(layout) {
+    const question = layout.querySelector('.obsSegmentQuestion');
+    const media = layout.querySelector('.obsSegmentMedia');
+    if (!question || !media) return;
+    let group = layout.querySelector('.obsQuestionContent');
+    if (!group) {
+      group = document.createElement('div');
+      group.className = 'obsQuestionContent';
+      question.before(group);
+      group.append(question, media);
+    }
+    let probe = group.querySelector('.obsLayoutMeasure');
+    if (!probe) {
+      probe = document.createElement('div');
+      probe.className = 'obsLayoutMeasure';
+      probe.setAttribute('aria-hidden', 'true');
+      group.append(probe);
+    }
+    const length = name => {
+      probe.style.height = `var(${name})`;
+      return probe.getBoundingClientRect().height;
+    };
+    const available = group.clientHeight;
+    const gap = parseFloat(getComputedStyle(group).rowGap) || 0;
+    const textMax = length('--obs-text-max-height');
+    const textEmpty = length('--obs-text-empty-height');
+    const mediaMax = length('--obs-media-max-height');
+    const mediaEmpty = length('--obs-media-empty-height');
+    const content = fitContent(question);
+    const style = getComputedStyle(question);
+    const horizontal = (parseFloat(style.paddingLeft) || 0) + (parseFloat(style.paddingRight) || 0);
+    const vertical = (parseFloat(style.paddingTop) || 0) + (parseFloat(style.paddingBottom) || 0)
+      + (parseFloat(style.borderTopWidth) || 0) + (parseFloat(style.borderBottomWidth) || 0);
+    content.style.width = `${Math.max(0, question.clientWidth - horizontal)}px`;
+    const text = question.querySelector('.question');
+    const hasText = !!(text ? text.textContent.trim() : content.textContent.trim());
+    // Measure at full font size first. fitOBSPanel shrinks only after the cap is reached.
+    const textHeight = Math.max(0, Math.min(hasText ? content.scrollHeight + vertical : textEmpty,
+      textMax, available - gap - Math.min(mediaEmpty, Math.max(0, available - gap))));
+    question.style.height = `${textHeight}px`;
+
+    let mediaContent = media.querySelector(':scope > .obsMediaContent');
+    if (!mediaContent) {
+      mediaContent = document.createElement('div');
+      mediaContent.className = 'obsMediaContent';
+      mediaContent.append(...media.childNodes);
+      media.append(mediaContent);
+    }
+    mediaContent.style.width = `${media.clientWidth}px`;
+    const hasMedia = !!mediaContent.querySelector('img,video,audio,.emojiQuestion');
+    const naturalHeight = mediaContent.scrollHeight;
+    const mediaHeight = Math.max(0, Math.min(hasMedia ? naturalHeight : mediaEmpty,
+      mediaMax, available - gap - textHeight));
+    media.style.height = `${mediaHeight}px`;
+    // Scale the original media block uniformly: portrait and landscape keep their proportions.
+    const scale = naturalHeight ? Math.min(1, mediaHeight / naturalHeight,
+      media.clientWidth / Math.max(1, mediaContent.scrollWidth)) : 1;
+    mediaContent.style.transform = `scale(${scale})`;
+    mediaContent.style.left = `${Math.max(0, (media.clientWidth - media.clientWidth * scale) / 2)}px`;
+    mediaContent.style.top = `${Math.max(0, (mediaHeight - naturalHeight * scale) / 2)}px`;
+    observeFitPanel(group);
+    observeFitPanel(media);
+  }
+  function removeStandardQuestionLayout(app) {
+    for (const group of app?.querySelectorAll('.obsQuestionContent') || []) {
+      group.querySelector('.obsLayoutMeasure')?.remove();
+      for (const panel of group.children) panel.style.removeProperty('height');
+      const media = group.querySelector('.obsMediaContent');
+      if (media) media.replaceWith(...media.childNodes);
+      group.replaceWith(...group.childNodes);
+    }
+  }
+  function fitOBSPanel(panel, force = false) {
+    const style = getComputedStyle(panel);
+    const left = parseFloat(style.paddingLeft) || 0, top = parseFloat(style.paddingTop) || 0;
+    const width = panel.clientWidth - left - (parseFloat(style.paddingRight) || 0);
+    const height = panel.clientHeight - top - (parseFloat(style.paddingBottom) || 0);
+    if (width <= 0 || height <= 0) return;
+    const content = fitContent(panel);
     const key = JSON.stringify([width, height, content.innerHTML]);
     if (!force && questionFits.get(content) === key) return;
     // Reflow at a wider logical width as we reduce the whole content block.
@@ -42,11 +123,18 @@ window.QuizTheme = (() => {
     questionFits.set(content, key);
   }
   function fitOBS(app, force = false) {
-    if (!app || document.body.dataset.uiTheme !== 'halloween') return;
+    if (!app) return;
     const layout = app.querySelector('.obsGameLayout');
+    for (const panel of fitPanels) if (!app.contains(panel)) {
+      fitResizeObserver?.unobserve(panel);
+      fitPanels.delete(panel);
+    }
     if (layout) {
-      for (const panel of layout.querySelectorAll('.obsSegmentQuestion,.obsSegmentAnswer:not(.is-empty)'))
-        fitOBSPanel(panel, force);
+      if (document.body.dataset.uiTheme !== 'halloween') standardQuestionLayout(layout);
+      for (const panel of layout.querySelectorAll('.obsSegmentQuestion,.obsSegmentAnswer:not(.is-empty)')) {
+        observeFitPanel(panel);
+        fitOBSPanel(panel, force || document.body.dataset.uiTheme !== 'halloween');
+      }
     } else if (!app.querySelector('.grid')) fitOBSPanel(app, force);
   }
   function observeOBSFit(app) {
@@ -62,10 +150,17 @@ window.QuizTheme = (() => {
         fitOBS(app, force);
       });
     };
-    if (typeof ResizeObserver !== 'undefined') new ResizeObserver(() => schedule()).observe(app);
+    if (typeof ResizeObserver !== 'undefined') {
+      fitResizeObserver = new ResizeObserver(() => schedule());
+      fitResizeObserver.observe(app);
+    }
     // Timer/status text can change without a full render. Ignore fitting's own style writes.
     new MutationObserver(() => schedule()).observe(app, {subtree:true, childList:true, characterData:true});
+    const parameters = new MutationObserver(() => schedule(true));
+    parameters.observe(document.body, {attributes:true, attributeFilter:['style']});
+    parameters.observe(document.documentElement, {attributes:true, attributeFilter:['style']});
     app.addEventListener('load', () => schedule(true), true);
+    app.addEventListener('loadedmetadata', () => schedule(true), true);
     window.addEventListener('resize', () => schedule(true));
     document.fonts?.ready.then(() => schedule(true));
   }
@@ -115,18 +210,45 @@ window.QuizTheme = (() => {
     return theme;
   }
 
+  function renderStandardCameras(state) {
+    let cameras = document.getElementById('obsPlayerCameras');
+    if (!cameras) {
+      cameras = document.createElement('section');
+      cameras.id = 'obsPlayerCameras';
+      cameras.setAttribute('aria-label', 'Камери гравців');
+      // Keep each window mounted across scores, turns, disconnects and phases.
+      cameras.innerHTML = Array.from({length:4}, (_, slot) => `<article class="obs-player-camera" data-camera-slot="${slot}"><div class="camera-window"><span class="camera-placeholder"></span><span class="camera-status"></span></div><div class="camera-caption"><b></b><span></span></div></article>`).join('');
+      document.body.append(cameras);
+    }
+    const answerer = state?.paused || state?.phase === 'paused' ? null : GameUI.answererId(state);
+    const speaking = new Set(state?.voice?.speakingPlayerIds || []);
+    for (const card of cameras.children) {
+      const slot = Number(card.dataset.cameraSlot);
+      const player = state?.players?.find(p => p.cameraSlot === slot);
+      const active = !!player && player.id === answerer;
+      const wrong = player ? GameUI.wrongAnswerClass(player, state) : '';
+      setAttribute(card, 'class', `obs-player-camera ${active ? 'is-answering' : ''} ${player && speaking.has(player.id) ? 'is-speaking' : ''} ${wrong} ${player ? '' : 'is-empty'}`);
+      if (player) setAttribute(card, 'data-player-id', player.id);
+      else card.removeAttribute('data-player-id');
+      setText(card.querySelector('.camera-placeholder'), player ? `КАМЕРА ${slot + 1}` : 'ВІЛЬНЕ МІСЦЕ');
+      setText(card.querySelector('.camera-status'), active ? 'ВІДПОВІДАЄ' : player && !player.connected ? 'НЕ В МЕРЕЖІ' : '');
+      setText(card.querySelector('.camera-caption b'), player ? player.name : `Гравець ${slot + 1}`);
+      setText(card.querySelector('.camera-caption > span'), player ? String(player.score) : '—');
+    }
+  }
   function renderOBS(state, app) {
     const theme = apply(state);
     if (!theme) {
-      for (const content of [...(app?.querySelectorAll('.obsFitContent') || [])].reverse()) {
-        content.parentElement.classList.remove('obsFitViewport');
-        content.replaceWith(...content.childNodes);
-      }
       document.getElementById("halloweenHeader")?.remove();
       document.getElementById("halloweenCameras")?.remove();
       document.getElementById("halloweenBroadcast")?.remove();
+      renderStandardCameras(state);
+      observeOBSFit(app);
+      fitOBS(app);
       return;
     }
+    document.getElementById('obsPlayerCameras')?.remove();
+    removeStandardQuestionLayout(app);
     const esc = GameUI.esc;
     let header = document.getElementById("halloweenHeader");
     if (!header) {

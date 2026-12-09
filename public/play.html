@@ -2,7 +2,7 @@
 <html lang="uk">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content" />
     <title>Гравець — Своя гра</title>
     <link rel="stylesheet" href="/style.css?v=307" />
     <script src="/socket.io/socket.io.js"></script>
@@ -102,6 +102,7 @@
       }
     </style>
     <link rel="stylesheet" href="/themes/halloween/theme.css" />
+    <link rel="stylesheet" href="/player-layout.css" />
   </head>
   <body data-ui-view="player">
     <div
@@ -121,21 +122,29 @@
     >
       🟡 Підключення…
     </div>
+    <aside id="playerBroadcast" aria-label="Місце для камери та чату">
+      <section data-player-slot="host-camera" aria-label="Камера"></section>
+      <section data-player-slot="chat" aria-label="Чат"></section>
+    </aside>
+    <section id="playerCameras" aria-label="Камери гравців"></section>
     <div class="wrap">
+      <header class="playerPageHeader">
       <div class="brand">SMOKERLOL • PLAYER</div>
       <details id="playerCueMixer" style="margin: 8px 0 12px">
-        <summary>🔊 Звуки гри — гучність і перевірка</summary>
-        <div style="padding: 10px 0; display: grid; gap: 10px">
-          <label
-            >🔔 Гонг <input id="cueVolume_question" type="range" min="0" max="100" value="35" />
-            <output id="cueVolumeValue_question">35%</output></label
-          ><label
-            >✨ Відкриття BUZZ <input id="cueVolume_buzz_open" type="range" min="0" max="100" value="35" />
-            <output id="cueVolumeValue_buzz_open">35%</output></label
-          >
+        <summary>🔊 Гучність</summary>
+        <div class="playerVolumePanel" style="display: grid; gap: 10px">
+          <label class="playerVolumeRow"><span>🔔 Гонг</span><input id="cueVolume_question" type="range" min="0" max="100" value="35" /><output id="cueVolumeValue_question" for="cueVolume_question">35%</output></label>
+          <label class="playerVolumeRow"><span>✨ Відкриття BUZZ</span><input id="cueVolume_buzz_open" type="range" min="0" max="100" value="35" /><output id="cueVolumeValue_buzz_open" for="cueVolume_buzz_open">35%</output></label>
+          <label class="playerVolumeRow" data-player-media-volume><span>🎵 Аудіопитання</span><input id="mediaVolume_audio" type="range" min="0" max="100" value="100" /><output id="mediaVolumeValue_audio" for="mediaVolume_audio">100%</output></label>
+          <label class="playerVolumeRow" data-player-media-volume><span>🎬 Відеопитання</span><input id="mediaVolume_video" type="range" min="0" max="100" value="100" /><output id="mediaVolumeValue_video" for="mediaVolume_video">100%</output></label>
           <p id="cueAudioNotice" hidden>Браузер заблокував звук. Торкнися екрана, щоб увімкнути звуки гри.</p>
         </div>
       </details>
+      <div class="playerSessionControls">
+        <button id="leaveRoom" class="btn secondary" type="button" hidden>Вийти</button>
+      </div>
+      </header>
+      <main id="playerStage">
       <div
         id="playerVideoPanel"
         class="panel media-question"
@@ -166,7 +175,10 @@
         <button id="playerAudioEnable" class="btn secondary" hidden>🔊 Дозволити звук</button>
       </div>
       <div id="app" class="panel"></div>
+      </main>
     </div>
+    <script src="/player-media-volume.js"></script>
+    <script src="/player-layout.js"></script>
     <script>
       const socket = window.QuizPreview?.socket || io(),
         app = document.getElementById("app"),
@@ -176,6 +188,8 @@
         playerAudio = document.getElementById("playerAudio"),
         playerAudioInfo = document.getElementById("playerAudioInfo"),
         playerAudioEnable = document.getElementById("playerAudioEnable");
+      document.querySelector('.playerSessionControls').prepend(document.getElementById('netBadge'));
+      document.getElementById('leaveRoom').onclick = leaveRoom;
       let playerAudioSyncKey = "", playerAudioControlVersion = 0;
       // Browser audio must be unlocked by a direct tap/click on the PLAYER device.
       const cueAudio = {
@@ -366,6 +380,17 @@
         } else if (!reconnectTried) requestLoginTheme(true);
       });
       socket.on("disconnect", () => setNetBadge(false));
+      socket.on('playerPresence', update => {
+        if (!state || update.code !== code) return;
+        const player=state.players?.find(p=>p.id===update.playerId);
+        if (player) player.connected=!!update.connected;
+        PlayerLayout.update(state);
+      });
+      socket.on('voiceSpeaking', update => {
+        if (!state || update.code !== code) return;
+        state.voice={...(state.voice||{}),speakingPlayerIds:update.playerIds||[]};
+        PlayerLayout.update(state);
+      });
 
       function applyJoinedState(s) {
         if (!s || s.code !== code) return;
@@ -378,6 +403,7 @@
         playerId = ""; playerKey=''; code = "";
         state = null;
         joined = false;
+        PlayerLayout.update(null);
         localStorage.removeItem("sgPlayerId"); localStorage.removeItem('sgPlayerKey'); localStorage.removeItem("sgCode");
         if (!keepName) {
           name = "";
@@ -416,6 +442,7 @@
         QuizTheme.apply(window.QuizPreview?.login ? { uiTheme: window.QuizPreview.state.uiTheme, phase: "login" } : null);
         state = null;
         joined = false;
+        PlayerLayout.update(null);
         reconnectTried = false;
         loginThemeCode = "";
         ++loginThemeRequest;
@@ -492,6 +519,7 @@
         const prevMe = prevState?.players?.find(p => p.id === playerId);
         const nextMe = s.players?.find(p => p.id === playerId);
         state = s;
+        PlayerLayout.update(state);
 
         // Preserve unsent input while routine state updates arrive.
         // Rebuilding app.innerHTML replaces the focused input/textarea and clears what the player typed.
@@ -571,10 +599,10 @@
       function buzzButtonHTML(open) {
         const left = penaltyLeftMs();
         if (left > 0)
-          return `<div class="center"><button id="buzz" class="btn buzz penalty">🔒 ФАЛЬСТАРТ<br><span id="penaltyTime">${(left / 1000).toFixed(1)}</span> с</button><p class="muted">Після завершення штрафу кнопка активується автоматично.</p></div>`;
+          return `<div class="center playerAction playerBuzz"><button id="buzz" class="btn buzz penalty"><span class="buzzPenaltyLabel">🔒 ФАЛЬСТАРТ</span><span class="buzzPenaltyTimer"><span id="penaltyTime">${(left / 1000).toFixed(1)}</span> с</span></button></div>`;
         const scheduled = open && Number(state?.buzzOpensAt || 0) > serverNow();
         const ready = open && !scheduled;
-        return `<div class="center"><button id="buzz" class="btn buzz ${ready ? "ready" : "waiting"}">${ready ? "⚡ ВІДПОВІДАТИ!" : scheduled ? "⚡ ГОТУЙСЯ…" : "🌑 ЧЕКАЙ"}</button><p class="muted">${ready ? "Кнопка відкрита — можна тиснути." : scheduled ? "BUZZ відкриється одночасно на всіх телефонах." : "Темна кнопка: раннє натискання = штраф 3 секунди."}</p></div>`;
+        return `<div class="center playerAction playerBuzz"><button id="buzz" class="btn buzz ${ready ? "ready" : "waiting"}">${ready ? "⚡ ВІДПОВІДАТИ!" : scheduled ? "⚡ ГОТУЙСЯ…" : "🌑 ЧЕКАЙ"}</button></div>`;
       }
       function armBuzzClock() {
         if (buzzClock) {
@@ -650,7 +678,7 @@
         if (playerVideo.getAttribute("src") !== src) {
           playerVideo.pause();
           playerVideo.setAttribute("src", src);
-          playerVideo.volume = src === "/media/memes_nostalgia_800_stop11.mp4" ? 0.6 : 1;
+          PlayerMediaVolume.setBase('video', src === "/media/memes_nostalgia_800_stop11.mp4" ? 0.6 : 1);
           try {
             playerVideo.currentTime = 0;
           } catch (e) {}
@@ -687,7 +715,7 @@
         if (playerAudio.getAttribute("src") !== src) {
           playerAudio.pause();
           playerAudio.setAttribute("src", src);
-          playerAudio.volume = src === "/media/halloween_r1_c3_100_thriller_excerpt.mp3" ? 0.5 : 1;
+          PlayerMediaVolume.setBase('audio', src === "/media/halloween_r1_c3_100_thriller_excerpt.mp3" ? 0.5 : 1);
           playerAudio.dataset.stage = String(stage);
           try {
             playerAudio.currentTime = 0;
@@ -822,13 +850,13 @@
       function playerQuestionHTML(cur) {
         if (!cur || !cur.q) return "";
         if (cur.questionType === "video") return "";
-        return `<div class="question" style="font-size:clamp(1.15rem,4vw,1.65rem);margin-bottom:14px;white-space:pre-wrap;overflow-wrap:anywhere">${GameUI.esc(cur.q)}</div>`;
+        return `<div class="question" style="font-size:clamp(1.15rem,4vw,1.65rem);margin-bottom:14px">${GameUI.esc(cur.q)}</div>`;
       }
       function playerEmojiHTML(cur) {
         if (!cur) return "";
         const emoji = String(cur.emoji || "").trim();
         if (!emoji) return "";
-        return `<div class="center" style="font-size:clamp(3rem,14vw,6rem);line-height:1.25;letter-spacing:.08em;margin:22px 0 28px">${GameUI.esc(emoji)}</div>`;
+        return `<div class="center playerEmoji" style="font-size:clamp(3rem,14vw,6rem);line-height:1.25;letter-spacing:.08em;margin:22px 0 28px">${GameUI.esc(emoji)}</div>`;
       }
       function playerImageRevealHTML(cur) {
         if (!cur || cur.questionType !== "imageReveal") return "";
@@ -905,6 +933,7 @@
       }
       function render() {
         QuizTheme.apply(state);
+        PlayerLayout.update(state);
         if (!state) return;
         const activeQuestion = state.activeQuestion || state.current || null;
         const p = me();
@@ -913,15 +942,12 @@
           login(urlCode || "");
           return;
         }
-        const reaction = GameUI.reactionHTML(p, state, true);
-        let h = `<div class="top"><div><b>${GameUI.esc(p.name)}</b><div class="muted">Кімната ${state.code}</div>${reaction ? `<div class="muted">Час реакції: ${reaction}</div>` : ""}</div><div class="score">${p.score}</div></div><div class="row" style="justify-content:flex-end;margin-bottom:14px"><button class="btn secondary" id="leaveRoom">Вийти з кімнати</button></div>`;
+        let h = "";
         if (state.phase === "paused") {
           h += `<div class="center"><div class="huge">⏸</div><h1>ТЕХНІЧНА ПАУЗА</h1><p class="muted">Ведучий тимчасово зупинив гру. Нічого натискати не потрібно.</p></div>`;
           app.innerHTML = h;
           syncPersistentPlayerVideo();
           syncPersistentPlayerAudio();
-          const leave = document.getElementById("leaveRoom");
-          if (leave) leave.onclick = leaveRoom;
           return;
         }
         if (["question", "buzz", "answering", "duel_question", "cat_question", "va_bank_question", "triplet_question", "triplet_result", "result", "video_result", "final_ready", "final_question", "final_review"].includes(state.phase))
@@ -961,17 +987,17 @@
           const chooser = state.players.find(x => x.id === state.turnPlayerId);
           if (state.turnPlayerId === playerId && state.board?.length) {
             const cats = state.board;
-            h += `<div class="center"><h2>🎯 Ваша черга обирати питання</h2><p class="muted">Раунд ${state.round + 1}</p></div><div class="mobileBoard">${cats
+            h += `<div class="center playerBoardHeader"><h2>🎯 Ваша черга обирати питання</h2><p class="playerBoardRound">Раунд ${state.round + 1}</p></div><div class="mobileBoard playerBoard" aria-label="Ігрове поле">${cats
               .map(
                 (c, ci) =>
-                  `<section class="mobileCategory"><div class="mobileCategoryName">${GameUI.esc(c.name)}</div><div class="mobileValues">${c.questions
+                  `<section class="mobileCategory" aria-labelledby="playerCategory${ci}"><div class="mobileCategoryName" id="playerCategory${ci}"><span>${GameUI.esc(c.name)}</span></div><div class="mobileValues">${c.questions
                     .map((q, qi) => {
                       const used = state.used[`${state.round}:${ci}:${qi}`],
                         selected =
                           state.selectedTile?.round === state.round
                           && state.selectedTile.ci === ci
                           && state.selectedTile.qi === qi;
-                      return `<button class="btn phoneTile ${selected ? "tile-selecting" : ""}" data-ci="${ci}" data-qi="${qi}" ${used || state.selectedTile ? "disabled" : ""}>${used ? "—" : q.value}</button>`;
+                      return `<button class="btn phoneTile ${used ? "is-used" : ""} ${selected ? "tile-selecting" : ""}" data-ci="${ci}" data-qi="${qi}" aria-label="${GameUI.esc(`${c.name}, ${q.value} балів${used ? ", використано" : ""}`)}" ${used || state.selectedTile ? "disabled" : ""}>${used ? "—" : q.value}</button>`;
                     })
                     .join("")}</div></section>`,
               )
@@ -1006,8 +1032,8 @@
             + mediaQuestionHTML(activeQuestion);
           h +=
             state.buzzer === playerId
-              ? `<div class="center"><div class="huge">ВИ!</div><h2>Відповідайте вголос</h2></div>`
-              : `<div class="center"><h2>Відповідає інший гравець</h2></div>`;
+              ? `<div class="center playerAction"><div class="playerAnswerStatus is-self" role="status"><b>ВИ!</b><span>Відповідайте вголос</span></div></div>`
+              : `<div class="center playerAction"><div class="playerAnswerStatus" role="status"><b>Відповідає</b><span>${GameUI.esc(state.players.find(player => player.id === state.buzzer)?.name || "інший гравець")}</span></div></div>`;
         } else if (state.phase === "va_bank_bet") {
           if (state.vaBankPlayer === playerId) {
             let max = Math.max(0, p.score);
@@ -1070,7 +1096,6 @@
         armNumericClock();
         armPenaltyClock();
         armBuzzClock();
-        document.getElementById("leaveRoom").onclick = leaveRoom;
         bindQuizNumberInput("firstTurnAnswer", true);
         bindQuizNumberInput("numericAnswer");
         if (document.getElementById("buzz"))
@@ -1192,7 +1217,8 @@
       });
       // iPhone lets code start a video with sound only after a tap has played that same element once.
       // A tap while the video is paused does a silent play()+pause(), so the next HOST play can start it.
-      function unlockPlayerVideo() {
+      function unlockPlayerVideo(event) {
+        if (event?.target?.closest?.('#playerCueMixer')) return;
         if (!playerVideo.paused || playerVideo.ended) return; // play() on an ended video would rewind it
         const p = playerVideo.play();
         playerVideo.pause();
