@@ -15111,7 +15111,7 @@
   "category": "Riot, у нас дитина",
   "kind": "main",
   "difficulty": 1,
-  "source": "games/league_of_legends_special.json#/rounds/0/categories/3/questions/0",
+  "source": "ще не призначено",
   "payload": {
     "value": 100,
     "q": "Яких двох чемпіонів League of Legends поєднано на цьому зображенні?",
@@ -15127,7 +15127,9 @@
   "similarity": {
     "result": "суттєвих збігів не знайдено",
     "matches": []
-  }
+  },
+  "updatedAt": "2026-12-10",
+  "updateSource": "Знято з поточного набору після тесту; попередній payload збережено в банку як непризначений."
 }
 ```
 <!-- APPROVED_QUESTION_END -->
@@ -15140,7 +15142,7 @@
   "category": "Riot, у нас дитина",
   "kind": "main",
   "difficulty": 2,
-  "source": "games/league_of_legends_special.json#/rounds/0/categories/3/questions/1",
+  "source": "ще не призначено",
   "payload": {
     "value": 200,
     "q": "Яких двох чемпіонів League of Legends поєднано на цьому зображенні?",
@@ -15156,7 +15158,9 @@
   "similarity": {
     "result": "суттєвих збігів не знайдено",
     "matches": []
-  }
+  },
+  "updatedAt": "2026-12-10",
+  "updateSource": "Знято з поточного набору після тесту; попередній payload збережено в банку як непризначений."
 }
 ```
 <!-- APPROVED_QUESTION_END -->
@@ -15169,7 +15173,7 @@
   "category": "Riot, у нас дитина",
   "kind": "main",
   "difficulty": 3,
-  "source": "games/league_of_legends_special.json#/rounds/0/categories/3/questions/2",
+  "source": "ще не призначено",
   "payload": {
     "value": 300,
     "q": "Яких двох чемпіонів League of Legends поєднано на цьому зображенні?",
@@ -15185,7 +15189,9 @@
   "similarity": {
     "result": "суттєвих збігів не знайдено",
     "matches": []
-  }
+  },
+  "updatedAt": "2026-12-10",
+  "updateSource": "Знято з поточного набору після тесту; попередній payload збережено в банку як непризначений."
 }
 ```
 <!-- APPROVED_QUESTION_END -->
@@ -15198,7 +15204,7 @@
   "category": "Riot, у нас дитина",
   "kind": "main",
   "difficulty": 4,
-  "source": "games/league_of_legends_special.json#/rounds/0/categories/3/questions/3",
+  "source": "ще не призначено",
   "payload": {
     "value": 400,
     "q": "Яких двох чемпіонів League of Legends поєднано на цьому зображенні?",
@@ -15214,7 +15220,9 @@
   "similarity": {
     "result": "суттєвих збігів не знайдено",
     "matches": []
-  }
+  },
+  "updatedAt": "2026-12-10",
+  "updateSource": "Знято з поточного набору після тесту; попередній payload збережено в банку як непризначений."
 }
 ```
 <!-- APPROVED_QUESTION_END -->
@@ -15227,7 +15235,7 @@
   "category": "Riot, у нас дитина",
   "kind": "main",
   "difficulty": 5,
-  "source": "games/league_of_legends_special.json#/rounds/0/categories/3/questions/4",
+  "source": "ще не призначено",
   "payload": {
     "value": 500,
     "q": "Яких двох чемпіонів League of Legends поєднано на цьому зображенні?",
@@ -15243,7 +15251,9 @@
   "similarity": {
     "result": "суттєвих збігів не знайдено",
     "matches": []
-  }
+  },
+  "updatedAt": "2026-12-10",
+  "updateSource": "Знято з поточного набору після тесту; попередній payload збережено в банку як непризначений."
 }
 ```
 <!-- APPROVED_QUESTION_END -->
@@ -16086,6 +16096,181 @@
 ```
 <!-- APPROVED_QUESTION_END -->
 
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:R1:C4:PUN1",
+  "themeId": "technology",
+  "category": "Ліга каламбурів",
+  "kind": "main",
+  "difficulty": 1,
+  "approvedAt": "2026-12-10",
+  "status": "затверджено, ще не використано",
+  "source": "games/league_of_legends_special.json#/rounds/0/categories/3/questions/0",
+  "similarity": {
+    "result": "схоже",
+    "matches": [
+      "season3-streamers-vs-reality:R2:C2:Q3",
+      "season2-grand-final:R2:C5:Q1",
+      "season2-grand-final:R2:C5:Q2",
+      "season2-grand-final:R2:C5:Q5"
+    ],
+    "note": "Спільна механіка візуальних каламбурів зі словесним накладанням; нові персонажі LoL, окремі зображення й відповіді. Точних збігів не знайдено."
+  },
+  "payload": {
+    "value": 100,
+    "q": "Поєднайте ім’я чемпіона League of Legends та зашифроване на зображенні слово в один каламбур.",
+    "a": "Сінджедай",
+    "type": "imageReveal",
+    "image": "/media/lol_pun_singed_jedi_16x9.jpg",
+    "revealValues": [
+      100
+    ]
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:R1:C4:PUN2",
+  "themeId": "technology",
+  "category": "Ліга каламбурів",
+  "kind": "main",
+  "difficulty": 2,
+  "approvedAt": "2026-12-10",
+  "status": "затверджено, ще не використано",
+  "source": "games/league_of_legends_special.json#/rounds/0/categories/3/questions/1",
+  "similarity": {
+    "result": "схоже",
+    "matches": [
+      "season3-streamers-vs-reality:R2:C2:Q3",
+      "season2-grand-final:R2:C5:Q1",
+      "season2-grand-final:R2:C5:Q2",
+      "season2-grand-final:R2:C5:Q5"
+    ],
+    "note": "Спільна механіка візуальних каламбурів зі словесним накладанням; нові персонажі LoL, окремі зображення й відповіді. Точних збігів не знайдено."
+  },
+  "payload": {
+    "value": 200,
+    "q": "Поєднайте ім’я чемпіона League of Legends та зашифроване на зображенні слово в один каламбур.",
+    "a": "Вейгарбуз",
+    "type": "imageReveal",
+    "image": "/media/lol_pun_veigar_pumpkin_16x9.jpg",
+    "revealValues": [
+      200
+    ]
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:R1:C4:PUN3",
+  "themeId": "technology",
+  "category": "Ліга каламбурів",
+  "kind": "main",
+  "difficulty": 3,
+  "approvedAt": "2026-12-10",
+  "status": "затверджено, ще не використано",
+  "source": "games/league_of_legends_special.json#/rounds/0/categories/3/questions/2",
+  "similarity": {
+    "result": "схоже",
+    "matches": [
+      "season3-streamers-vs-reality:R2:C2:Q3",
+      "season2-grand-final:R2:C5:Q1",
+      "season2-grand-final:R2:C5:Q2",
+      "season2-grand-final:R2:C5:Q5"
+    ],
+    "note": "Спільна механіка візуальних каламбурів зі словесним накладанням; нові персонажі LoL, окремі зображення й відповіді. Точних збігів не знайдено."
+  },
+  "payload": {
+    "value": 300,
+    "q": "Поєднайте ім’я чемпіона League of Legends та зашифроване на зображенні слово в один каламбур.",
+    "a": "Еккоала",
+    "type": "imageReveal",
+    "image": "/media/lol_pun_ekko_koala_16x9.jpg",
+    "revealValues": [
+      300
+    ]
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:R1:C4:PUN4",
+  "themeId": "technology",
+  "category": "Ліга каламбурів",
+  "kind": "main",
+  "difficulty": 4,
+  "approvedAt": "2026-12-10",
+  "status": "затверджено, ще не використано",
+  "source": "games/league_of_legends_special.json#/rounds/0/categories/3/questions/3",
+  "similarity": {
+    "result": "схоже",
+    "matches": [
+      "season3-streamers-vs-reality:R2:C2:Q3",
+      "season2-grand-final:R2:C5:Q1",
+      "season2-grand-final:R2:C5:Q2",
+      "season2-grand-final:R2:C5:Q5"
+    ],
+    "note": "Спільна механіка візуальних каламбурів зі словесним накладанням; нові персонажі LoL, окремі зображення й відповіді. Точних збігів не знайдено."
+  },
+  "payload": {
+    "value": 400,
+    "q": "Поєднайте ім’я чемпіона League of Legends та зашифроване на зображенні слово в один каламбур.",
+    "a": "Джиндик",
+    "type": "imageReveal",
+    "image": "/media/lol_pun_jhin_turkey_16x9.jpg",
+    "revealValues": [
+      400
+    ]
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:R1:C4:PUN5",
+  "themeId": "technology",
+  "category": "Ліга каламбурів",
+  "kind": "main",
+  "difficulty": 5,
+  "approvedAt": "2026-12-10",
+  "status": "затверджено, ще не використано",
+  "source": "games/league_of_legends_special.json#/rounds/0/categories/3/questions/4",
+  "similarity": {
+    "result": "схоже",
+    "matches": [
+      "season3-streamers-vs-reality:R2:C2:Q3",
+      "season2-grand-final:R2:C5:Q1",
+      "season2-grand-final:R2:C5:Q2",
+      "season2-grand-final:R2:C5:Q5"
+    ],
+    "note": "Спільна механіка візуальних каламбурів зі словесним накладанням; нові персонажі LoL, окремі зображення й відповіді. Точних збігів не знайдено."
+  },
+  "payload": {
+    "value": 500,
+    "q": "Поєднайте ім’я чемпіона League of Legends та зашифроване на зображенні слово в один каламбур.",
+    "a": "Намікрофон",
+    "type": "imageReveal",
+    "image": "/media/lol_pun_nami_microphone_16x9.jpg",
+    "revealValues": [
+      500
+    ]
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
 ### Інтернет і меми
 
 <!-- APPROVED_QUESTION_START -->
@@ -16240,7 +16425,7 @@
 
 Для архіву рівень 1–5 — початковий рядок у категорії; для нових основних питань — призначений редактором рівень. Стартові, фінальні, глядацькі й суто класичні питання можуть не мати рядка ціни. Збережено всі формати, включно з тими, які потребують перегляду; наявність у покажчику не означає автоматичний допуск у кожну випадкову гру.
 
-Разом: **656 посилань** — 632 основних записів і 24 вкладених питань.
+Разом: **661 посилань** — 637 основних записів і 24 вкладених питань.
 
 ### Кіно, серіали та анімація
 
@@ -16484,7 +16669,7 @@
 
 ### Ігри та технології
 
-**125 записів.**
+**130 записів.**
 
 | Початковий ID | Категорія / роль | Рівень | Питання — орієнтир для пошуку |
 |---|---|---|---|
@@ -16613,6 +16798,11 @@
 | `league-of-legends-special:AUD2:Q1` | Лор League of Legends | — | Ця чемпіонка роками шукає легендарного героя Демасії, щоб передати йому могутній артефакт. Іронія полягає в тому, що вона сама, найімовірніше, і є тим… |
 | `league-of-legends-special:AUD2:Q2` | Лор League of Legends | — | Яка чемпіонка служить божеству на ім'я Nagakabouros, одним із головних принципів якого є постійний рух? |
 | `league-of-legends-special:AUD2:Q3` | Історія предметів League of Legends | — | У 2011 році один предмет розділили на два: Rabadon's Deathcap отримав його атакувальні властивості, а Zhonya's Hourglass — захисні. Як називався оригі… |
+| `league-of-legends-special:R1:C4:PUN1` | Ліга каламбурів | 1 | Поєднайте ім’я чемпіона League of Legends та зашифроване на зображенні слово в один каламбур. |
+| `league-of-legends-special:R1:C4:PUN2` | Ліга каламбурів | 2 | Поєднайте ім’я чемпіона League of Legends та зашифроване на зображенні слово в один каламбур. |
+| `league-of-legends-special:R1:C4:PUN3` | Ліга каламбурів | 3 | Поєднайте ім’я чемпіона League of Legends та зашифроване на зображенні слово в один каламбур. |
+| `league-of-legends-special:R1:C4:PUN4` | Ліга каламбурів | 4 | Поєднайте ім’я чемпіона League of Legends та зашифроване на зображенні слово в один каламбур. |
+| `league-of-legends-special:R1:C4:PUN5` | Ліга каламбурів | 5 | Поєднайте ім’я чемпіона League of Legends та зашифроване на зображенні слово в один каламбур. |
 
 ### Інтернет і меми
 
