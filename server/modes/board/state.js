@@ -140,6 +140,7 @@ function createBoardState({ getRoomGame }) {
             endsAt: null,
             results: room.phase === "numeric_result" ? room.numericResults : null,
             revealCount: room.numericRevealCount || 0,
+            image: ["numeric_ready", "numeric_question"].includes(room.phase) ? room.numericChallenge.image || "" : "",
             correctAnswer: room.phase === "numeric_result" ? room.numericChallenge.answer : null,
             answerImage: room.phase === "numeric_result" ? room.numericChallenge.answerImage || "" : "",
           }

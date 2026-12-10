@@ -972,13 +972,13 @@
           h += `<div class="center"><div class="huge">${pos >= 0 ? pos + 1 : "—"}</div><h2>Ваш порядок вибору</h2><p class="muted">Чекаємо початку 1 раунду.</p></div>`;
         } else if (state.phase === "numeric_ready") {
           const n = state.numericChallenge || {};
-          h += `<div class="center"><div class="huge">🔢 30</div><h2>Числове питання • ${n.value} балів</h2></div><div class="question" style="font-size:1.2rem">${GameUI.esc(n.question || "")}</div><div class="center"><h2>⏳ Чекаємо старту ведучого</h2><p class="muted">Після старту матимеш рівно 30 секунд.</p></div>`;
+          h += `<div class="center"><div class="huge">🔢 30</div><h2>Числове питання • ${n.value} балів</h2></div><div class="question" style="font-size:1.2rem">${GameUI.esc(n.question || "")}</div>${n.image ? `<img src="${GameUI.esc(n.image)}" alt="Зображення числового питання" style="display:block;width:100%;max-width:900px;max-height:28vh;object-fit:contain;margin:8px auto;border-radius:10px">` : ""}<div class="center"><h2>⏳ Чекаємо старту ведучого</h2><p class="muted">Після старту матимеш рівно 30 секунд.</p></div>`;
         } else if (state.phase === "numeric_question") {
           const n = state.numericChallenge || {},
             sub = n.submittedPlayerIds || [],
             done = sub.includes(playerId),
             left = Math.max(0, Math.ceil(Number(n.remainingMs || 0) / 1000));
-          h += `<div class="center"><div class="huge">🔢 <span id="numericTimer">${left}</span></div><h2>Числове питання • ${n.value} балів</h2></div><div class="question" style="font-size:1.2rem">${GameUI.esc(n.question || "")}</div>${done ? '<div class="center"><h2>Відповідь зафіксовано ✅</h2><p class="muted">Змінити її вже не можна.</p></div>' : left > 0 ? '<input id="numericAnswer" type="text" inputmode="decimal" maxlength="24" placeholder="Введіть число" autocomplete="off" spellcheck="false"><br><br><button id="sendNumeric" class="btn gold">Підтвердити відповідь</button>' : '<div class="center"><h2>⏱ Час вийшов</h2></div>'}`;
+          h += `<div class="center"><div class="huge">🔢 <span id="numericTimer">${left}</span></div><h2>Числове питання • ${n.value} балів</h2></div><div class="question" style="font-size:1.2rem">${GameUI.esc(n.question || "")}</div>${n.image ? `<img src="${GameUI.esc(n.image)}" alt="Зображення числового питання" style="display:block;width:100%;max-width:900px;max-height:28vh;object-fit:contain;margin:8px auto;border-radius:10px">` : ""}${done ? '<div class="center"><h2>Відповідь зафіксовано ✅</h2><p class="muted">Змінити її вже не можна.</p></div>' : left > 0 ? '<input id="numericAnswer" type="text" inputmode="decimal" maxlength="24" placeholder="Введіть число" autocomplete="off" spellcheck="false"><br><br><button id="sendNumeric" class="btn gold">Підтвердити відповідь</button>' : '<div class="center"><h2>⏱ Час вийшов</h2></div>'}`;
         } else if (state.phase === "numeric_result") {
           const n = state.numericChallenge || {},
             pos = (n.results || []).findIndex(x => x.id === playerId);

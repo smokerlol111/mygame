@@ -1599,12 +1599,12 @@
    </div>`;
         } else if (state.phase === "numeric_ready") {
           const n = state.numericChallenge || {};
-          h += `<div class="panel center"><div class="huge">🔢 30</div><h1>ЧИСЛОВЕ ПИТАННЯ • ${n.value} БАЛІВ</h1><div class="question">${GameUI.esc(n.question || "")}</div><h2>⏳ ЧЕКАЄМО СТАРТУ ВЕДУЧОГО</h2></div>`;
+          h += `<div class="panel center"><div class="huge">🔢 30</div><h1>ЧИСЛОВЕ ПИТАННЯ • ${n.value} БАЛІВ</h1><div class="question">${GameUI.esc(n.question || "")}</div>${n.image ? `<img src="${GameUI.esc(n.image)}" alt="Зображення числового питання" style="display:block;width:100%;max-width:900px;max-height:35vh;object-fit:contain;margin:8px auto;border-radius:10px">` : ""}<h2>⏳ ЧЕКАЄМО СТАРТУ ВЕДУЧОГО</h2></div>`;
         } else if (state.phase === "numeric_question") {
           const n = state.numericChallenge || {},
             sub = n.submittedPlayerIds || [],
             left = Math.max(0, Math.ceil(Number(n.remainingMs || 0) / 1000));
-          h += `<div class="panel center"><div class="huge">🔢 <span id="numericTimer">${left}</span></div><h1>ЧИСЛОВЕ ПИТАННЯ • ${n.value} БАЛІВ</h1><div class="question">${GameUI.esc(n.question || "")}</div><div class="finalList">${state.players.map(p => `<div class="finalItem"><span>${GameUI.esc(p.name)}</span><b>${sub.includes(p.id) ? "✅ Відповів" : "⏳ Думає"}</b></div>`).join("")}</div></div>`;
+          h += `<div class="panel center"><div class="huge">🔢 <span id="numericTimer">${left}</span></div><h1>ЧИСЛОВЕ ПИТАННЯ • ${n.value} БАЛІВ</h1><div class="question">${GameUI.esc(n.question || "")}</div>${n.image ? `<img src="${GameUI.esc(n.image)}" alt="Зображення числового питання" style="display:block;width:100%;max-width:900px;max-height:35vh;object-fit:contain;margin:8px auto;border-radius:10px">` : ""}<div class="finalList">${state.players.map(p => `<div class="finalItem"><span>${GameUI.esc(p.name)}</span><b>${sub.includes(p.id) ? "✅ Відповів" : "⏳ Думає"}</b></div>`).join("")}</div></div>`;
         } else if (state.phase === "numeric_result") {
           const n = state.numericChallenge || {},
             rs = n.results || [],

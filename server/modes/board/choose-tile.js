@@ -163,6 +163,7 @@ function registerChooseTileHandler(socket, {
           unit: q.unit || "",
           value: q.value,
           seconds: Number(q.seconds || 30),
+          image: typeof q.image === "string" && /^\/media\/[a-zA-Z0-9._-]+\.(jpg|jpeg|png|webp)$/i.test(q.image) ? q.image : "",
           answerImage: typeof q.answerImage === "string" && /^\/media\/[a-zA-Z0-9._-]+$/.test(q.answerImage) ? q.answerImage : "",
         };
         room.numericAnswers = {};

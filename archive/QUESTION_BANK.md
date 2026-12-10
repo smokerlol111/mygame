@@ -15791,7 +15791,7 @@
   "category": "Ганк від ведучого",
   "kind": "main",
   "difficulty": 1,
-  "source": "games/league_of_legends_special.json#/rounds/1/categories/4/questions/0",
+  "source": "ще не призначено",
   "payload": {
     "value": 200,
     "q": "Спочатку цей шлюб був політичною угодою. Вона потребувала воїна, здатного захистити її право на владу, а він — прихистку для залишків свого племені. Згодом між ними виникли справжні почуття. Назвіть обох чемпіонів.",
@@ -15802,7 +15802,9 @@
   "similarity": {
     "result": "суттєвих збігів не знайдено",
     "matches": []
-  }
+  },
+  "updatedAt": "2026-12-10",
+  "updateSource": "Замінено категорію за погодженням власника; старий payload збережено в банку."
 }
 ```
 <!-- APPROVED_QUESTION_END -->
@@ -15815,7 +15817,7 @@
   "category": "Ганк від ведучого",
   "kind": "main",
   "difficulty": 2,
-  "source": "games/league_of_legends_special.json#/rounds/1/categories/4/questions/1",
+  "source": "ще не призначено",
   "payload": {
     "value": 400,
     "q": "Представники цієї шляхетної родини з дитинства виховувалися на героїчних історіях своєї держави. Їхній дід урятував життя королю, а тітка очолила елітний військовий підрозділ. Проте вроджений дар молодшої дитини суперечив законам країни, яку захищав її старший брат. Назвіть їх.",
@@ -15826,7 +15828,9 @@
   "similarity": {
     "result": "суттєвих збігів не знайдено",
     "matches": []
-  }
+  },
+  "updatedAt": "2026-12-10",
+  "updateSource": "Замінено категорію за погодженням власника; старий payload збережено в банку."
 }
 ```
 <!-- APPROVED_QUESTION_END -->
@@ -15839,7 +15843,7 @@
   "category": "Ганк від ведучого",
   "kind": "main",
   "difficulty": 3,
-  "source": "games/league_of_legends_special.json#/rounds/1/categories/4/questions/2",
+  "source": "ще не призначено",
   "payload": {
     "value": 600,
     "q": "Двоє майбутніх чемпіонів виросли разом і були близькими друзями. Один із них був заручений із дівчиною на ім'я Yevnai, яка таємно мала романтичні стосунки з іншим. Згодом їхні шляхи розійшлися, а колишні друзі стали ворогами. Назвіть обох чоловіків.",
@@ -15850,7 +15854,9 @@
   "similarity": {
     "result": "суттєвих збігів не знайдено",
     "matches": []
-  }
+  },
+  "updatedAt": "2026-12-10",
+  "updateSource": "Замінено категорію за погодженням власника; старий payload збережено в банку."
 }
 ```
 <!-- APPROVED_QUESTION_END -->
@@ -15863,7 +15869,7 @@
   "category": "Ганк від ведучого",
   "kind": "main",
   "difficulty": 4,
-  "source": "games/league_of_legends_special.json#/rounds/1/categories/4/questions/3",
+  "source": "ще не призначено",
   "payload": {
     "value": 800,
     "q": "Між цими двома чемпіонами — тисячі років історії, але їх об'єднує спільна кров. Коли один із них опинився на межі смерті, його кров повернула іншого до життя. Воскреслий родич, своєю чергою, врятував життя власного нащадка. Назвіть обох.",
@@ -15874,7 +15880,9 @@
   "similarity": {
     "result": "суттєвих збігів не знайдено",
     "matches": []
-  }
+  },
+  "updatedAt": "2026-12-10",
+  "updateSource": "Замінено категорію за погодженням власника; старий payload збережено в банку."
 }
 ```
 <!-- APPROVED_QUESTION_END -->
@@ -15887,7 +15895,7 @@
   "category": "Ганк від ведучого",
   "kind": "main",
   "difficulty": 5,
-  "source": "games/league_of_legends_special.json#/rounds/1/categories/4/questions/4",
+  "source": "ще не призначено",
   "payload": {
     "value": 1000,
     "q": "Історія кохання цих двох чемпіонів почалася з того, що жінка принесла чоловікові звістку про загибель його батька, учнівкою якого вона була. Вони разом вирушили в подорож, щоб ушанувати пам'ять загиблого, і поступово зблизилися, розповідаючи одне одному історії про нього. Назвіть майбутнє подружжя.",
@@ -15898,7 +15906,9 @@
   "similarity": {
     "result": "суттєвих збігів не знайдено",
     "matches": []
-  }
+  },
+  "updatedAt": "2026-12-10",
+  "updateSource": "Замінено категорію за погодженням власника; старий payload збережено в банку."
 }
 ```
 <!-- APPROVED_QUESTION_END -->
@@ -16271,6 +16281,157 @@
 ```
 <!-- APPROVED_QUESTION_END -->
 
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:R2:C5:MATH1",
+  "themeId": "technology",
+  "category": "Розлом Піфагора",
+  "kind": "main",
+  "difficulty": 1,
+  "approvedAt": "2026-12-10",
+  "status": "затверджено, ще не використано",
+  "source": "games/league_of_legends_special.json#/rounds/1/categories/4/questions/0",
+  "similarity": {
+    "result": "схоже",
+    "matches": [
+      "league-of-legends-special:R2:C5:MATH5"
+    ],
+    "note": "Повна вартість предметів, частково однакові іконки; різні рівняння, відповіді й механіки."
+  },
+  "payload": {
+    "value": 200,
+    "q": "Розв'яжіть рівняння, використовуючи повну вартість зображених предметів у золоті.",
+    "a": "167",
+    "type": "imageReveal",
+    "image": "/media/lol_r2_c5_200_pifagor_items.jpg",
+    "revealValues": [
+      200
+    ]
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:R2:C5:MATH2",
+  "themeId": "technology",
+  "category": "Розлом Піфагора",
+  "kind": "main",
+  "difficulty": 2,
+  "approvedAt": "2026-12-10",
+  "status": "затверджено, ще не використано",
+  "source": "games/league_of_legends_special.json#/rounds/1/categories/4/questions/1",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 400,
+    "q": "Розв'яжіть рівняння, використовуючи показник сили атаки (AD) кожного зображеного предмета, без пасивних ефектів.",
+    "a": "90",
+    "type": "imageReveal",
+    "image": "/media/lol_r2_c5_400_pifagor_ad.jpg",
+    "revealValues": [
+      400
+    ]
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:R2:C5:MATH3",
+  "themeId": "technology",
+  "category": "Розлом Піфагора",
+  "kind": "main",
+  "difficulty": 3,
+  "approvedAt": "2026-12-10",
+  "status": "затверджено, ще не використано",
+  "source": "games/league_of_legends_special.json#/rounds/1/categories/4/questions/2",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 600,
+    "q": "Розв'яжіть рівняння, використовуючи базовий час перезаряджання зображених заклять призивача в секундах.",
+    "a": "360",
+    "type": "imageReveal",
+    "image": "/media/lol_r2_c5_600_pifagor_cooldowns.jpg",
+    "revealValues": [
+      600
+    ]
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:R2:C5:MATH4",
+  "themeId": "technology",
+  "category": "Розлом Піфагора",
+  "kind": "main",
+  "difficulty": 4,
+  "approvedAt": "2026-12-10",
+  "status": "затверджено, ще не використано",
+  "source": "games/league_of_legends_special.json#/rounds/1/categories/4/questions/3",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 800,
+    "q": "Розв'яжіть рівняння, використовуючи максимальну кількість снарядів, які випускає кожна зображена ультимативна здібність за одне повне застосування.",
+    "a": "12",
+    "type": "imageReveal",
+    "image": "/media/lol_r2_c5_1000_pifagor_ultimates.jpg",
+    "revealValues": [
+      800
+    ]
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:R2:C5:MATH5",
+  "themeId": "technology",
+  "category": "Розлом Піфагора",
+  "kind": "main",
+  "difficulty": 5,
+  "approvedAt": "2026-12-10",
+  "status": "затверджено, ще не використано",
+  "source": "games/league_of_legends_special.json#/rounds/1/categories/4/questions/4",
+  "similarity": {
+    "result": "схоже",
+    "matches": [
+      "league-of-legends-special:R2:C5:MATH1"
+    ],
+    "note": "Повна вартість предметів, частково однакові іконки; різні рівняння, відповіді й механіки."
+  },
+  "payload": {
+    "value": 1000,
+    "q": "Використовуючи повну вартість зображених предметів у золоті, розв'яжіть рівняння. Перемагає той, чия відповідь буде найближчою до правильної.",
+    "a": "5583",
+    "type": "numericClosest",
+    "image": "/media/lol_r2_c5_1000_pifagor_gold.jpg",
+    "numericAnswer": 5583,
+    "unit": "золота",
+    "seconds": 30
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
 ### Інтернет і меми
 
 <!-- APPROVED_QUESTION_START -->
@@ -16425,7 +16586,7 @@
 
 Для архіву рівень 1–5 — початковий рядок у категорії; для нових основних питань — призначений редактором рівень. Стартові, фінальні, глядацькі й суто класичні питання можуть не мати рядка ціни. Збережено всі формати, включно з тими, які потребують перегляду; наявність у покажчику не означає автоматичний допуск у кожну випадкову гру.
 
-Разом: **661 посилань** — 637 основних записів і 24 вкладених питань.
+Разом: **666 посилань** — 642 основних записів і 24 вкладених питань.
 
 ### Кіно, серіали та анімація
 
@@ -16669,7 +16830,7 @@
 
 ### Ігри та технології
 
-**130 записів.**
+**135 записів.**
 
 | Початковий ID | Категорія / роль | Рівень | Питання — орієнтир для пошуку |
 |---|---|---|---|
@@ -16803,6 +16964,11 @@
 | `league-of-legends-special:R1:C4:PUN3` | Ліга каламбурів | 3 | Поєднайте ім’я чемпіона League of Legends та зашифроване на зображенні слово в одне так, щоб жодна літера не загубилася, а спільна частина слів не пов… |
 | `league-of-legends-special:R1:C4:PUN4` | Ліга каламбурів | 4 | Поєднайте ім’я чемпіона League of Legends та зашифроване на зображенні слово в одне так, щоб жодна літера не загубилася, а спільна частина слів не пов… |
 | `league-of-legends-special:R1:C4:PUN5` | Ліга каламбурів | 5 | Поєднайте ім’я чемпіона League of Legends та зашифроване на зображенні слово в одне так, щоб жодна літера не загубилася, а спільна частина слів не пов… |
+| `league-of-legends-special:R2:C5:MATH1` | Розлом Піфагора | 1 | Розв'яжіть рівняння, використовуючи повну вартість зображених предметів у золоті. |
+| `league-of-legends-special:R2:C5:MATH2` | Розлом Піфагора | 2 | Розв'яжіть рівняння, використовуючи показник сили атаки (AD) кожного зображеного предмета, без пасивних ефектів. |
+| `league-of-legends-special:R2:C5:MATH3` | Розлом Піфагора | 3 | Розв'яжіть рівняння, використовуючи базовий час перезаряджання зображених заклять призивача в секундах. |
+| `league-of-legends-special:R2:C5:MATH4` | Розлом Піфагора | 4 | Розв'яжіть рівняння, використовуючи максимальну кількість снарядів, які випускає кожна зображена ультимативна здібність за одне повне застосування. |
+| `league-of-legends-special:R2:C5:MATH5` | Розлом Піфагора | 5 | Використовуючи повну вартість зображених предметів у золоті, розв'яжіть рівняння. Перемагає той, чия відповідь буде найближчою до правильної. |
 
 ### Інтернет і меми
 
