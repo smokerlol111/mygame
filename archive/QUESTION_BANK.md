@@ -14773,6 +14773,32 @@
 ```
 <!-- APPROVED_QUESTION_END -->
 
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:R2:C3:W2",
+  "themeId": "music",
+  "category": "Кубок, сльози та нексус",
+  "kind": "main",
+  "difficulty": 2,
+  "approvedAt": "2026-12-11",
+  "status": "затверджено, ще не використано",
+  "source": "games/league_of_legends_special.json#/rounds/1/categories/2/questions/1",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 400,
+    "q": "У якому році ця композиція була офіційним гімном чемпіонату світу з League of Legends?",
+    "a": "2018 рік.",
+    "type": "audio",
+    "media": "/media/lol_r2_c3_400_rise.mp3"
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
 ### Ігри та технології
 
 <!-- APPROVED_QUESTION_START -->
@@ -15085,7 +15111,7 @@
   "category": "Розлом FM",
   "kind": "main",
   "difficulty": 4,
-  "source": "games/league_of_legends_special.json#/rounds/0/categories/2/questions/3",
+  "source": "ще не призначено",
   "payload": {
     "value": 400,
     "q": "До якого чемпіона звертається Smolder у цій репліці?",
@@ -15098,7 +15124,9 @@
   "similarity": {
     "result": "суттєвих збігів не знайдено",
     "matches": []
-  }
+  },
+  "updatedAt": "2026-12-11",
+  "updateSource": "Вилучено з поточного набору за погодженням власника; збережено в банку."
 }
 ```
 <!-- APPROVED_QUESTION_END -->
@@ -15516,7 +15544,7 @@
   "category": "Це був флеш?!",
   "kind": "main",
   "difficulty": 1,
-  "source": "games/league_of_legends_special.json#/rounds/1/categories/2/questions/0",
+  "source": "ще не призначено",
   "payload": {
     "value": 200,
     "q": "Якому чемпіону належить цей звук здібності?",
@@ -15529,7 +15557,9 @@
   "similarity": {
     "result": "суттєвих збігів не знайдено",
     "matches": []
-  }
+  },
+  "updatedAt": "2026-12-11",
+  "updateSource": "Вилучено з поточного набору за погодженням власника; збережено в банку."
 }
 ```
 <!-- APPROVED_QUESTION_END -->
@@ -15539,10 +15569,10 @@
 {
   "id": "league-of-legends-special:R2:C3:Q2",
   "themeId": "technology",
-  "category": "Це був флеш?!",
+  "category": "Розлом FM",
   "kind": "main",
-  "difficulty": 2,
-  "source": "games/league_of_legends_special.json#/rounds/1/categories/2/questions/1",
+  "difficulty": 4,
+  "source": "games/league_of_legends_special.json#/rounds/0/categories/2/questions/3",
   "payload": {
     "value": 400,
     "q": "Якому чемпіону належить цей звук здібності?",
@@ -15555,7 +15585,9 @@
   "similarity": {
     "result": "суттєвих збігів не знайдено",
     "matches": []
-  }
+  },
+  "updatedAt": "2026-12-11",
+  "updateSource": "Перенесено за рішенням власника без зміни питання чи медіа."
 }
 ```
 <!-- APPROVED_QUESTION_END -->
@@ -15568,7 +15600,7 @@
   "category": "Це був флеш?!",
   "kind": "main",
   "difficulty": 3,
-  "source": "games/league_of_legends_special.json#/rounds/1/categories/2/questions/2",
+  "source": "ще не призначено",
   "payload": {
     "value": 600,
     "q": "Якому чемпіону належить цей звук здібності?",
@@ -15581,7 +15613,9 @@
   "similarity": {
     "result": "суттєвих збігів не знайдено",
     "matches": []
-  }
+  },
+  "updatedAt": "2026-12-11",
+  "updateSource": "Вилучено з поточного набору за погодженням власника; збережено в банку."
 }
 ```
 <!-- APPROVED_QUESTION_END -->
@@ -15594,7 +15628,7 @@
   "category": "Це був флеш?!",
   "kind": "main",
   "difficulty": 4,
-  "source": "games/league_of_legends_special.json#/rounds/1/categories/2/questions/3",
+  "source": "ще не призначено",
   "payload": {
     "value": 800,
     "q": "Якому чемпіону належить цей звук здібності?",
@@ -15607,7 +15641,9 @@
   "similarity": {
     "result": "суттєвих збігів не знайдено",
     "matches": []
-  }
+  },
+  "updatedAt": "2026-12-11",
+  "updateSource": "Вилучено з поточного набору за погодженням власника; збережено в банку."
 }
 ```
 <!-- APPROVED_QUESTION_END -->
@@ -15620,7 +15656,7 @@
   "category": "Це був флеш?!",
   "kind": "main",
   "difficulty": 5,
-  "source": "games/league_of_legends_special.json#/rounds/1/categories/2/questions/4",
+  "source": "ще не призначено",
   "payload": {
     "value": 1000,
     "q": "Якому чемпіону належить цей звук здібності?",
@@ -15633,7 +15669,9 @@
   "similarity": {
     "result": "суттєвих збігів не знайдено",
     "matches": []
-  }
+  },
+  "updatedAt": "2026-12-11",
+  "updateSource": "Вилучено з поточного набору за погодженням власника; збережено в банку."
 }
 ```
 <!-- APPROVED_QUESTION_END -->
@@ -16432,6 +16470,148 @@
 ```
 <!-- APPROVED_QUESTION_END -->
 
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:R2:C3:W1",
+  "themeId": "technology",
+  "category": "Кубок, сльози та нексус",
+  "kind": "main",
+  "difficulty": 1,
+  "approvedAt": "2026-12-11",
+  "status": "затверджено, ще не використано",
+  "source": "games/league_of_legends_special.json#/rounds/1/categories/2/questions/0",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 200,
+    "q": "Цей гравець майже десять років ішов до своєї найбільшої перемоги. У 2022 році він нарешті підняв Summoner's Cup, перемігши у фіналі команду T1. Назвіть його нікнейм.",
+    "a": "Deft.",
+    "type": "imageReveal",
+    "image": "/media/lol_r2_c3_200_deft.jpg",
+    "revealValues": [
+      200
+    ]
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:R2:C3:W3",
+  "themeId": "technology",
+  "category": "Кубок, сльози та нексус",
+  "kind": "main",
+  "difficulty": 3,
+  "approvedAt": "2026-12-11",
+  "status": "затверджено, ще не використано",
+  "source": "games/league_of_legends_special.json#/rounds/1/categories/2/questions/2",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 600,
+    "q": "У півфіналі Worlds 2016 команда ROX Tigers здивувала суперників нестандартним вибором сапорта, який чудово протидіяв Zyra та створював потужну комбінацію з Ashe. Якого чемпіона приховано на зображенні?",
+    "a": "Miss Fortune.",
+    "type": "imageReveal",
+    "image": "/media/lol_r2_c3_600_miss_fortune_support.jpg",
+    "revealValues": [
+      600
+    ]
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:R2:C3:W4",
+  "themeId": "technology",
+  "category": "Кубок, сльози та нексус",
+  "kind": "main",
+  "difficulty": 4,
+  "approvedAt": "2026-12-11",
+  "status": "затверджено, ще не використано",
+  "source": "games/league_of_legends_special.json#/rounds/1/categories/2/questions/3",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 800,
+    "q": "У чвертьфіналі Worlds 2018 обидві команди одночасно намагалися знищити ворожий нексус. Яка команда виграла цю неймовірну гонку, врятувавши себе від вильоту з чемпіонату світу?",
+    "a": "KT Rolster.",
+    "type": "video",
+    "media": "/media/lol_r2_c3_800_kt_ig_base_race.mp4",
+    "stopAt": 11
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "league-of-legends-special:R2:C3:W5",
+  "themeId": "technology",
+  "category": "Кубок, сльози та нексус",
+  "kind": "main",
+  "difficulty": 5,
+  "approvedAt": "2026-12-11",
+  "status": "затверджено, ще не використано",
+  "source": "games/league_of_legends_special.json#/rounds/1/categories/2/questions/4",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 1000,
+    "q": "ТРИПЛЕТ — Великодки чемпіонських скінів T1 2023",
+    "a": "Jinx; Bard; Lee Sin.",
+    "type": "triplet",
+    "triplet": [
+      {
+        "value": 200,
+        "q": "У своєму чемпіонському скіні Gumayusi увічнив власного собаку на ім'я Doongie. Для якої чемпіонки створено цей скін?",
+        "a": "Jinx.",
+        "id": "league-of-legends-special:R2:C3:W5:triplet1",
+        "similarity": {
+          "result": "суттєвих збігів не знайдено",
+          "matches": []
+        }
+      },
+      {
+        "value": 300,
+        "q": "Keria не зміг отримати чемпіонський скін для Lux, оскільки не грав нею на Worlds 2023. Проте Riot усе-таки додали її образ в анімацію повернення на базу його чемпіона. Якого саме?",
+        "a": "Bard.",
+        "id": "league-of-legends-special:R2:C3:W5:triplet2",
+        "similarity": {
+          "result": "суттєвих збігів не знайдено",
+          "matches": []
+        }
+      },
+      {
+        "value": 500,
+        "q": "В анімації повернення на базу чемпіонського скіна Oner заховано відсилання до скіна легендарного лісника SKT — Bengi, який отримав свій образ ще за перемогу у 2013 році. Для якого чемпіона обидва гравці отримали скіни?",
+        "a": "Lee Sin.",
+        "id": "league-of-legends-special:R2:C3:W5:triplet3",
+        "similarity": {
+          "result": "суттєвих збігів не знайдено",
+          "matches": []
+        }
+      }
+    ]
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
 ### Інтернет і меми
 
 <!-- APPROVED_QUESTION_START -->
@@ -16586,7 +16766,7 @@
 
 Для архіву рівень 1–5 — початковий рядок у категорії; для нових основних питань — призначений редактором рівень. Стартові, фінальні, глядацькі й суто класичні питання можуть не мати рядка ціни. Збережено всі формати, включно з тими, які потребують перегляду; наявність у покажчику не означає автоматичний допуск у кожну випадкову гру.
 
-Разом: **666 посилань** — 642 основних записів і 24 вкладених питань.
+Разом: **674 посилань** — 647 основних записів і 27 вкладених питань.
 
 ### Кіно, серіали та анімація
 
@@ -16795,7 +16975,7 @@
 
 ### Музика
 
-**28 записів.**
+**29 записів.**
 
 | Початковий ID | Категорія / роль | Рівень | Питання — орієнтир для пошуку |
 |---|---|---|---|
@@ -16827,10 +17007,11 @@
 | `league-of-legends-special:R1:C3:Q3` | Розлом FM | 3 | Якому чемпіону належить ця музична тема? |
 | `league-of-legends-special:R1:C3:Q5` | Розлом FM | 5 | Яка відома композиція League of Legends звучить в оркестровому виконанні? |
 | `league-of-legends-special:AUD1:Q1` | Музика League of Legends | — | У 2018 році Riot представили віртуальний музичний гурт K/DA. Як називався його дебютний сингл? |
+| `league-of-legends-special:R2:C3:W2` | Кубок, сльози та нексус | 2 | У якому році ця композиція була офіційним гімном чемпіонату світу з League of Legends? |
 
 ### Ігри та технології
 
-**135 записів.**
+**142 записів.**
 
 | Початковий ID | Категорія / роль | Рівень | Питання — орієнтир для пошуку |
 |---|---|---|---|
@@ -16938,7 +17119,7 @@
 | `league-of-legends-special:R2:C2:Q4` | Пік всліпу | 4 | Якого чемпіона League of Legends зашифровано цими емоджі? |
 | `league-of-legends-special:R2:C2:Q5` | Пік всліпу | 5 | Якого чемпіона League of Legends зашифровано цими емоджі? |
 | `league-of-legends-special:R2:C3:Q1` | Це був флеш?! | 1 | Якому чемпіону належить цей звук здібності? |
-| `league-of-legends-special:R2:C3:Q2` | Це був флеш?! | 2 | Якому чемпіону належить цей звук здібності? |
+| `league-of-legends-special:R2:C3:Q2` | Розлом FM | 4 | Якому чемпіону належить цей звук здібності? |
 | `league-of-legends-special:R2:C3:Q3` | Це був флеш?! | 3 | Якому чемпіону належить цей звук здібності? |
 | `league-of-legends-special:R2:C3:Q4` | Це був флеш?! | 4 | Якому чемпіону належить цей звук здібності? |
 | `league-of-legends-special:R2:C3:Q5` | Це був флеш?! | 5 | Якому чемпіону належить цей звук здібності? |
@@ -16969,6 +17150,13 @@
 | `league-of-legends-special:R2:C5:MATH3` | Розлом Піфагора | 3 | Розв'яжіть рівняння, використовуючи базовий час перезаряджання зображених заклять призивача в секундах. |
 | `league-of-legends-special:R2:C5:MATH4` | Розлом Піфагора | 4 | Розв'яжіть рівняння, використовуючи максимальну кількість снарядів, які випускає кожна зображена ультимативна здібність за одне повне застосування. |
 | `league-of-legends-special:R2:C5:MATH5` | Розлом Піфагора | 5 | Використовуючи повну вартість зображених предметів у золоті, розв'яжіть рівняння. Перемагає той, чия відповідь буде найближчою до правильної. |
+| `league-of-legends-special:R2:C3:W1` | Кубок, сльози та нексус | 1 | Цей гравець майже десять років ішов до своєї найбільшої перемоги. У 2022 році він нарешті підняв Summoner's Cup, перемігши у фіналі команду T1. Назвіт… |
+| `league-of-legends-special:R2:C3:W3` | Кубок, сльози та нексус | 3 | У півфіналі Worlds 2016 команда ROX Tigers здивувала суперників нестандартним вибором сапорта, який чудово протидіяв Zyra та створював потужну комбіна… |
+| `league-of-legends-special:R2:C3:W4` | Кубок, сльози та нексус | 4 | У чвертьфіналі Worlds 2018 обидві команди одночасно намагалися знищити ворожий нексус. Яка команда виграла цю неймовірну гонку, врятувавши себе від ви… |
+| `league-of-legends-special:R2:C3:W5` | Кубок, сльози та нексус | 5 | ТРИПЛЕТ — Великодки чемпіонських скінів T1 2023 |
+| `league-of-legends-special:R2:C3:W5:triplet1` | Кубок, сльози та нексус · tripletPart | 5 | У своєму чемпіонському скіні Gumayusi увічнив власного собаку на ім'я Doongie. Для якої чемпіонки створено цей скін? |
+| `league-of-legends-special:R2:C3:W5:triplet2` | Кубок, сльози та нексус · tripletPart | 5 | Keria не зміг отримати чемпіонський скін для Lux, оскільки не грав нею на Worlds 2023. Проте Riot усе-таки додали її образ в анімацію повернення на ба… |
+| `league-of-legends-special:R2:C3:W5:triplet3` | Кубок, сльози та нексус · tripletPart | 5 | В анімації повернення на базу чемпіонського скіна Oner заховано відсилання до скіна легендарного лісника SKT — Bengi, який отримав свій образ ще за пе… |
 
 ### Інтернет і меми
 
