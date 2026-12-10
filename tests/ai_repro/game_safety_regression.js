@@ -40,6 +40,8 @@ function pausedTimers() {
   resumeRoom(numeric); resumeRoom(numeric);
   assert.equal(numeric.numericEndsAt - now, 26000, 'numeric time is preserved during pause');
   advance(25999); assert.ok(numeric.numericEndsAt > now);
+  advance(1); assert.equal(numeric.numericEndsAt, now, 'numeric deadline is broadcast before the answer window closes');
+  advance(1999); assert.ok(numeric.numericEndsAt);
   advance(1); assert.equal(numeric.numericEndsAt, null);
   const audience = { code: 'A', phase: 'audience_question', paused: false, audienceStartedAt: now };
   rooms.set('A', audience);
@@ -56,6 +58,9 @@ function pausedTimers() {
   advance(4000); pauseRoom(firstTurn); advance(40000); resumeRoom(firstTurn);
   assert.equal(firstTurn.firstTurnEndsAt - now, 26000);
   advance(26000);
+  assert.equal(firstTurn.firstTurnTimerStatus, 'running', 'first-turn answers remain accepted at zero');
+  advance(1999); assert.equal(firstTurn.firstTurnTimerStatus, 'running');
+  advance(1);
   assert.equal(firstTurn.firstTurnTimerStatus, 'expired');
   const final = { phase: 'final_question', paused: false, finalSeconds: 30 };
   startFinalCountdown(final);
@@ -67,7 +72,7 @@ function pausedTimers() {
   advance(1999); assert.equal(final.phase, 'final_question');
   advance(1); assert.equal(final.phase, 'final_review');
   assert.equal(timers.size, 0, 'all completed countdowns release their timers');
-  console.log('PASS: numeric/audience/first-turn/final pause preserves time, final keeps its 2-second grace window, closed audience timers are ignored');
+  console.log('PASS: numeric/audience/first-turn/final pause preserves time; numeric, first-turn and final keep 2-second answer windows; closed audience timers are ignored');
 }
 
 async function storageRaces() {

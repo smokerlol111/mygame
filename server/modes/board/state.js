@@ -137,6 +137,7 @@ function createBoardState({ getRoomGame }) {
             value: room.numericChallenge.value,
             submittedPlayerIds: Object.keys(room.numericAnswers || {}),
             remainingMs: room.numericEndsAt ? Math.max(0, room.numericEndsAt - Date.now()) : 0,
+            acceptingAnswers: room.phase === "numeric_question" && !!room.numericEndsAt,
             endsAt: null,
             results: room.phase === "numeric_result" ? room.numericResults : null,
             revealCount: room.numericRevealCount || 0,

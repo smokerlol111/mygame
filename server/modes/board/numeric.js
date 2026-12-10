@@ -1,3 +1,5 @@
+const { ANSWER_GRACE_MS } = require("./timers");
+
 function registerNumericHandlers(socket, { emitState, getRoom, isHost, advanceTurn, startNumericCountdown }) {
   socket.on("startNumericTimer", ({ code: c }, cb = () => {}) => {
     const room = getRoom(c);
@@ -16,7 +18,7 @@ function registerNumericHandlers(socket, { emitState, getRoom, isHost, advanceTu
       p = room?.players.find(x => x.id === socket.data.playerId);
     if (!room || !p || room.phase !== "numeric_question" || !room.numericChallenge)
       return cb({ ok: false, error: "Числове питання зараз неактивне." });
-    if (!room.numericEndsAt || Date.now() > room.numericEndsAt) return cb({ ok: false, error: "Час вийшов." });
+    if (!room.numericEndsAt || Date.now() >= room.numericEndsAt + ANSWER_GRACE_MS) return cb({ ok: false, error: "Час вийшов." });
     if (Object.prototype.hasOwnProperty.call(room.numericAnswers, p.id))
       return cb({ ok: false, error: "Відповідь уже зафіксована." });
     const numericText = String(answer ?? "").trim();
@@ -32,7 +34,7 @@ function registerNumericHandlers(socket, { emitState, getRoom, isHost, advanceTu
     const room = getRoom(c);
     if (!isHost(socket, room) || room.phase !== "numeric_question" || !room.numericChallenge) return cb({ ok: false });
     const all = room.players.every(p => Object.prototype.hasOwnProperty.call(room.numericAnswers, p.id));
-    if (!all && room.numericEndsAt && Date.now() < room.numericEndsAt)
+    if (!all && room.numericEndsAt && Date.now() < room.numericEndsAt + ANSWER_GRACE_MS)
       return cb({ ok: false, error: "Ще є час і не всі відповіли." });
     clearTimeout(room.numericTimer);
     room.numericTimer = null;

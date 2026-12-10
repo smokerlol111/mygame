@@ -1,3 +1,5 @@
+const ANSWER_GRACE_MS = 2000;
+
 // A clock can be supplied for deterministic checks of the existing timing rules.
 function createBoardTimers({ rooms, emitState, clock = globalThis }) {
   const { Date, setTimeout, clearTimeout, setInterval, clearInterval } = clock;
@@ -13,7 +15,12 @@ function createBoardTimers({ rooms, emitState, clock = globalThis }) {
     clearTimeout(room.firstTurnTimer);
     room.firstTurnTimerStatus = "running";
     room.firstTurnEndsAt = Date.now() + duration;
-    room.firstTurnTimer = setTimeout(() => expireFirstTurn(room), duration);
+    room.firstTurnTimer = setTimeout(() => {
+      if (room.phase !== "first_turn_quiz" || room.paused) return;
+      // Publish zero before closing submissions, as in the final question.
+      room.firstTurnTimer = setTimeout(() => expireFirstTurn(room), ANSWER_GRACE_MS);
+      emitState(room);
+    }, duration);
   }
   function startFinalCountdown(room) {
     clearInterval(room.finalTimer);
@@ -37,9 +44,13 @@ function createBoardTimers({ rooms, emitState, clock = globalThis }) {
     clearTimeout(room.numericTimer);
     room.numericEndsAt = Date.now() + ms;
     room.numericTimer = setTimeout(() => {
-      room.numericTimer = null;
       if (rooms.get(room.code) === room && room.phase === "numeric_question") {
-        room.numericEndsAt = null;
+        room.numericTimer = setTimeout(() => {
+          room.numericTimer = null;
+          if (rooms.get(room.code) !== room || room.phase !== "numeric_question") return;
+          room.numericEndsAt = null;
+          emitState(room);
+        }, ANSWER_GRACE_MS);
         emitState(room);
       }
     }, ms);
@@ -107,8 +118,7 @@ function createBoardTimers({ rooms, emitState, clock = globalThis }) {
     if (room.firstTurnTimerStatus === "paused") {
       const ms = Math.max(0, Number(room.pauseFirstTurnRemaining) || 0);
       room.pauseFirstTurnRemaining = null;
-      if (ms <= 0) expireFirstTurn(room);
-      else startFirstTurnCountdown(room, ms);
+      startFirstTurnCountdown(room, ms);
     }
 
     if (previous === "final_question" && room.pauseFinalRemaining !== null) {
@@ -121,4 +131,4 @@ function createBoardTimers({ rooms, emitState, clock = globalThis }) {
     startAudienceCountdown, pauseRoom, resumeRoom };
 }
 
-module.exports = { createBoardTimers };
+module.exports = { createBoardTimers, ANSWER_GRACE_MS };

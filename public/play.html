@@ -288,9 +288,10 @@
         const tick = () => {
           const left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
           el.textContent = String(left);
-          if (left <= 0 && firstTurnClockHandle) {
+          if (left <= 0) {
             clearInterval(firstTurnClockHandle);
             firstTurnClockHandle = null;
+            if (state?.phase === "first_turn_quiz") submitQuizNumber(true, true);
           }
         };
         tick();
@@ -506,6 +507,7 @@
         const answer = box.value.trim();
         if (answer) socket.emit("submitFinalAnswer", { code, answer }, () => {});
       }
+      let pausedNumberDraft = null;
       socket.on("state", async s => {
         if (!joined || s.code !== code) return;
         if (s.gameId && s.gameId !== loadedGameId) {
@@ -518,6 +520,10 @@
         const prevState = state;
         const prevMe = prevState?.players?.find(p => p.id === playerId);
         const nextMe = s.players?.find(p => p.id === playerId);
+        if (s.phase === "paused" && prevState?.phase !== "paused") {
+          const input = document.getElementById("firstTurnAnswer") || document.getElementById("numericAnswer");
+          pausedNumberDraft = input ? { id: input.id, value: input.value } : null;
+        } else if (s.phase !== "paused" && prevState?.phase !== "paused") pausedNumberDraft = null;
         state = s;
         PlayerLayout.update(state);
 
@@ -542,6 +548,8 @@
               const timer = document.getElementById("numericTimer");
               const remaining = Number(s.numericChallenge?.remainingMs || 0);
               if (timer) timer.textContent = String(Math.max(0, Math.ceil(remaining / 1000)));
+              if (remaining <= 0) submitQuizNumber(false, true);
+              if (remaining <= 0 && s.numericChallenge.acceptingAnswers === false) render();
               return;
             }
           }
@@ -549,6 +557,7 @@
             const input = document.getElementById("firstTurnAnswer");
             const submitted = s.firstTurnQuiz?.submittedPlayerIds || [];
             if (input && s.firstTurnQuiz?.timerStatus === "running" && !submitted.includes(playerId)) {
+              if (Number(s.firstTurnQuiz.remainingMs || 0) <= 0) submitQuizNumber(true, true);
               return;
             }
           }
@@ -910,6 +919,35 @@
           else input.value = lastValid;
         });
       }
+      function submitQuizNumber(firstTurn, automatic = false) {
+        const input = document.getElementById(firstTurn ? "firstTurnAnswer" : "numericAnswer");
+        if (!input || input.disabled || state?.phase !== (firstTurn ? "first_turn_quiz" : "numeric_question")) return;
+        const button = document.getElementById(firstTurn ? "sendFirstTurn" : "sendNumeric");
+        const answer = input.value.trim(), number = parseQuizNumber(answer, firstTurn);
+        const valid = number !== null && (!firstTurn || number <= 1000000000);
+        if (!automatic && !valid) {
+          alert(firstTurn ? "Введіть ціле число від 0 до 1 000 000 000 без літер." : "Введіть коректне число без літер.");
+          input.focus();
+          return;
+        }
+        input.disabled = true;
+        if (button) button.disabled = true;
+        // Blank/incomplete input must not turn into a zero answer at the deadline.
+        if (!valid) return;
+        socket.emit(firstTurn ? "submitFirstTurnAnswer" : "submitNumericAnswer", { code, answer: answer.replace(",", ".") }, r => {
+          if (!r?.ok) {
+            if (!automatic) {
+              input.disabled = false;
+              if (button) button.disabled = false;
+              alert(r?.error || "Не вдалося надіслати відповідь");
+            }
+            return;
+          }
+          const challenge = firstTurn ? state.firstTurnQuiz : state.numericChallenge;
+          if (challenge) challenge.submittedPlayerIds = [...new Set([...(challenge.submittedPlayerIds || []), playerId])];
+          render();
+        });
+      }
       let numericClockHandle = null;
       function armNumericClock() {
         if (numericClockHandle) {
@@ -926,6 +964,7 @@
           if (left <= 0) {
             clearInterval(numericClockHandle);
             numericClockHandle = null;
+            if (state?.phase === "numeric_question") submitQuizNumber(false, true);
           }
         };
         tick();
@@ -1099,6 +1138,11 @@
         armBuzzClock();
         bindQuizNumberInput("firstTurnAnswer", true);
         bindQuizNumberInput("numericAnswer");
+        if (pausedNumberDraft && state.phase !== "paused") {
+          const input = document.getElementById(pausedNumberDraft.id);
+          if (input) input.value = pausedNumberDraft.value;
+          pausedNumberDraft = null;
+        }
         if (document.getElementById("buzz"))
           document.getElementById("buzz").onpointerdown = () => {
             socket.emit("buzz", { code, pressedAtServerTime: serverNow() }, r => {
@@ -1114,42 +1158,9 @@
             });
           };
         if (document.getElementById("sendNumeric"))
-          document.getElementById("sendNumeric").onclick = () => {
-            const input = document.getElementById("numericAnswer"),
-              number = parseQuizNumber(input.value);
-            if (number === null) {
-              alert("Введіть коректне число без літер.");
-              input.focus();
-              return;
-            }
-            socket.emit("submitNumericAnswer", { code, answer: input.value.trim().replace(",", ".") }, r => {
-              if (!r?.ok) alert(r?.error || "Не вдалося");
-            });
-          };
+          document.getElementById("sendNumeric").onclick = () => submitQuizNumber(false);
         if (document.getElementById("sendFirstTurn"))
-          document.getElementById("sendFirstTurn").onclick = () => {
-            const input = document.getElementById("firstTurnAnswer"),
-              answer = input.value;
-            const number = parseQuizNumber(answer, true);
-            if (number === null || number > 1000000000) {
-              alert("Введіть ціле число від 0 до 1 000 000 000 без літер.");
-              input.focus();
-              return;
-            }
-            socket.emit("submitFirstTurnAnswer", { code, answer }, r => {
-              if (r && r.ok === false) {
-                alert(r.error);
-                return;
-              }
-              if (r?.ok) {
-                state.firstTurnQuiz.submittedPlayerIds = r.submittedPlayerIds || [
-                  ...(state.firstTurnQuiz.submittedPlayerIds || []),
-                  playerId,
-                ];
-                render();
-              }
-            });
-          };
+          document.getElementById("sendFirstTurn").onclick = () => submitQuizNumber(true);
         document.querySelectorAll(".phoneTile:not(:disabled)").forEach(
           b =>
             (b.onclick = () =>

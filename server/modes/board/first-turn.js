@@ -1,3 +1,5 @@
+const { ANSWER_GRACE_MS } = require("./timers");
+
 function registerFirstTurnHandlers(socket, {
   io, getRoomGame, emitState, getRoom, isHost, startFirstTurnCountdown, randomSpecialCells
 }) {
@@ -63,12 +65,7 @@ function registerFirstTurnHandlers(socket, {
               ? "Гра на паузі."
               : "Дочекайтеся запуску таймера.",
       });
-    if (Date.now() >= Number(room.firstTurnEndsAt || 0)) {
-      clearTimeout(room.firstTurnTimer);
-      room.firstTurnTimer = null;
-      room.firstTurnTimerStatus = "expired";
-      room.firstTurnEndsAt = null;
-      emitState(room);
+    if (!room.firstTurnEndsAt || Date.now() >= room.firstTurnEndsAt + ANSWER_GRACE_MS) {
       return cb({ ok: false, error: "Час вийшов." });
     }
     if (Object.prototype.hasOwnProperty.call(room.firstTurnAnswers, p.id))
