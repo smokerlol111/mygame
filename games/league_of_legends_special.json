@@ -4,7 +4,7 @@
   "menuTitle": "LEAGUE OF LEGENDS SPECIAL — ТЕСТ 50 ПИТАНЬ",
   "description": "50 основних питань, старт, фінал, 6 спецклітинок та 2 глядацькі раунди • тестова версія",
   "status": "draft",
-  "notes": "Затверджений контент. Audio Reveal лише для Silver Scrapes: 2/5/10/17 с і повний файл. Ziggs — звичайне аудіо за 1000 балів. 30 секунд на глядацьке питання. Перед ефіром перевірити HOST/PLAYER/OBS/AUDIENCE, спецклітинки та аудіо.",
+  "notes": "Затверджений контент. Audio Reveal лише для Silver Scrapes: 2/5/10/17 с і повний файл. Ziggs — звичайне аудіо за 1000 балів. 30 секунд на глядацьке питання. Перед ефіром перевірити HOST/PLAYER/OBS/AUDIENCE, спецклітинки та аудіо. Раунд 1, категорія 4: після тесту замінено на «Ліга каламбурів» (5 одноступеневих JPG); Ва-банк 500 збережено.",
   "rounds": [
     {
       "name": "РАУНД 1",
@@ -134,54 +134,54 @@
           ]
         },
         {
-          "name": "Riot, у нас дитина",
+          "name": "Ліга каламбурів",
           "questions": [
             {
               "value": 100,
-              "q": "Яких двох чемпіонів League of Legends поєднано на цьому зображенні?",
-              "a": "Gragas + Ahri.",
+              "q": "Поєднайте ім’я чемпіона League of Legends та зашифроване на зображенні слово в один каламбур.",
+              "a": "Сінджедай",
               "type": "imageReveal",
-              "image": "/media/lol_r1_c4_100_gragas_ahri.jpg",
+              "image": "/media/lol_pun_singed_jedi_16x9.jpg",
               "revealValues": [
                 100
               ]
             },
             {
               "value": 200,
-              "q": "Яких двох чемпіонів League of Legends поєднано на цьому зображенні?",
-              "a": "Malphite + Seraphine.",
+              "q": "Поєднайте ім’я чемпіона League of Legends та зашифроване на зображенні слово в один каламбур.",
+              "a": "Вейгарбуз",
               "type": "imageReveal",
-              "image": "/media/lol_r1_c4_200_malphite_seraphine.jpg",
+              "image": "/media/lol_pun_veigar_pumpkin_16x9.jpg",
               "revealValues": [
                 200
               ]
             },
             {
               "value": 300,
-              "q": "Яких двох чемпіонів League of Legends поєднано на цьому зображенні?",
-              "a": "Karthus + Yorick.",
+              "q": "Поєднайте ім’я чемпіона League of Legends та зашифроване на зображенні слово в один каламбур.",
+              "a": "Еккоала",
               "type": "imageReveal",
-              "image": "/media/lol_r1_c4_300_karthus_yorick.jpg",
+              "image": "/media/lol_pun_ekko_koala_16x9.jpg",
               "revealValues": [
                 300
               ]
             },
             {
               "value": 400,
-              "q": "Яких двох чемпіонів League of Legends поєднано на цьому зображенні?",
-              "a": "Maokai + Gangplank.",
+              "q": "Поєднайте ім’я чемпіона League of Legends та зашифроване на зображенні слово в один каламбур.",
+              "a": "Джиндик",
               "type": "imageReveal",
-              "image": "/media/lol_r1_c4_400_maokai_gangplank.jpg",
+              "image": "/media/lol_pun_jhin_turkey_16x9.jpg",
               "revealValues": [
                 400
               ]
             },
             {
               "value": 500,
-              "q": "Яких двох чемпіонів League of Legends поєднано на цьому зображенні?",
-              "a": "Kog'Maw + Urgot.",
+              "q": "Поєднайте ім’я чемпіона League of Legends та зашифроване на зображенні слово в один каламбур.",
+              "a": "Намікрофон",
               "type": "imageReveal",
-              "image": "/media/lol_r1_c4_500_kogmaw_urgot.jpg",
+              "image": "/media/lol_pun_nami_microphone_16x9.jpg",
               "revealValues": [
                 500
               ]
