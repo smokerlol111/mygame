@@ -985,9 +985,10 @@
           h += `<div class="center"><div class="huge">${pos >= 0 ? pos + 1 : "—"}</div><h2>Ваше місце</h2><p class="muted">Правильна відповідь: ${GameUI.esc(String(n.correctAnswer ?? ""))}</p></div>`;
         } else if (state.phase === "board") {
           const chooser = state.players.find(x => x.id === state.turnPlayerId);
-          if (state.turnPlayerId === playerId && state.board?.length) {
+          const canChoose = state.turnPlayerId === playerId;
+          if (state.board?.length) {
             const cats = state.board;
-            h += `<div class="center playerBoardHeader"><h2>🎯 Ваша черга обирати питання</h2><p class="playerBoardRound">Раунд ${state.round + 1}</p></div><div class="mobileBoard playerBoard" aria-label="Ігрове поле">${cats
+            h += `<div class="center playerBoardHeader"><h2>${canChoose ? "🎯 Ваша черга обирати питання" : `Питання обирає ${GameUI.esc(chooser?.name || "інший гравець")}`}</h2><p class="playerBoardRound">Раунд ${state.round + 1}</p></div><div class="mobileBoard playerBoard ${canChoose ? "" : "is-readonly"}" aria-label="Ігрове поле">${cats
               .map(
                 (c, ci) =>
                   `<section class="mobileCategory" aria-labelledby="playerCategory${ci}"><div class="mobileCategoryName" id="playerCategory${ci}"><span>${GameUI.esc(c.name)}</span></div><div class="mobileValues">${c.questions
@@ -997,7 +998,7 @@
                           state.selectedTile?.round === state.round
                           && state.selectedTile.ci === ci
                           && state.selectedTile.qi === qi;
-                      return `<button class="btn phoneTile ${used ? "is-used" : ""} ${selected ? "tile-selecting" : ""}" data-ci="${ci}" data-qi="${qi}" aria-label="${GameUI.esc(`${c.name}, ${q.value} балів${used ? ", використано" : ""}`)}" ${used || state.selectedTile ? "disabled" : ""}>${used ? "—" : q.value}</button>`;
+                      return `<button class="btn phoneTile ${used ? "is-used" : ""} ${selected ? "tile-selecting" : ""}" data-ci="${ci}" data-qi="${qi}" aria-label="${GameUI.esc(`${c.name}, ${q.value} балів${used ? ", використано" : ""}`)}" ${!canChoose || used || state.selectedTile ? "disabled" : ""}>${used ? "—" : q.value}</button>`;
                     })
                     .join("")}</div></section>`,
               )
@@ -1149,7 +1150,7 @@
               }
             });
           };
-        document.querySelectorAll(".phoneTile").forEach(
+        document.querySelectorAll(".phoneTile:not(:disabled)").forEach(
           b =>
             (b.onclick = () =>
               socket.emit("chooseTile", { code, ci: +b.dataset.ci, qi: +b.dataset.qi }, r => {

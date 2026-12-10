@@ -99,6 +99,7 @@ body[data-ui-view="player"] #app .playerBoard .mobileValues { min-height: 0; dis
 body[data-ui-view="player"] #app .playerBoard .phoneTile { min-height: 0 !important; min-width: 0; padding: 2px; display: grid; place-items: center; font-size: clamp(14px, min(3.6vw, 8cqh), 48px); line-height: 1.1; font-weight: 900; font-variant-numeric: tabular-nums; color: var(--gold); border: 1px solid #8b6ee0; border-radius: 12px; background: linear-gradient(145deg, #3b2377, #201345 72%); box-shadow: inset 0 1px 0 #ffffff10, inset 0 -6px 18px #0004; transform: none; }
 body[data-ui-view="player"] #app .playerBoard .phoneTile:hover:not(:disabled) { border-color: #d8b4fe; box-shadow: 0 0 18px #c084fc55, inset 0 0 14px #c084fc20; }
 body[data-ui-view="player"] #app .playerBoard .phoneTile:disabled { opacity: .65; cursor: default; }
+body[data-ui-view="player"] #app .playerBoard.is-readonly .phoneTile:disabled:not(.is-used) { opacity: 1; }
 body[data-ui-view="player"] #app .playerBoard .phoneTile.is-used { opacity: .25; color: #b1a1b6; box-shadow: none; }
 body[data-ui-view="player"] #app :is(input:not([type="range"]),textarea) { font-size: 16px; min-height: 42px; padding: 8px 10px; }
 body[data-ui-view="player"] #app textarea { height: 90px; resize: none; }

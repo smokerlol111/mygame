@@ -176,6 +176,18 @@ async function main() {
           assert.deepEqual(selection,{event:'chooseTile',code:base.code,ci:1,qi:3},`${tag}: correct selection payload`);
           await page.evaluate('state.selectedTile={round:1,ci:1,qi:3};render();true');await page.evaluate(settle);
           assert.equal(await page.evaluate('document.querySelectorAll(".phoneTile:disabled").length===25 && document.querySelector(".tile-selecting").dataset.ci==="1" && document.querySelector(".tile-selecting").dataset.qi==="3"'),true,`${tag}: selection locks grid and highlights selected price`);
+          for(let player=1;player<4;player++) {
+            await page.evaluate(`playerId=state.players[${player}].id;state.selectedTile=null;render();true`);await page.evaluate(settle);
+            assert.equal(await page.evaluate('document.querySelectorAll(".playerBoard.is-readonly .phoneTile:disabled").length===25 && [...document.querySelectorAll(".phoneTile")].every(b=>b.onclick===null) && document.querySelectorAll(".mobileCategoryName").length===5'),true,`${tag}/${player}: all other players see a board without selection handlers`);
+            assert.equal((await page.evaluate(measure)).outside.length,0,`${tag}/${player}: observer board fits`);
+            if(process.argv.includes('--screenshots')&&player===1&&!uiTheme&&[1920,390].includes(width)) {
+              const dir=path.join(REPO_ROOT,'output/player-layout');fs.mkdirSync(dir,{recursive:true});
+              await page.screenshot(path.join(dir,`player-board-waiting-${width}.png`));
+            }
+          }
+          await page.evaluate('state.turnPlayerId=playerId;render();true');await page.evaluate(settle);
+          assert.equal(await page.evaluate('document.querySelectorAll(".phoneTile:not(:disabled)").length===23 && document.querySelector(".playerBoardHeader").textContent.includes("Ваша черга")'),true,`${tag}: receiving the turn unlocks only unused cells`);
+          await page.evaluate('playerId=state.players[0].id;state.turnPlayerId=playerId;true');
           const longNames=sampleRound.categories.map((c,i)=>({...patch.board[i],name:i===0?'Категорія з довгою назвою про історію, культуру та незвичайні світові рекорди':c.name}));
           await page.evaluate('state.board='+JSON.stringify(longNames)+';render();true');await page.evaluate(settle);
           assert.equal(await page.evaluate(`[...document.querySelectorAll('.mobileCategoryName')].every(el=>{const r=el.getBoundingClientRect(),label=el.firstElementChild.getBoundingClientRect();return label.top>=r.top-1&&label.bottom<=r.bottom+1})`),true,`${tag}: long category names fit their headers`);

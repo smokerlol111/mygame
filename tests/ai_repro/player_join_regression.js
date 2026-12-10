@@ -49,7 +49,7 @@ async function loadPlayer(url, savedSession = {}) {
 }
 
 (async () => {
-  let server, host, page;
+  let server, host, page, observerPage;
   try {
     server = await startServer();
     host = io(server.url, { transports: ['websocket'], reconnection: false });
@@ -71,6 +71,11 @@ async function loadPlayer(url, savedSession = {}) {
     const playerId = hostState.players[0].id;
     const video = page.doc.getElementById('playerVideo');
     const audio = page.doc.getElementById('playerAudio');
+    observerPage = await loadPlayer(url);
+    await waitFor(() => observerPage.doc.getElementById('join'), 'second player login', observerPage.errors);
+    observerPage.doc.getElementById('name').value = 'Other Player';
+    observerPage.doc.getElementById('join').click();
+    await waitFor(() => hostState.players.length === 2, 'second player joined');
     await emit(host, 'startGame', { code });
     await waitFor(() => /Розіграш першого ходу/.test(page.doc.getElementById('app').textContent), 'first-turn screen', page.errors);
     assert.equal(page.doc.getElementById('playerVideo'), video);
@@ -84,7 +89,7 @@ async function loadPlayer(url, savedSession = {}) {
     page = await loadPlayer(url, session);
     await waitFor(() => /Розіграш першого ходу/.test(page.doc.getElementById('app').textContent), 'reload restores game', page.errors);
     assert.equal(page.dom.window.localStorage.getItem('sgPlayerId'), playerId);
-    assert.equal(hostState.players.length, 1);
+    assert.equal(hostState.players.length, 2);
     console.log('PASS: reload restores the same player during the game');
 
     page.dom.window.eval('socket.disconnect(); socket.connect()');
@@ -95,16 +100,31 @@ async function loadPlayer(url, savedSession = {}) {
     page.doc.getElementById('sendFirstTurn').click();
     await waitFor(() => /Відповідь зафіксовано/.test(page.doc.getElementById('app').textContent), 'answer confirmation', page.errors);
     await waitFor(() => submittedPlayerIds.includes(playerId), 'host receives answer');
-    assert.equal(hostState.players.length, 1);
+    assert.equal(hostState.players.length, 2);
     console.log('PASS: reconnect restores the session and the host receives the answer');
 
     await emit(host, 'skipFirstTurnQuiz', { code });
+    await waitFor(() => page.doc.querySelectorAll('.phoneTile:not(:disabled)').length === 25, 'chooser sees enabled board', page.errors);
+    await waitFor(() => observerPage.doc.querySelectorAll('.phoneTile').length === 25, 'other player sees all categories and prices', observerPage.errors);
+    assert.equal(observerPage.doc.querySelectorAll('.mobileCategoryName').length, 5);
+    assert.equal(observerPage.doc.querySelectorAll('.phoneTile:disabled').length, 25);
+    assert.ok([...observerPage.doc.querySelectorAll('.phoneTile')].every(button => button.onclick === null));
+    assert.match(observerPage.doc.querySelector('.playerBoardHeader').textContent, /Питання обирає Test Player/);
+    assert.equal(observerPage.doc.querySelector('.question'), null);
+    assert.ok(hostState.board.every(category => category.questions.every(question => Object.keys(question).join() === 'value')), 'board exposes prices only');
+    const denied = await observerPage.dom.window.eval(`socket.timeout(3000).emitWithAck('chooseTile',${JSON.stringify({code,ci:0,qi:0})})`);
+    assert.equal(denied.ok, false);
+    assert.match(denied.error, /інший гравець/);
+    assert.equal(hostState.selectedTile, null);
     const game = require('../../games/general_knowledge.json');
     const tiles = game.rounds[0].categories.flatMap((category, ci) =>
       category.questions.map((question, qi) => ({ question, ci, qi })));
     const tile = tiles.find(({ question, ci, qi }) => !question.type && !hostSecrets.specialCells[`0:${ci}:${qi}`]);
     assert.ok(tile, 'ordinary text tile exists');
-    await emit(host, 'chooseTile', { code, ci: tile.ci, qi: tile.qi });
+    page.doc.querySelector(`.phoneTile[data-ci="${tile.ci}"][data-qi="${tile.qi}"]`).click();
+    await waitFor(() => observerPage.doc.querySelector('.tile-selecting'), 'selected price visible to the other player', observerPage.errors);
+    assert.equal(observerPage.doc.querySelectorAll('.phoneTile:disabled').length, 25);
+    console.log('PASS: both real players see the board; only the chooser can select; server rejects the other player and selected tile is shared');
     await waitFor(() => page.doc.querySelector('.question')?.textContent === tile.question.q, 'live question text on PLAYER', page.errors);
     assert.equal(hostState.activeQuestion.q, tile.question.q);
     assert.equal(hostState.activeQuestion.a, '');
@@ -199,6 +219,10 @@ async function loadPlayer(url, savedSession = {}) {
     assert.equal(page.doc.querySelector('.question'), null);
     console.log('PASS: prompt appears once across active question phases, escapes HTML and stays hidden during selection/bets (simulated states)');
   } finally {
+    if (observerPage) {
+      observerPage.dom.window.eval('socket.disconnect()');
+      observerPage.dom.window.close();
+    }
     if (page) {
       page.dom.window.eval('socket.disconnect()');
       page.dom.window.close();

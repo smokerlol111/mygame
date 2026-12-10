@@ -15615,22 +15615,8 @@
     "value": 1000,
     "q": "Якому чемпіону належить цей звук здібності?",
     "a": "Ziggs.",
-    "type": "audioReveal",
-    "media": "/media/lol_r2_c3_1000_ziggs.mp3",
-    "revealValues": [
-      1000,
-      800,
-      600,
-      400,
-      200
-    ],
-    "revealSeconds": [
-      2,
-      5,
-      10,
-      17,
-      "full"
-    ]
+    "type": "audio",
+    "media": "/media/lol_r2_c3_1000_ziggs.mp3"
   },
   "approvedAt": "2026-12-09",
   "status": "затверджено, ще не використано",

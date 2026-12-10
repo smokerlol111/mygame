@@ -4,7 +4,7 @@
   "menuTitle": "LEAGUE OF LEGENDS SPECIAL — ТЕСТ 50 ПИТАНЬ",
   "description": "50 основних питань, старт, фінал, 6 спецклітинок та 2 глядацькі раунди • тестова версія",
   "status": "draft",
-  "notes": "Затверджений контент. Стандартний Audio Reveal: 2/5/10/17 с і повний файл. 30 секунд на глядацьке питання. Перед ефіром перевірити HOST/PLAYER/OBS/AUDIENCE, спецклітинки та аудіо.",
+  "notes": "Затверджений контент. Audio Reveal лише для Silver Scrapes: 2/5/10/17 с і повний файл. Ziggs — звичайне аудіо за 1000 балів. 30 секунд на глядацьке питання. Перед ефіром перевірити HOST/PLAYER/OBS/AUDIENCE, спецклітинки та аудіо.",
   "rounds": [
     {
       "name": "РАУНД 1",
@@ -353,22 +353,8 @@
               "value": 1000,
               "q": "Якому чемпіону належить цей звук здібності?",
               "a": "Ziggs.",
-              "type": "audioReveal",
-              "media": "/media/lol_r2_c3_1000_ziggs.mp3",
-              "revealValues": [
-                1000,
-                800,
-                600,
-                400,
-                200
-              ],
-              "revealSeconds": [
-                2,
-                5,
-                10,
-                17,
-                "full"
-              ]
+              "type": "audio",
+              "media": "/media/lol_r2_c3_1000_ziggs.mp3"
             }
           ]
         },
