@@ -74,7 +74,9 @@ window.PlayerLayout = (() => {
         +(parseFloat(panelStyle.borderTopWidth)||0)+(parseFloat(panelStyle.borderBottomWidth)||0);
       const appInsets=app.offsetHeight-height;
       const gap=parseFloat(getComputedStyle(stage).rowGap)||0;
-      const required=content.scrollHeight+appInsets+(images.length?Math.min(mediaMin,stage.clientHeight*.25):0);
+      // Leave room for fractional border/padding rounding. The fixed-height BUZZ
+      // cannot shrink to recover a missing pixel; fitting it would erase its label.
+      const required=Math.ceil(content.scrollHeight+appInsets+(images.length?Math.min(mediaMin,stage.clientHeight*.25):0))+2;
       const remaining=stage.clientHeight-gap-panelInsets-required;
       video.style.height=`${Math.max(Math.min(mediaMin,stage.clientHeight*.35),Math.min(mediaMax,remaining))}px`;
       height=app.clientHeight-top-(parseFloat(style.paddingBottom)||0);
