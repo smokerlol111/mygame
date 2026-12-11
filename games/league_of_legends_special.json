@@ -524,32 +524,32 @@
         {
           "q": "У 2018 році Riot представили віртуальний музичний гурт K/DA. Як називався його дебютний сингл?",
           "options": [
-            "MORE",
             "POP/STARS",
+            "MORE",
             "THE BADDEST",
             "DRUM GO DUM"
           ],
-          "correct": 1
+          "correct": 0
         },
         {
           "q": "Пасивна здібність якого чемпіона заохочує його залишати свою лінію та збирати особливі предмети, розкидані по карті, за які він отримує досвід і відновлює ману?",
           "options": [
             "Ivern",
             "Kindred",
-            "Thresh",
-            "Bard"
+            "Bard",
+            "Thresh"
           ],
-          "correct": 3
+          "correct": 2
         },
         {
-          "q": "До 2019 року в League of Legends існувала карта, на якій команди з трьох гравців могли битися з гігантським павуком Vilemaw. Як називалася ця карта?",
+          "q": "У листопаді 2019 року Riot видалили з League of Legends карту, на якій дві команди по три гравці могли битися з гігантським павуком Vilemaw. Як називалася ця карта?",
           "options": [
             "Dominion",
-            "Twisted Treeline",
+            "Howling Abyss",
             "Nexus Blitz",
-            "Howling Abyss"
+            "Twisted Treeline"
           ],
-          "correct": 1
+          "correct": 3
         }
       ]
     },
@@ -569,22 +569,22 @@
         {
           "q": "Яка чемпіонка служить божеству на ім'я Nagakabouros, одним із головних принципів якого є постійний рух?",
           "options": [
-            "Leona",
-            "Karma",
             "Illaoi",
+            "Karma",
+            "Leona",
             "Diana"
           ],
-          "correct": 2
+          "correct": 0
         },
         {
-          "q": "У 2011 році один предмет розділили на два: Rabadon's Deathcap отримав його атакувальні властивості, а Zhonya's Hourglass — захисні. Як називався оригінальний предмет?",
+          "q": "До 2011 року в League of Legends існував предмет, який збільшував силу вмінь (AP) на 25% і дозволяв чемпіону на дві секунди ставати невразливим, але не виконувати жодних дій. Як називався цей предмет?",
           "options": [
             "Deathfire Grasp",
-            "Zhonya's Ring",
             "Will of the Ancients",
+            "Zhonya's Ring",
             "Rod of Ages"
           ],
-          "correct": 1
+          "correct": 2
         }
       ]
     }

@@ -14756,19 +14756,21 @@
   "payload": {
     "q": "У 2018 році Riot представили віртуальний музичний гурт K/DA. Як називався його дебютний сингл?",
     "options": [
-      "MORE",
       "POP/STARS",
+      "MORE",
       "THE BADDEST",
       "DRUM GO DUM"
     ],
-    "correct": 1
+    "correct": 0
   },
   "approvedAt": "2026-12-09",
   "status": "затверджено, ще не використано",
   "similarity": {
     "result": "суттєвих збігів не знайдено",
     "matches": []
-  }
+  },
+  "updatedAt": "2026-12-11",
+  "updateSource": "Погоджені правки аудиту глядацьких раундів: позиції відповідей та уточнення формулювань."
 }
 ```
 <!-- APPROVED_QUESTION_END -->
@@ -16013,17 +16015,19 @@
     "options": [
       "Ivern",
       "Kindred",
-      "Thresh",
-      "Bard"
+      "Bard",
+      "Thresh"
     ],
-    "correct": 3
+    "correct": 2
   },
   "approvedAt": "2026-12-09",
   "status": "затверджено, ще не використано",
   "similarity": {
     "result": "суттєвих збігів не знайдено",
     "matches": []
-  }
+  },
+  "updatedAt": "2026-12-11",
+  "updateSource": "Погоджені правки аудиту глядацьких раундів: позиції відповідей та уточнення формулювань."
 }
 ```
 <!-- APPROVED_QUESTION_END -->
@@ -16038,21 +16042,23 @@
   "difficulty": null,
   "source": "games/league_of_legends_special.json#/audienceRounds/0/questions/2",
   "payload": {
-    "q": "До 2019 року в League of Legends існувала карта, на якій команди з трьох гравців могли битися з гігантським павуком Vilemaw. Як називалася ця карта?",
+    "q": "У листопаді 2019 року Riot видалили з League of Legends карту, на якій дві команди по три гравці могли битися з гігантським павуком Vilemaw. Як називалася ця карта?",
     "options": [
       "Dominion",
-      "Twisted Treeline",
+      "Howling Abyss",
       "Nexus Blitz",
-      "Howling Abyss"
+      "Twisted Treeline"
     ],
-    "correct": 1
+    "correct": 3
   },
   "approvedAt": "2026-12-09",
   "status": "затверджено, ще не використано",
   "similarity": {
     "result": "суттєвих збігів не знайдено",
     "matches": []
-  }
+  },
+  "updatedAt": "2026-12-11",
+  "updateSource": "Погоджені правки аудиту глядацьких раундів: позиції відповідей та уточнення формулювань."
 }
 ```
 <!-- APPROVED_QUESTION_END -->
@@ -16098,19 +16104,21 @@
   "payload": {
     "q": "Яка чемпіонка служить божеству на ім'я Nagakabouros, одним із головних принципів якого є постійний рух?",
     "options": [
-      "Leona",
-      "Karma",
       "Illaoi",
+      "Karma",
+      "Leona",
       "Diana"
     ],
-    "correct": 2
+    "correct": 0
   },
   "approvedAt": "2026-12-09",
   "status": "затверджено, ще не використано",
   "similarity": {
     "result": "суттєвих збігів не знайдено",
     "matches": []
-  }
+  },
+  "updatedAt": "2026-12-11",
+  "updateSource": "Погоджені правки аудиту глядацьких раундів: позиції відповідей та уточнення формулювань."
 }
 ```
 <!-- APPROVED_QUESTION_END -->
@@ -16125,21 +16133,23 @@
   "difficulty": null,
   "source": "games/league_of_legends_special.json#/audienceRounds/1/questions/2",
   "payload": {
-    "q": "У 2011 році один предмет розділили на два: Rabadon's Deathcap отримав його атакувальні властивості, а Zhonya's Hourglass — захисні. Як називався оригінальний предмет?",
+    "q": "До 2011 року в League of Legends існував предмет, який збільшував силу вмінь (AP) на 25% і дозволяв чемпіону на дві секунди ставати невразливим, але не виконувати жодних дій. Як називався цей предмет?",
     "options": [
       "Deathfire Grasp",
-      "Zhonya's Ring",
       "Will of the Ancients",
+      "Zhonya's Ring",
       "Rod of Ages"
     ],
-    "correct": 1
+    "correct": 2
   },
   "approvedAt": "2026-12-09",
   "status": "затверджено, ще не використано",
   "similarity": {
     "result": "суттєвих збігів не знайдено",
     "matches": []
-  }
+  },
+  "updatedAt": "2026-12-11",
+  "updateSource": "Погоджені правки аудиту глядацьких раундів: позиції відповідей та уточнення формулювань."
 }
 ```
 <!-- APPROVED_QUESTION_END -->
@@ -17136,10 +17146,10 @@
 | `league-of-legends-special:first-turn` | Кіберспорт: League of Legends | — | 20 січня 2018 року в матчі між Jin Air Green Wings та SK Telecom T1 гравець Teddy встановив неймовірний рекорд фарму в професійній грі League of Legen… |
 | `league-of-legends-special:final` | Лор League of Legends | — | Колись це місце називалось Мостом скорботи також тут відбулася битва, від якої залежала доля цілого регіону Рунтерри. Сьогодні гравці регулярно відтво… |
 | `league-of-legends-special:AUD1:Q2` | Механіки League of Legends | — | Пасивна здібність якого чемпіона заохочує його залишати свою лінію та збирати особливі предмети, розкидані по карті, за які він отримує досвід і відно… |
-| `league-of-legends-special:AUD1:Q3` | Історія League of Legends | — | До 2019 року в League of Legends існувала карта, на якій команди з трьох гравців могли битися з гігантським павуком Vilemaw. Як називалася ця карта? |
+| `league-of-legends-special:AUD1:Q3` | Історія League of Legends | — | У листопаді 2019 року Riot видалили з League of Legends карту, на якій дві команди по три гравці могли битися з гігантським павуком Vilemaw. Як назива… |
 | `league-of-legends-special:AUD2:Q1` | Лор League of Legends | — | Ця чемпіонка роками шукає легендарного героя Демасії, щоб передати йому могутній артефакт. Іронія полягає в тому, що вона сама, найімовірніше, і є тим… |
 | `league-of-legends-special:AUD2:Q2` | Лор League of Legends | — | Яка чемпіонка служить божеству на ім'я Nagakabouros, одним із головних принципів якого є постійний рух? |
-| `league-of-legends-special:AUD2:Q3` | Історія предметів League of Legends | — | У 2011 році один предмет розділили на два: Rabadon's Deathcap отримав його атакувальні властивості, а Zhonya's Hourglass — захисні. Як називався оригі… |
+| `league-of-legends-special:AUD2:Q3` | Історія предметів League of Legends | — | До 2011 року в League of Legends існував предмет, який збільшував силу вмінь (AP) на 25% і дозволяв чемпіону на дві секунди ставати невразливим, але н… |
 | `league-of-legends-special:R1:C4:PUN1` | Ліга каламбурів | 1 | Поєднайте ім’я чемпіона League of Legends та зашифроване на зображенні слово в одне так, щоб жодна літера не загубилася, а спільна частина слів не пов… |
 | `league-of-legends-special:R1:C4:PUN2` | Ліга каламбурів | 2 | Поєднайте ім’я чемпіона League of Legends та зашифроване на зображенні слово в одне так, щоб жодна літера не загубилася, а спільна частина слів не пов… |
 | `league-of-legends-special:R1:C4:PUN3` | Ліга каламбурів | 3 | Поєднайте ім’я чемпіона League of Legends та зашифроване на зображенні слово в одне так, щоб жодна літера не загубилася, а спільна частина слів не пов… |
