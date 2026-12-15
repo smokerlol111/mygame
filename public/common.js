@@ -54,6 +54,20 @@ window.GameUI = (() => {
   function playersHTML(players, buzzer, state) {
     return `<div class="scorebar">${players.map(p => `<div class="player ${p.id === buzzer ? "active" : ""} ${wrongAnswerClass(p, state)}"><div><b>${esc(p.name)}</b> ${p.connected ? "🟢" : "⚫"} ${reactionHTML(p, state)}</div><div class="score">${p.score}</div></div>`).join("")}</div>`;
   }
+  // scoreFinal enters final_result atomically with the new scores. Reveal each
+  // score only when HOST announces that place, including the season ceremony.
+  function finalScoreText(player, state) {
+    if (!player) return "";
+    const phase = state?.paused ? state.pausedPhase : state?.phase;
+    if (phase !== "final_result") return player.score == null ? '' : String(player.score);
+    const season = !!state.seasonCeremonyActive;
+    const ranking = (season ? state.seasonFinal?.leaderboard : state.finalResults) || [];
+    const shown = Math.max(0, Math.min(Number((season ? state.seasonRevealCount : state.finalRevealCount) || 0), ranking.length));
+    let index = ranking.findIndex(row => row.id === player.id);
+    // Saved seasonal leaderboards can identify participants by name only.
+    if (index < 0) index = ranking.findIndex(row => String(row.name||'').trim().toLocaleLowerCase('uk') === String(player.name||'').trim().toLocaleLowerCase('uk'));
+    return index >= 0 && index >= ranking.length - shown ? String(player.score) : "";
+  }
   function boardHTML(data, state, clickable = true) {
     const r = data.rounds[state.round];
     let h = '<div class="grid">';
@@ -70,5 +84,5 @@ window.GameUI = (() => {
     }
     return h + "</div>";
   }
-  return { esc, playersHTML, boardHTML, answererId, reactionHTML, showBuzzReactions, wrongAnswerClass, publicUrl };
+  return { esc, playersHTML, boardHTML, answererId, reactionHTML, showBuzzReactions, wrongAnswerClass, publicUrl, finalScoreText };
 })();

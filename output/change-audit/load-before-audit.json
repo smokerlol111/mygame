@@ -1,0 +1,136 @@
+{
+  "date": "2026-12-13",
+  "method": "Isolated localhost, separate headless Edge profile/cache per OBS, same 3 media fixtures and 32 draft updates per pass, cold then warm, 5 actual server-confirmed BUZZ presses per scenario; fair arbitration window 90ms",
+  "limits": [
+    "Application payload/body bytes, not Render billed egress",
+    "Server RSS/CPU and browser JS/main-thread metrics, not physical OBS Studio CPU/GPU",
+    "No real WebRTC camera receivers; no multi-hour soak test",
+    "Synthetic fixtures and shortened durations; do not extrapolate to a full game or monthly quota"
+  ],
+  "rows": [
+    {
+      "extraPlayerObs": 0,
+      "totalObs": 1,
+      "bootstrapHttpBodyBytes": 7964845,
+      "cold": {
+        "elapsedMs": 4346,
+        "httpBodyBytes": 395371,
+        "websocketPayloadBytes": 124665,
+        "serverCpuMs": 15,
+        "serverRssBytes": 83521536,
+        "browserTaskMs": 88.25899999999999,
+        "browserJsHeapBytes": 1637684,
+        "domNodes": 891
+      },
+      "warm": {
+        "elapsedMs": 4318,
+        "httpBodyBytes": 0,
+        "websocketPayloadBytes": 124693,
+        "serverCpuMs": 47,
+        "serverRssBytes": 67149824,
+        "browserTaskMs": 28.759000000000007,
+        "browserJsHeapBytes": 1868624,
+        "domNodes": 1561
+      },
+      "buzzMs": {
+        "samples": 5,
+        "min": 92.03559999999925,
+        "median": 103.95339999999851,
+        "max": 105.5552000000007
+      }
+    },
+    {
+      "extraPlayerObs": 1,
+      "totalObs": 2,
+      "bootstrapHttpBodyBytes": 8202798,
+      "cold": {
+        "elapsedMs": 4355,
+        "httpBodyBytes": 790742,
+        "websocketPayloadBytes": 151562,
+        "serverCpuMs": 32,
+        "serverRssBytes": 86265856,
+        "browserTaskMs": 217.099,
+        "browserJsHeapBytes": 3518000,
+        "domNodes": 1869
+      },
+      "warm": {
+        "elapsedMs": 4352,
+        "httpBodyBytes": 0,
+        "websocketPayloadBytes": 151594,
+        "serverCpuMs": 93,
+        "serverRssBytes": 68038656,
+        "browserTaskMs": 71.045,
+        "browserJsHeapBytes": 4067168,
+        "domNodes": 3310
+      },
+      "buzzMs": {
+        "samples": 5,
+        "min": 91.77239999999802,
+        "median": 104.44900000000052,
+        "max": 106.26569999999992
+      }
+    },
+    {
+      "extraPlayerObs": 2,
+      "totalObs": 3,
+      "bootstrapHttpBodyBytes": 8442005,
+      "cold": {
+        "elapsedMs": 4373,
+        "httpBodyBytes": 1186113,
+        "websocketPayloadBytes": 178459,
+        "serverCpuMs": 94,
+        "serverRssBytes": 77922304,
+        "browserTaskMs": 364.55899999999997,
+        "browserJsHeapBytes": 5408088,
+        "domNodes": 2890
+      },
+      "warm": {
+        "elapsedMs": 4319,
+        "httpBodyBytes": 0,
+        "websocketPayloadBytes": 178495,
+        "serverCpuMs": 63,
+        "serverRssBytes": 78307328,
+        "browserTaskMs": 111.131,
+        "browserJsHeapBytes": 6261120,
+        "domNodes": 5102
+      },
+      "buzzMs": {
+        "samples": 5,
+        "min": 91.06560000000172,
+        "median": 95.16000000000349,
+        "max": 105.84779999999591
+      }
+    },
+    {
+      "extraPlayerObs": 4,
+      "totalObs": 5,
+      "bootstrapHttpBodyBytes": 8566186,
+      "cold": {
+        "elapsedMs": 4355,
+        "httpBodyBytes": 2207931,
+        "websocketPayloadBytes": 232253,
+        "serverCpuMs": 32,
+        "serverRssBytes": 81367040,
+        "browserTaskMs": 695.1390000000001,
+        "browserJsHeapBytes": 9211856,
+        "domNodes": 4803
+      },
+      "warm": {
+        "elapsedMs": 4374,
+        "httpBodyBytes": 0,
+        "websocketPayloadBytes": 232297,
+        "serverCpuMs": 156,
+        "serverRssBytes": 69292032,
+        "browserTaskMs": 233.94699999999997,
+        "browserJsHeapBytes": 10704292,
+        "domNodes": 8557
+      },
+      "buzzMs": {
+        "samples": 5,
+        "min": 91.70170000000508,
+        "median": 102.5630999999994,
+        "max": 103.58889999999519
+      }
+    }
+  ]
+}

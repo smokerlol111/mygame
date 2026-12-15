@@ -87,7 +87,11 @@ async function main() {
     await emit(host, 'chooseTile', { code, ci: 1, qi: 3 });
     await emit(host, 'startNumericTimer', { code });
     console.log('Waiting for the real 30-second numeric timer with no submissions...');
-    await sleep(30100);
+    // The normal 30-second question is followed by the accepted 2-second
+    // delivery window for automatic answers. Wait for the authoritative state.
+    const numericDeadline=Date.now()+36000;
+    while(host.state?.phase!=='numeric_question'||host.state.numericChallenge?.acceptingAnswers!==true){assert.ok(Date.now()<numericDeadline,'numeric timer starts');await sleep(20);}
+    while(host.state?.numericChallenge?.acceptingAnswers!==false){assert.ok(Date.now()<numericDeadline,'numeric answer window closes');await sleep(100);}
     await emit(host, 'finishNumericQuestion', { code });
     for (const id of ids) await emit(host, 'revealNextNumeric', { code });
     await emit(host, 'finishNumericResult', { code });

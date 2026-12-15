@@ -7,6 +7,8 @@
     <link rel="stylesheet" href="/style.css?v=1617" />
     <script src="/socket.io/socket.io.js"></script>
     <script src="/common.js?v=1613"></script>
+    <script src="/cameras.js"></script>
+    <link rel="stylesheet" href="/cameras.css" />
     <script src="/themes/theme.js"></script>
     <script src="/themes/halloween/preview.js"></script>
     <style>
@@ -169,6 +171,14 @@
         background: white;
         padding: 10px;
         border-radius: 18px;
+      }
+      .audJoinLink {
+        display: block;
+        margin: 14px auto;
+        max-width: 100%;
+        overflow-wrap: anywhere;
+        font-size: clamp(20px, 2vw, 34px);
+        color: #ffd86b;
       }
       .audGrid {
         display: grid;
@@ -838,6 +848,7 @@
     </style>
     <link rel="stylesheet" href="/themes/halloween/theme.css" />
     <link rel="stylesheet" href="/obs-layout.css" />
+    <!-- PLAYER_OBS_ASSETS -->
   </head>
   <body class="screen" data-ui-view="obs">
     <div class="cameraSafe"></div>
@@ -858,7 +869,7 @@
         buzz_open: new Audio("/media/halloween_sfx_ghost_buzz.wav"),
       };
       [...Object.values(cueAudio), ...Object.values(halloweenCueAudio)].forEach(a => {
-        a.preload = "auto";
+        a.preload = window.PlayerOBS?.isPlayerScreen ? 'none' : "auto";
       });
       // OBS cues stay quieter than media questions.
       halloweenCueAudio.question.volume = 0.30;
@@ -888,7 +899,7 @@
       };
       let activeFinalMusic = null;
       [...Object.values(finalMusic), ...Object.values(halloweenFinalMusic)].forEach(a => {
-        a.preload = "auto";
+        a.preload = window.PlayerOBS?.isPlayerScreen ? 'none' : "auto";
         a.volume = 0.35;
       });
       function handleFinalMusic(type) {
@@ -906,7 +917,7 @@
         return true;
       }
       const obsMurlocAudio = new Audio("/media/murloc.mp3");
-      obsMurlocAudio.preload = "auto";
+      obsMurlocAudio.preload = window.PlayerOBS?.isPlayerScreen ? 'none' : "auto";
       const obsQuestionAnswerAudio = new Audio();
       obsQuestionAnswerAudio.preload = "none";
       socket.on("cue", e => {
@@ -957,6 +968,7 @@
       }
       let code =
         location.pathname.split("/").filter(Boolean)[1] || new URLSearchParams(location.search).get("code") || "";
+      let gameDataPending = null;
       async function ensureGameData(gameId) {
         if (!gameId || gameId === loadedGameId) return;
         if (window.QuizPreview) {
@@ -964,10 +976,12 @@
           loadedGameId = gameId;
           return;
         }
-        const r = await fetch(`/games/${encodeURIComponent(gameId)}.json`, { cache: "no-store" });
-        if (!r.ok) throw new Error("Game HTTP " + r.status);
-        data = await r.json();
-        loadedGameId = gameId;
+        if(gameDataPending?.id===gameId)return gameDataPending.promise;
+        const promise=(async()=>{const r = await fetch(`/games/${encodeURIComponent(gameId)}.json`, { cache: "no-store" });
+          if (!r.ok) throw new Error("Game HTTP " + r.status);
+          data = await r.json();loadedGameId = gameId;})();
+        gameDataPending={id:gameId,promise};
+        try {await promise;} finally {if(gameDataPending?.promise===promise)gameDataPending=null;}
       }
       function setObsNet(ok) {
         const el = document.getElementById("obsNet");
@@ -978,8 +992,11 @@
       }
       function joinObs() {
         if (!code) return;
-        socket.emit("joinScreen", { code }, r => {
+        const personal = new URLSearchParams(location.search).get('mode') === 'player';
+        if(personal&&!window.PlayerOBS){app.textContent='Персональний OBS вимкнено.';return;}
+        socket.emit("joinScreen", { code, ...(personal ? {mode:'player',token:window.PlayerOBS.token} : {}) }, r => {
           if (!r?.ok) app.innerHTML = `<div class="panel center"><h2>${r?.error || "Кімнату не знайдено."}</h2></div>`;
+          else window.PlayerOBS?.setIdentity(r.playerId);
         });
       }
       if (!code && !window.QuizPreview)
@@ -1001,9 +1018,9 @@
         const last = state;
         state = null;
         QuizTheme.renderOBS(last ? { ...last, phase: "closed", current: null, paused: false } : null, app);
-        const rs = last?.finalResults || [];
-        const w = rs[0];
-        app.innerHTML = `<div class="panel center" style="margin-top:3vh"><div class="huge">🏁</div><h1 style="font-size:52px">ГРУ ЗАВЕРШЕНО</h1>${w ? `<h2>🏆 ПЕРЕМОЖЕЦЬ</h2><div class="winner" style="font-size:72px">${GameUI.esc(w.name)}</div><div class="huge">${w.score}</div><div class="finalList">${rs.map((x, i) => `<div class="finalItem"><span><b>${i + 1}. ${GameUI.esc(x.name)}</b></span><b>${x.score}</b></div>`).join("")}</div>` : ""}</div>`;
+        const rs = (last?.finalResults || []).map((row,index)=>({...row,place:index+1})).filter(row=>typeof row.score==='number'&&typeof row.name==='string');
+        const w = rs.find(row=>row.place===1);
+        app.innerHTML = `<div class="panel center" style="margin-top:3vh"><div class="huge">🏁</div><h1 style="font-size:52px">ГРУ ЗАВЕРШЕНО</h1>${w ? `<h2>🏆 ПЕРЕМОЖЕЦЬ</h2><div class="winner" style="font-size:72px">${GameUI.esc(w.name)}</div><div class="huge">${w.score}</div>` : ""}${rs.length ? `<div class="finalList">${rs.map(x => `<div class="finalItem"><span><b>${x.place}. ${GameUI.esc(x.name)}</b></span><b>${x.score}</b></div>`).join("")}</div>` : ''}</div>`;
       });
 
       /* Hold the final 3-stage recap for 2 seconds on OBS only. Never delay server gameplay. */
@@ -1045,6 +1062,7 @@
         code = s.code;
         try {
           await ensureGameData(s.gameId);
+          if(window.PlayerOBS?.isPlayerScreen&&!PlayerOBS.authorized)return;
           render();
         } catch (e) {
           console.error(e);
@@ -1169,6 +1187,7 @@
           if (command.action === "play") {
             el.muted = false;
             el.volume = 1;
+            window.PlayerOBS?.registerMedia(el,'media');
             el.play().catch(e => console.warn("OBS video playback:", e));
           } else if (command.action === "pause") el.pause();
         };
@@ -1200,6 +1219,7 @@
           if (command.action === "play") {
             el.muted = false;
             el.volume = 1;
+            window.PlayerOBS?.registerMedia(el,'media');
             el.play().catch(e => console.warn("OBS audio playback:", e));
           } else if (command.action === "pause") el.pause();
         };
@@ -1242,6 +1262,7 @@
             if (cur.videoPlaying) {
               el.muted = false;
               el.volume = 1;
+              window.PlayerOBS?.registerMedia(el,'media');
               el.play().catch(() => {});
             } else el.pause();
           };
@@ -1267,6 +1288,7 @@
             if (cur.audioPlaying) {
               el.muted = false;
               el.volume = 1;
+              window.PlayerOBS?.registerMedia(el,'media');
               el.play().catch(() => {});
             } else el.pause();
           };
@@ -1631,7 +1653,8 @@
           h += `<div class="center" style="margin:8px 0 22px;font-size:30px;line-height:1.2;font-weight:700">🎯 Питання обирає: <b style="font-size:36px">${GameUI.esc(chooser?.name || "—")}</b></div>${GameUI.boardHTML(data, state, false)}${GameUI.playersHTML(state.players, null, state)}`;
         } else if (state.phase === "audience_lobby") {
           const a = state.audience || {};
-          h += `<div class="panel center"><div style="font-size:26px;font-weight:900;letter-spacing:.15em">👥 ГРАЮТЬ ГЛЯДАЧІ</div><h1 style="font-size:52px">${GameUI.esc(a.title || "")}</h1><img class="audQr" src="/audience-qr/${state.code}"><h2>Скануй QR • введи нік • забирай приз</h2><p style="font-size:24px">У грі: <b id="audienceJoined">${a.joined || 0}</b></p></div>`;
+          const invite = GameUI.publicUrl('/audience/' + encodeURIComponent(state.code));
+          h += `<div class="panel center"><div style="font-size:26px;font-weight:900;letter-spacing:.15em">👥 ГРАЮТЬ ГЛЯДАЧІ</div><h1 style="font-size:52px">${GameUI.esc(a.title || "")}</h1><img class="audQr" src="/audience-qr/${encodeURIComponent(state.code)}" alt="QR-код для приєднання глядачів"><a class="audJoinLink" href="${GameUI.esc(invite)}" target="_blank" rel="noopener">${GameUI.esc(invite)}</a><h2>Скануй QR або відкрий посилання • введи нік • забирай приз</h2><p style="font-size:24px">У грі: <b id="audienceJoined">${a.joined || 0}</b></p></div>`;
         } else if (state.phase === "audience_question") {
           const a = state.audience || {},
             left = Math.max(0, Number(a.remainingMs || 0) / 1000);
@@ -1772,6 +1795,15 @@
         armNumericClock();
         armAudienceClock();
       }
+      if(window.PlayerOBS?.isPlayerScreen){
+        for(const [key,a]of Object.entries(cueAudio))PlayerOBS.registerMedia(a,key==='question'?'gong':'buzz');
+        for(const [key,a]of Object.entries(halloweenCueAudio))PlayerOBS.registerMedia(a,key==='question'?'gong':'buzz',key==='question'?.30:.25);
+        for(const collection of [finalMusic,halloweenFinalMusic])for(const [key,a]of Object.entries(collection))PlayerOBS.registerMedia(a,key==='results_theme'?'music':'awards',.35);
+        PlayerOBS.registerMedia(obsMurlocAudio,'effects');PlayerOBS.registerMedia(obsQuestionAnswerAudio,'media');
+      }
+      if(new URLSearchParams(location.search).get('mode')!=='player')QuizCameras.attach({ socket, role: 'obs', getState: () => state, getCode: () => code });
+      if(window.PlayerOBS?.token)QuizCameras.attach({socket,role:'obs',personalToken:PlayerOBS.token,getState:()=>state,getCode:()=>code});
+      window.PlayerOBS?.attachScreen({socket,getState:()=>state,getCode:()=>code});
     </script>
   </body>
 </html>

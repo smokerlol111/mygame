@@ -1,0 +1,147 @@
+PASS: syntax and explicit allowlisted theme opt-in
+PASS: real first-turn sorting and secret-key reconnect retain all camera slots and scores
+PASS: leaving/replacing a player does not shift the other camera
+PASS: actual OBS photo rendering, escaping, stable/empty slots, media preservation, 18 phases and theme cleanup
+PASS: real HOST/PLAYER previews, 25 tiles, BUZZ states, theme reset, persistent PLAYER video and untouched saved sessions
+PASS: normal Grand Final OBS stays unthemed; static resources return HTTP 200
+PASS: HOST-only theme control, server authorization, room isolation, all three screens, reconnect, focused answers, running timer and media preservation
+AssertionError [ERR_ASSERTION]: 1920x1080/bet: every PLAYER box, spacing and font must match standard
++ actual - expected
+... Skipped lines
+
+  [
+    {
+      className: '',
+      id: '',
+      rect: [
+...
+    {
++     className: 'playerFitContent',
++     id: '',
++     rect: [
++       23.67,
++       85.77,
++       1860.39,
++       202
++     ],
++     styles: {
++       alignItems: 'normal',
++       borderBottomWidth: '0px',
++       borderLeftWidth: '0px',
++       borderRadius: '0px',
++       borderRightWidth: '0px',
++       borderTopWidth: '0px',
++       boxSizing: 'border-box',
++       columnGap: 'normal',
++       display: 'flow-root',
++       flexDirection: 'row',
++       flexWrap: 'nowrap',
++       fontFamily: 'Inter, system-ui, "Segoe UI", Arial, sans-serif',
++       fontSize: '16px',
++       fontVariantNumeric: 'normal',
++       fontWeight: '400',
++       gap: 'normal',
++       height: '202px',
++       justifyContent: 'normal',
++       letterSpacing: 'normal',
++       lineHeight: 'normal',
++       marginBottom: '0px',
++       marginLeft: '0px',
++       marginRight: '0px',
++       marginTop: '0px',
++       maxHeight: 'none',
++       maxWidth: 'none',
++       minHeight: '0px',
++       minWidth: '0px',
++       objectFit: 'fill',
++       outlineOffset: '0px',
++       outlineWidth: '3px',
++       overflowWrap: 'normal',
++       paddingBottom: '0px',
++       paddingLeft: '0px',
++       paddingRight: '0px',
++       paddingTop: '0px',
++       position: 'absolute',
++       rowGap: 'normal',
++       textAlign: 'start',
++       width: '1860.39px'
++     },
++     tag: 'DIV'
++   },
++   {
+      className: '',
+      id: '',
+      rect: [
+        23.67,
+        98.77,
++       1860.39,
+-       1860.53,
+        35
+      ],
+      styles: {
+        alignItems: 'normal',
+        borderBottomWidth: '0px',
+...
+        textAlign: 'start',
++       width: '1860.39px'
+-       width: '1860.53px'
+      },
+      tag: 'H2'
+    },
+    {
+      className: '',
+...
+        146.77,
++       1860.39,
+-       1860.53,
+        21
+      ],
+      styles: {
+        alignItems: 'normal',
+        borderBottomWidth: '0px',
+...
+        textAlign: 'start',
++       width: '1860.39px'
+-       width: '1860.53px'
+      },
+      tag: 'P'
+    },
+    {
+      className: '',
+...
+        175.77,
++       1860.39,
+-       1860.53,
+        42
+      ],
+      styles: {
+        alignItems: 'normal',
+        borderBottomWidth: '1px',
+...
+        textAlign: 'start',
++       width: '1860.39px'
+-       width: '1860.53px'
+      },
+      tag: 'INPUT'
+    },
+    {
+      className: '',
+      id: '',
+      rect: [
++       1884.06,
+-       1884.2,
+        184.77,
+        0,
+        21
+      ],
+      styles: {
+
+    at checkPlayerThemeLayout (C:\Users\user\smokerlol-local\tests\ai_repro\lib\player-theme-layout.js:38:16)
+    at async main (C:\Users\user\smokerlol-local\tests\ai_repro\halloween_theme.js:355:11) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: [Array],
+  expected: [Array],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}

@@ -34,7 +34,10 @@ function verify() {
   for (const file of manifest.gameFiles) {
     if (hash(read(file.archivedPath)) !== file.sha256) throw new Error('Game copy differs: ' + file.archivedPath);
   }
-  if (hash(read(manifest.questionBank.archivedPath)) !== manifest.questionBank.sha256) throw new Error('Archived question bank differs');
+  // Git may check Markdown out as CRLF on Windows. Verify the original LF bytes
+  // without rewriting the immutable snapshot or relaxing any content checks.
+  const bankBytes=Buffer.from(read(manifest.questionBank.archivedPath).toString('utf8').replace(/\r\n/g,'\n'));
+  if (hash(bankBytes) !== manifest.questionBank.sha256) throw new Error('Archived question bank differs');
   zip('Verify');
   const digest = hash(read(RELATIVE + '/games-and-media.zip'));
   if (read(RELATIVE + '/ARCHIVE.sha256').toString().split(' ')[0] !== digest) throw new Error('ZIP checksum differs');

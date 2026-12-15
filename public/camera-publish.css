@@ -1,0 +1,9 @@
+.cameraPublisherEmbedded, .cameraPublisherEmbedded .wrap { margin:0; padding:4px; width:100%; height:100dvh; max-width:none; box-sizing:border-box; }
+.cameraPublisherEmbedded .wrap { display:flex; flex-wrap:wrap; align-content:flex-start; gap:4px; }
+.cameraPublisherEmbedded h1, .cameraPublisherEmbedded .cameraPublisherHelp { display:none; }
+.cameraPublisherEmbedded #status { flex:0 0 100%; margin:0; font-size:12px; }
+.cameraPublisherEmbedded .btn { font-size:12px; padding:5px 8px; margin:0; }
+.cameraPublisherEmbedded #publisher { flex:1 0 100%; height:calc(100dvh - 82px) !important; margin:0 !important; }
+.cameraPublisherCompact, .cameraPublisherCompact .wrap { padding:0; overflow:hidden; }
+.cameraPublisherCompact #status, .cameraPublisherCompact .btn { display:none; }
+.cameraPublisherCompact #publisher { height:100dvh !important; }

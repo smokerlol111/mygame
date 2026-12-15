@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-13",
+  "branch": "dev_idiot",
+  "vdoEnabled": true,
+  "cameraMedia": "not-real; separate mock receiver tests",
+  "result": {
+    "gameId": "league-of-legends-special",
+    "passed": true,
+    "checked": 50,
+    "firstTurn": true,
+    "audienceQuestions": 6,
+    "assets": 29,
+    "formats": [
+      "text",
+      "cat",
+      "emoji",
+      "duel",
+      "audio",
+      "audioReveal",
+      "imageReveal",
+      "va_bank",
+      "video",
+      "triplet",
+      "numericClosest"
+    ],
+    "fallbacks": []
+  }
+}

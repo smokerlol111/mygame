@@ -16,7 +16,7 @@ window.PlayerLayout = (() => {
       if(player) card.dataset.playerId=player.id;
       else card.removeAttribute('data-player-id');
       text(card.querySelector('b'),player?.name || '');
-      text(card.querySelector('.playerCameraScore'),player ? String(player.score) : '');
+      text(card.querySelector('.playerCameraScore'),GameUI.finalScoreText(player,state));
       const reaction=card.querySelector('.playerCameraReaction');
       const html=player ? GameUI.reactionHTML(player,state,true) : '';
       if(reaction.innerHTML!==html) reaction.innerHTML=html;

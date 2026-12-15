@@ -1,0 +1,1 @@
+PASS: inline PLAYER at 390x844 / 844x390 / 1920x1080: gesture, camera-only nested permissions, stable DOM, game input visibility, Wake Lock acquire/release/visibility/late-result cleanup; no devices or live VDO.

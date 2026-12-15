@@ -1,0 +1,21 @@
+{
+  "gameId": "random-board-8e86a454-6d36-4514-b5de-5d6834900aab",
+  "passed": true,
+  "checked": 50,
+  "firstTurn": true,
+  "audienceQuestions": 6,
+  "assets": 26,
+  "formats": [
+    "text",
+    "audio",
+    "video",
+    "imageReveal",
+    "duel",
+    "cat",
+    "va_bank",
+    "emoji",
+    "triplet",
+    "audioReveal"
+  ],
+  "fallbacks": []
+}

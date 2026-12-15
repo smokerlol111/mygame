@@ -1,0 +1,12 @@
+AssertionError [ERR_ASSERTION]: closing before announcements never exposes unknown winners or null placeholders
+
+true !== false
+
+    at main (C:\Users\user\smokerlol-local\tests\ai_repro\final_score_reveal_browser.js:69:12) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: true,
+  expected: false,
+  operator: 'strictEqual',
+  diff: 'simple'
+}

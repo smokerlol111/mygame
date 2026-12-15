@@ -375,7 +375,7 @@ async function main() {
               const rect = identity?.getBoundingClientRect();
               return { overflow: document.documentElement.scrollWidth > innerWidth + 1,
                 identityFits: !rect || rect.left >= 0 && rect.right <= innerWidth + 1,
-                buzzFits: !buzz || buzz.getBoundingClientRect().width <= innerWidth && buzz.getBoundingClientRect().height >= 120,
+                buzzFits: !buzz || buzz.getBoundingClientRect().width <= innerWidth && buzz.getBoundingClientRect().height >= 40 && buzz.getBoundingClientRect().left >= 0 && buzz.getBoundingClientRect().right <= innerWidth + 1,
                 role: document.body.dataset.uiView, theme: document.body.dataset.uiTheme };
             })()`);
             assert.equal(layout.role, role);

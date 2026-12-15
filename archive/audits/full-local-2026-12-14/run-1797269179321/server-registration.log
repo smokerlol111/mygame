@@ -1,0 +1,59 @@
+✖ all 87 existing, 18 classic and 2 board-generation commands are registered exactly once without listening or starting the bot (30.4021ms)
+✖ separate server instances keep independent rooms, HOST access and Discord status (40.7598ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1655.2899
+
+✖ failing tests:
+
+test at tests\ai_repro\server_registration_regression.js:130:1
+✖ all 87 existing, 18 classic and 2 board-generation commands are registered exactly once without listening or starting the bot (30.4021ms)
+  AssertionError [ERR_ASSERTION]: disconnect: duplicate registration
+
+  true !== false
+
+      at Object.on (C:\Users\user\smokerlol-local\tests\ai_repro\server_registration_regression.js:113:14)
+      at Object.register (C:\Users\user\smokerlol-local\server\cameras\index.js:214:12)
+      at Array.<anonymous> (C:\Users\user\smokerlol-local\server\app.js:88:13)
+      at socketHandlers (C:\Users\user\smokerlol-local\tests\ai_repro\server_registration_regression.js:119:19)
+      at TestContext.<anonymous> (C:\Users\user\smokerlol-local\tests\ai_repro\server_registration_regression.js:134:24)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.start (node:internal/test_runner/test:1242:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\ai_repro\server_registration_regression.js:145:1
+✖ separate server instances keep independent rooms, HOST access and Discord status (40.7598ms)
+  AssertionError [ERR_ASSERTION]: disconnect: duplicate registration
+
+  true !== false
+
+      at Object.on (C:\Users\user\smokerlol-local\tests\ai_repro\server_registration_regression.js:113:14)
+      at Object.register (C:\Users\user\smokerlol-local\server\cameras\index.js:214:12)
+      at Array.<anonymous> (C:\Users\user\smokerlol-local\server\app.js:88:13)
+      at socketHandlers (C:\Users\user\smokerlol-local\tests\ai_repro\server_registration_regression.js:119:19)
+      at TestContext.<anonymous> (C:\Users\user\smokerlol-local\tests\ai_repro\server_registration_regression.js:148:13)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

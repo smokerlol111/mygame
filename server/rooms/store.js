@@ -11,7 +11,8 @@ function createRoomStore() {
   }
 
   function getRoom(c) {
-    return rooms.get(String(c || "").toUpperCase());
+    if (typeof c !== 'string') return undefined;
+    return rooms.get(c.toUpperCase());
   }
   function isHost(socket, room) {
     return room && socket.data.hostToken && socket.data.hostToken === room.hostToken;

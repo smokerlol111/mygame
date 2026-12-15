@@ -25,7 +25,7 @@ async function main() {
     const index = JSON.parse(fs.readFileSync(server.catalogPath, 'utf8'));
     const capabilities = await fetch(server.url + '/api/capabilities');
     assert.match(capabilities.headers.get('cache-control'),/no-store/);
-    assert.deepEqual(await capabilities.json(),{ok:true,classicRandomPool:true,randomBoard:true});
+    assert.deepEqual(await capabilities.json(),{ok:true,classicRandomPool:true,randomBoard:true,playerObs:false});
     const enabled = index.filter(game => game.enabled !== false);
     assert.deepEqual(await (await fetch(server.url + '/games')).json(), enabled.map(({ file, ...meta }) => meta));
     for (const meta of enabled) {

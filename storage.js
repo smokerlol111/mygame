@@ -1,9 +1,11 @@
 const fs = require("fs");
 const path = require("path");
+const { createJSONStore } = require('./server/storage/json-file');
 const POINTS = [10, 7, 5, 3],
   usePostgres = !!process.env.DATABASE_URL;
 let pool = null,
   fileData = { seasons: [], games: [] };
+let committedFileData = structuredClone(fileData);
 // The app runs one game server. Keep validation and mutation together when two
 // tabs send requests at once (including saves racing with archive/Wild Card).
 let mutationQueue = Promise.resolve();
@@ -16,11 +18,17 @@ function serializeMutation(fn) {
 }
 const dataDir = process.env.DATA_DIR || path.join(__dirname, "data"),
   jsonPath = path.join(dataDir, "seasons.json");
+const jsonStore = createJSONStore(jsonPath);
 const nowIso = () => new Date().toISOString();
 const slugId = (p = "id") => `${p}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
 function saveFile() {
-  fs.mkdirSync(dataDir, { recursive: true });
-  fs.writeFileSync(jsonPath, JSON.stringify(fileData, null, 2));
+  try {
+    jsonStore.write(fileData);
+    committedFileData = structuredClone(fileData);
+  } catch (error) {
+    fileData = structuredClone(committedFileData);
+    throw error;
+  }
 }
 async function init() {
   if (usePostgres) {
@@ -41,15 +49,9 @@ async function init() {
     if (!rows[0].n) await createSeason("Сезон 1");
   } else {
     fs.mkdirSync(dataDir, { recursive: true });
-    if (fs.existsSync(jsonPath)) {
-      try {
-        fileData = JSON.parse(fs.readFileSync(jsonPath, "utf8"));
-      } catch (e) {
-        console.error(e);
-      }
-    }
-    fileData.seasons ||= [];
-    fileData.games ||= [];
+    fileData = jsonStore.read() || { seasons: [], games: [] };
+    committedFileData = structuredClone(fileData);
+    jsonStore.ensureBackup();
     if (!fileData.seasons.length) {
       fileData.seasons.push({
         id: slugId("season"),
@@ -332,11 +334,13 @@ function leaderboardFromGames(games) {
       || a.name.localeCompare(b.name, "uk"),
   );
 }
-async function seasonDetails(id) {
+async function seasonDetails(id, { excludeGameIds = [], excludeRoomCodes = [] } = {}) {
   const seasons = await listSeasons(),
     season = seasons.find(s => s.id === id);
   if (!season) return null;
-  const games = await gamesForSeason(id),
+  const storedGames = await gamesForSeason(id);
+  const hiddenRooms = typeof excludeRoomCodes === 'function' ? excludeRoomCodes() : excludeRoomCodes;
+  const games = storedGames.filter(game => !excludeGameIds.includes(game.id) && !hiddenRooms.includes(game.roomCode)),
     leaderboard = leaderboardFromGames(games),
     qualifierMode = isQualifierSeason(season),
     qualification = qualifierMode ? qualifierSummary(games, season.wildCardSelection) : null,
@@ -360,10 +364,10 @@ async function seasonDetails(id) {
         : null,
   };
 }
-async function publicData() {
+async function publicData(options = {}) {
   const seasons = await listSeasons(),
     out = [];
-  for (const s of seasons) out.push(await seasonDetails(s.id));
+  for (const s of seasons) out.push(await seasonDetails(s.id, options));
   return { seasons: out, points: POINTS, storage: usePostgres ? "postgres" : "json" };
 }
 module.exports = {

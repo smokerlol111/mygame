@@ -1,10 +1,14 @@
 node_modules/
 .env
+.local-vdo-ninja/
+.local-player-obs/
 .funnel-url
 .DS_Store
 npm-debug.log*
 local-server.log
 local-server-error.log
 data/seasons.json
+data/seasons.json.bak
+data/.seasons.json.*.tmp
 archive/completed-games/**/*.zip
 archive/completed-games/**/ARCHIVE.sha256

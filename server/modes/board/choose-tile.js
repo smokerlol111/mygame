@@ -174,12 +174,9 @@ function registerChooseTileHandler(socket, {
         room.phase = "numeric_ready";
         clearTimeout(room.numericTimer);
         room.numericTimer = null;
-      } else if (
-        room.current.questionType
-        && ["audio", "audioReveal", "video"].includes(room.current.questionType)
-      ) {
-        // Audio and video preserve automatic BUZZ; photo + text questions stay in the question phase
-        // with their image already visible, until the HOST manually opens BUZZ.
+      } else if (room.current.questionType === "audioReveal") {
+        // Only Audio Reveal opens BUZZ automatically. Other shared questions,
+        // including ordinary audio and video, wait for the HOST's openBuzz command.
         room.phase = "buzz";
         room.buzzer = null;
         room.buzzOpensAt = Date.now();

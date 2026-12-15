@@ -1,0 +1,31 @@
+PASS: all 540 topic references, 8 themes, 100 unique 50-cell boards, source prompts/answers, difficulty rows, all supported formats and scaled reveal/triplet values
+AssertionError [ERR_ASSERTION]: old games stay archived and previews are not listed
++ actual - expected
+
++ [
++   {
++     description: 'Сезон 3 • Гра #1 • 50 основних питань, старт, фінал і 6 спецклітинок • тестова версія',
++     enabled: true,
++     icon: '🎮',
++     id: 'season3-streamers-vs-reality',
++     title: 'СТРІМЕРИ ПРОТИ РЕАЛЬНОСТІ — ТЕСТ 50 ПИТАНЬ'
++   },
++   {
++     description: '50 основних питань, старт, фінал, 6 спецклітинок та 2 глядацькі раунди • тестова версія',
++     enabled: true,
++     icon: '🎮',
++     id: 'league-of-legends-special',
++     title: 'LEAGUE OF LEGENDS SPECIAL — ТЕСТ 50 ПИТАНЬ'
++   }
++ ]
+- []
+
+    at main (C:\Users\user\smokerlol-local\tests\ai_repro\board_random_regression.js:59:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: [Array],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}

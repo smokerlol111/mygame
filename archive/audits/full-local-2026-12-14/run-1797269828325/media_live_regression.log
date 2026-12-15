@@ -1,0 +1,10 @@
+AssertionError [ERR_ASSERTION]: video resumes after answer
+    at until (C:\Users\user\smokerlol-local\tests\ai_repro\media_live_regression.js:17:106)
+    at async main (C:\Users\user\smokerlol-local\tests\ai_repro\media_live_regression.js:103:7) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

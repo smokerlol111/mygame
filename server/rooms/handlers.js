@@ -2,7 +2,7 @@ const crypto = require("crypto");
 
 function registerRoomHandlers(socket, {
   io, rooms, HOST_KEY_ERROR, DEFAULT_GAME_ID, getGameById, hostKeyOk, publicState, emitState,
-  emitPlayerPresence, code, getRoom, isHost, onDisconnect = () => {}
+  emitPlayerPresence, code, getRoom, isHost, onDisconnect = () => {}, cameras, playerObs
 }) {
   socket.on("createRoom", ({ hostToken, gameId, hostKey } = {}, cb = () => {}) => {
     if (!hostKeyOk(hostKey)) return cb({ ok:false, error:HOST_KEY_ERROR });
@@ -85,7 +85,7 @@ function registerRoomHandlers(socket, {
       code: roomCode,
       hostToken: token,
       gameId: room.gameId,
-      state: publicState(room),
+      state: publicState(room, { forHost: true }),
       specialCells: room.specialCells || {},
       voiceMappings: room.voiceMappings || {},
     });
@@ -104,7 +104,7 @@ function registerRoomHandlers(socket, {
       ok: true,
       code: room.code,
       gameId: room.gameId,
-      state: publicState(room),
+      state: publicState(room, { forHost: true }),
       specialCells: room.specialCells || {},
     });
     // Rejoining HOST already receives the full room state in the callback.
@@ -148,6 +148,7 @@ function registerRoomHandlers(socket, {
     socket.data.roomCode = room.code;
     socket.join(room.code);
     cb({ ok: true, playerId: p.id, playerKey: p.key, code: room.code, name: p.name, state: publicState(room) });
+    cameras?.changed(room);
     if (reconnectingExistingPlayer && room.phase !== "lobby") {
       // Refreshing a player phone must not reset HOST/OBS/video on the rest of the room.
       emitPlayerPresence(room, p);
@@ -168,6 +169,8 @@ function registerRoomHandlers(socket, {
     if (idx >= 0) {
       const wasTurn = room.turnPlayerId === pid;
       room.players.splice(idx, 1);
+      cameras?.changed(room);
+      playerObs?.changed(room);
       if (wasTurn)
         room.turnPlayerId = room.players.length ? room.players[Math.min(idx, room.players.length - 1)].id : null;
     }
@@ -184,6 +187,8 @@ function registerRoomHandlers(socket, {
   socket.on("closeRoom", ({ code: c } = {}, cb = () => {}) => {
     const room = getRoom(c);
     if (!isHost(socket, room)) return cb({ ok: false, error: "Немає доступу до цієї кімнати." });
+    cameras?.close(room);
+    playerObs?.close(room);
     if (room.finalTimer) clearInterval(room.finalTimer);
     if (room.firstTurnTimer) clearTimeout(room.firstTurnTimer);
     if (room.audienceTimer) clearTimeout(room.audienceTimer);
@@ -197,7 +202,11 @@ function registerRoomHandlers(socket, {
   // VIDEO and AUDIO use separate commands. Both OBS and PLAYER follow HOST;
   // PLAYER has no local playback controls.
 
-  socket.on("joinScreen", ({ code: c }, cb = () => {}) => {
+  socket.on("joinScreen", (payload = {}, cb = () => {}) => {
+    if(typeof cb!=='function')cb=()=>{};
+    const {code:c,mode,token}=payload&&typeof payload==='object'?payload:{};
+    if(typeof c!=='string')return cb({ok:false,error:'Некоректний код кімнати.'});
+    if(mode==='player'||socket.data.playerObsReadOnly)return playerObs?.joinScreen(socket,{code:c,mode,token},cb);
     const room = getRoom(c);
     if (!room) return cb({ ok: false, error: "Кімнату не знайдено." });
     socket.data.roomCode = room.code;
@@ -212,6 +221,8 @@ function registerRoomHandlers(socket, {
   socket.on("returnToGameMenu", ({ code: c }, cb = () => {}) => {
     const room = getRoom(c);
     if (!isHost(socket, room)) return cb({ ok: false, error: "Лише ведучий може закрити кімнату." });
+    cameras?.close(room);
+    playerObs?.close(room);
     clearInterval(room.finalTimer);
     clearTimeout(room.firstTurnTimer);
     clearTimeout(room.audienceTimer);

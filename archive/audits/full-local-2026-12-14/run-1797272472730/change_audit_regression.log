@@ -1,0 +1,3 @@
+PASS audit: malformed camera room payloads are rejected without terminating the server
+PASS audit: stale camera acknowledgement cannot recreate capture after HOST stop
+PASS audit: keyless HOST game-data access is room-scoped; anonymous, wrong, cross-game and closed-room credentials remain metadata-only

@@ -25,7 +25,7 @@ const measure=`(() => {
     media:[...document.querySelectorAll('.playerImageRevealFrame,img[alt="Ілюстрація правильної відповіді"],#playerVideo')].filter(el=>el.checkVisibility()).map(el=>({kind:el.id==='playerVideo'?'video':'image',rect:rect(el)})),
     scroll:[document.documentElement.scrollWidth,document.documentElement.scrollHeight],
     scrolling:[...app.querySelectorAll('*')].filter(e=>!e.matches('textarea,input')&&e.checkVisibility()&&/(auto|scroll)/.test(getComputedStyle(e).overflowY)&&e.scrollHeight>e.clientHeight+1).map(e=>e.className),
-    sidebar:[...document.querySelectorAll('#playerBroadcast > section')].map(el=>({rect:rect(el),text:el.textContent})),
+    sidebar:!!document.getElementById('playerBroadcast'),
     cameras:[...document.querySelectorAll('#playerCameras article')].map((el,i)=>({rect:rect(el),window:rect(el.querySelector('.playerCameraWindow')),text:el.querySelector('.playerCameraWindow').textContent,stable:el.querySelector('.playerCameraWindow')===window.fixedWindows[i],owner:el.dataset.playerId,score:el.querySelector('.playerCameraScore').textContent,
       caption:rect(el.querySelector('.playerCameraCaption')),name:rect(el.querySelector('b')),reaction:rect(el.querySelector('.playerCameraReaction')),reactionText:el.querySelector('.playerCameraReaction').textContent})),
     oldIdentity:!!app.querySelector('.top,.playerLeaveRow'),leave:{rect:rect(document.getElementById('leaveRoom')),visible:document.getElementById('leaveRoom').checkVisibility(),stable:document.getElementById('leaveRoom')===window.fixedLeave,inHeader:!!document.querySelector('.playerSessionControls > #leaveRoom')},badge:rect(document.getElementById('netBadge')),
@@ -51,7 +51,8 @@ async function main() {
       const rows=width<=600?2:1;
       assert.ok(Math.abs(reduced.main.height-full.main.height-(full.cameras[0].rect.height-reduced.cameras[0].rect.height)*rows)<1,`${width}: gameplay takes height freed by camera shrink`);
       assert.ok(reduced.main.height>full.main.height,`${width}: larger main region`);
-      assert.deepEqual(reduced.sidebar,full.sidebar,`${width}: camera shrink leaves sidebar unchanged`);
+      assert.equal(reduced.sidebar,false,`${width}: no camera/chat sidebar`);
+      assert.ok(Math.abs(reduced.main.left-height*.011)<.5,`${width}: gameplay uses the freed left column`);
       for(let i=0;i<4;i++) {
         const a=reduced.cameras[i],b=full.cameras[i];
         for(const key of ['width','height']) assert.ok(Math.abs(a.rect[key]-b.rect[key]*.9)<1,`${width}/${i}: proportional camera size`);
@@ -59,7 +60,7 @@ async function main() {
         const right=width<=600?i%2===1:i===3;
         if(left) assert.ok(Math.abs(a.rect.left-reduced.main.left)<.5,`${width}/${i}: no outer left inset`);
         else if(right) assert.ok(Math.abs(a.rect.right-reduced.main.right)<.5,`${width}/${i}: no outer right inset`);
-        if(width>600||i>=2)assert.ok(Math.abs(a.rect.bottom-reduced.sidebar[1].rect.bottom)<.5,`${width}/${i}: same bottom inset as left block`);
+        if(width>600||i>=2)assert.ok(Math.abs(a.rect.bottom-(height-height*.011))<.5,`${width}/${i}: bottom edge inset`);
         assert.ok(a.stable&&b.stable,`${width}/${i}: same camera window`);
         assert.ok(Math.abs(a.window.width/a.window.height-b.window.width/b.window.height)<.001,`${width}/${i}: camera aspect ratio unchanged`);
       }
@@ -109,20 +110,17 @@ async function main() {
           assert.ok(Math.max(...gaps)-Math.min(...gaps)<.5,`${tag}: evenly spaced camera row`);
         }
         assert.ok(Math.abs(m.cameras[0].rect.top-m.main.bottom-(height-m.cameras[3].rect.bottom))<1,`${tag}: matching top and bottom camera margins`);
-        assert.ok(Math.abs(m.cameras[3].rect.bottom-m.sidebar[1].rect.bottom)<.5,`${tag}: matching bottom margins`);
-        for(const s of m.sidebar) {
-          assert.equal(s.text,'',`${tag}: sidebar blank`);
-          assert.ok(s.rect.right<m.main.left && s.rect.top>=0 && s.rect.bottom<=height,`${tag}: left sidebar bounds`);
-        }
+        assert.ok(Math.abs(m.cameras[3].rect.bottom-(height-height*.011))<.5,`${tag}: bottom edge inset`);
+        assert.equal(m.sidebar,false,`${tag}: no left sidebar`);
         for(let i=0;i<4;i++) {
           const c=m.cameras[i],p=(patch.players||base.players).find(p=>p.cameraSlot===i);
           assert.ok(c.stable,`${tag}: stable window`);assert.equal(c.text,'',`${tag}: no camera labels`);
-          assert.equal(c.owner,p?.id,`${tag}: fixed owner`);assert.equal(c.score,p?String(p.score):'',`${tag}: score`);
+          assert.equal(c.owner,p?.id,`${tag}: fixed owner`);assert.equal(c.score,p&&patch.phase!=='final_result'?String(p.score):'',`${tag}: score (hidden before final reveal)`);
           assert.ok(c.rect.left>=m.main.left-1 && c.rect.right<=m.main.right+1 && c.rect.bottom<=height+1 && c.rect.top>=m.main.bottom-1,`${tag}: camera outside gameplay`);
           if(c.reactionText) assert.ok(c.reaction.left>=c.name.right-1 && c.reaction.right<=c.caption.right+1 && c.reaction.top>=c.caption.top-1 && c.reaction.bottom<=c.caption.bottom+1,`${tag}: reaction right of name below window`);
           if(label==='reactions') assert.equal(c.reactionText,['100 мс','150 мс(+50 мс)','0 мс','-'][i],`${tag}: reaction and late difference`);
         }
-        const geometry={cameras:m.cameras.map(c=>c.rect),sidebar:m.sidebar.map(s=>s.rect)};
+        const geometry={cameras:m.cameras.map(c=>c.rect)};
         if(!baseline)baseline=geometry;else assert.deepEqual(geometry,baseline,`${tag}: fixed coordinates across phases/themes`);
         for(const a of m.actions) assert.ok(a.rect.width>0&&a.rect.height>0&&a.rect.top>=m.app.top-1&&a.rect.bottom<=m.app.bottom+1,`${tag}/${a.id}: action reachable`);
         for(const media of m.media) assert.ok(media.rect.top>=m.stage.top-1 && media.rect.bottom<=m.stage.bottom+1,`${tag}: media inside gameplay`);
@@ -294,10 +292,10 @@ async function main() {
       await page.evaluate('document.getElementById("finalAnswer").value="Моя чернетка";document.getElementById("finalAnswer").focus();window.draft=document.activeElement;state.players.reverse();PlayerLayout.update(state);true');
       await page.evaluate(settle);
       assert.equal(await page.evaluate('document.activeElement===window.draft && window.draft.value==="Моя чернетка"'),true,`${width}: focus/draft preserved`);
-      await page.evaluate('document.body.style.setProperty("--player-sidebar-width","22vw");document.body.style.setProperty("--player-caption-height","5dvh");document.body.style.setProperty("--player-gap","1dvh");true');
+      await page.evaluate('document.body.style.setProperty("--player-edge","2dvh");document.body.style.setProperty("--player-caption-height","5dvh");document.body.style.setProperty("--player-gap","1dvh");true');
       await page.evaluate(settle);
       const custom=await page.evaluate(measure);
-      assert.ok(custom.main.left>baseline.cameras[0].left,`${width}: sidebar width parameter changes geometry`);
+      assert.ok(custom.main.left>baseline.cameras[0].left,`${width}: edge parameter changes geometry`);
       assert.equal(custom.outside.length,0,`${width}: custom parameters fit`);
       assert.ok(custom.cameras.every(c=>c.stable&&c.rect.top>=custom.main.bottom-1&&c.rect.bottom<=height+1),`${width}: custom camera geometry fits`);
       assert.equal(await page.evaluate('document.activeElement===window.draft && window.draft.value==="Моя чернетка"'),true,`${width}: custom dimensions preserve draft/focus`);
@@ -327,7 +325,7 @@ async function main() {
       }
       await page.close();
     }
-    console.log(`PASS: ${checks} silent PLAYER fixtures across 6 viewport sizes and both themes; blank fixed windows/sidebar, no scrolling/clipping, media identity, focus and login; 12 paragraph-flow comparisons including scaled phases; adaptive media height and configurable cap.`);
+    console.log(`PASS: ${checks} silent PLAYER fixtures across 6 viewport sizes and both themes; full-width gameplay without a camera/chat sidebar, fixed bottom windows, no scrolling/clipping, media identity, focus and login; 12 paragraph-flow comparisons including scaled phases; adaptive media height and configurable cap.`);
     console.log('MEDIA: '+JSON.stringify(mediaSizes));
   } finally {for(const p of pages)await p.close().catch(()=>{});if(browser)await browser.stop();server.stop();}
 }

@@ -1,0 +1,733 @@
+{
+  "clientDate": "2026-12-14",
+  "timezone": "Europe/Kiev",
+  "startedAt": "2026-12-14T17:26:19.550Z",
+  "head": "458fe9fc2ed7e546c6ed23c2c5f0722d58c44398",
+  "workingTree": " M .gitignore\n M CHANGELOG.md\n M README.md\n M docs/OBS_LAYOUT.md\n M docs/PLAYER_LAYOUT.md\n M output/player-layout/player-1920.png\n M output/player-layout/player-390.png\n M output/player-layout/player-answering-other-1920.png\n M output/player-layout/player-answering-other-390.png\n M output/player-layout/player-answering-self-1920.png\n M output/player-layout/player-answering-self-390.png\n M output/player-layout/player-board-1920.png\n M output/player-layout/player-board-390.png\n M output/player-layout/player-board-waiting-1920.png\n M output/player-layout/player-board-waiting-390.png\n M output/player-layout/player-false-start-1920.png\n M output/player-layout/player-false-start-390.png\n M output/player-layout/player-paragraph-1366.png\n M output/player-layout/player-reactions-1920.png\n M output/player-layout/player-reactions-390.png\n M output/player-layout/player-text-only-1920.png\n M output/player-layout/player-text-only-390.png\n M public/common.js\n M public/host.html\n M public/play.html\n M public/player-layout.css\n M public/player-layout.js\n M public/screen.html\n M public/themes/theme.js\n M server/app.js\n M server/modes/board/first-turn.js\n M server/rooms/handlers.js\n M server/routes.js\n M server/transport/publish-state.js\n M tests/ai_repro/README.md\n M tests/ai_repro/lib/edge.js\n M tests/ai_repro/player_layout.js\n M tests/ai_repro/server_modules_regression.js\n?? archive/audits/full-local-2026-12-14/\n?? docs/PLAYER_OBS.md\n?? docs/VDO_NINJA.md\n?? output/player-obs/\n?? output/vdo-ninja/\n?? public/camera-publish.css\n?? public/camera-publish.html\n?? public/camera-publish.js\n?? public/cameras.css\n?? public/cameras.js\n?? public/player-obs.css\n?? public/player-obs.js\n?? scripts/start-vdo-ninja-dev.js\n?? server/cameras/\n?? server/player-obs/\n?? tests/ai_repro/final_score_reveal_browser.js\n?? tests/ai_repro/lib/player-obs-fixture.js\n?? tests/ai_repro/player_obs_browser.js\n?? tests/ai_repro/player_obs_load.js\n?? tests/ai_repro/player_obs_regression.js\n?? tests/ai_repro/vdo_cameras_browser.js\n?? tests/ai_repro/vdo_cameras_regression.js\n?? tests/ai_repro/vdo_player_capture.js\n",
+  "node": "v24.19.0",
+  "scope": "Isolated local servers, throwaway JSON storage, jsdom and headless Edge; no live server/Funnel, production database, real Discord, phones or OBS compositor.",
+  "excluded": [
+    "tailscale_media_preflight.js (uses the existing server/Funnel)",
+    "host_review_risks.js without --fixed (expects repaired defects)",
+    "PostgreSQL integration (no isolated PostgreSQL configured)"
+  ],
+  "results": [
+    {
+      "id": "question-topic-index",
+      "command": [
+        "node",
+        "scripts/build-question-topic-index.js",
+        "--verify"
+      ],
+      "lane": "core",
+      "diagnostic": false,
+      "startedAt": "2026-12-14T17:26:19.627Z",
+      "durationMs": 174,
+      "exitCode": 0,
+      "timedOut": false,
+      "launchError": null,
+      "status": "PASS",
+      "log": "question-topic-index.log",
+      "artifacts": "question-topic-index",
+      "tail": [
+        "PASS: approved-entry categories and thematic index verified; immutable bank prefix preserved"
+      ]
+    },
+    {
+      "id": "question_bank_approval_regression",
+      "command": [
+        "node",
+        "tests/ai_repro/question_bank_approval_regression.js"
+      ],
+      "lane": "core",
+      "diagnostic": false,
+      "startedAt": "2026-12-14T17:26:19.638Z",
+      "durationMs": 390,
+      "exitCode": 0,
+      "timedOut": false,
+      "launchError": null,
+      "status": "PASS",
+      "log": "question_bank_approval_regression.log",
+      "artifacts": "question_bank_approval_regression",
+      "tail": [
+        "PASS: required themes/subcategories/levels, unique IDs, approval metadata, similarity references and reuse approval; nested themes; new entries in topic index and compatible random pools; immutable sources"
+      ]
+    },
+    {
+      "id": "server-registration",
+      "command": [
+        "node",
+        "--test",
+        "tests/ai_repro/server_registration_regression.js"
+      ],
+      "lane": "core",
+      "diagnostic": false,
+      "startedAt": "2026-12-14T17:26:19.801Z",
+      "durationMs": 1827,
+      "exitCode": 1,
+      "timedOut": false,
+      "launchError": null,
+      "status": "FAIL",
+      "log": "server-registration.log",
+      "artifacts": "server-registration",
+      "tail": [
+        "      at Test.postRun (node:internal/test_runner/test:1522:19)",
+        "      at Test.run (node:internal/test_runner/test:1447:12) {",
+        "    generatedMessage: false,",
+        "    code: 'ERR_ASSERTION',",
+        "    actual: true,",
+        "    expected: false,",
+        "    operator: 'strictEqual',",
+        "    diff: 'simple'",
+        "  }"
+      ]
+    },
+    {
+      "id": "classic_random_pool_regression",
+      "command": [
+        "node",
+        "tests/ai_repro/classic_random_pool_regression.js"
+      ],
+      "lane": "core",
+      "diagnostic": false,
+      "startedAt": "2026-12-14T17:26:21.629Z",
+      "durationMs": 1689,
+      "exitCode": 1,
+      "timedOut": false,
+      "launchError": null,
+      "status": "FAIL",
+      "log": "classic_random_pool_regression.log",
+      "artifacts": "classic_random_pool_regression",
+      "tail": [
+        "    at main (C:\\Users\\user\\smokerlol-local\\tests\\ai_repro\\classic_random_pool_regression.js:56:12)",
+        "    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {",
+        "  generatedMessage: false,",
+        "  code: 'ERR_ASSERTION',",
+        "  actual: [Array],",
+        "  expected: [],",
+        "  operator: 'deepStrictEqual',",
+        "  diff: 'simple'",
+        "}"
+      ]
+    },
+    {
+      "id": "board_random_regression",
+      "command": [
+        "node",
+        "tests/ai_repro/board_random_regression.js"
+      ],
+      "lane": "core",
+      "diagnostic": false,
+      "startedAt": "2026-12-14T17:26:23.319Z",
+      "durationMs": 2425,
+      "exitCode": 1,
+      "timedOut": false,
+      "launchError": null,
+      "status": "FAIL",
+      "log": "board_random_regression.log",
+      "artifacts": "board_random_regression",
+      "tail": [
+        "    at main (C:\\Users\\user\\smokerlol-local\\tests\\ai_repro\\board_random_regression.js:59:12)",
+        "    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {",
+        "  generatedMessage: false,",
+        "  code: 'ERR_ASSERTION',",
+        "  actual: [Array],",
+        "  expected: [],",
+        "  operator: 'deepStrictEqual',",
+        "  diff: 'simple'",
+        "}"
+      ]
+    },
+    {
+      "id": "server-lifecycle",
+      "command": [
+        "node",
+        "--test",
+        "tests/ai_repro/server_lifecycle_regression.js"
+      ],
+      "lane": "core",
+      "diagnostic": false,
+      "startedAt": "2026-12-14T17:26:25.745Z",
+      "durationMs": 223,
+      "exitCode": 0,
+      "timedOut": false,
+      "launchError": null,
+      "status": "PASS",
+      "log": "server-lifecycle.log",
+      "artifacts": "server-lifecycle",
+      "tail": [
+        "✔ SIGINT: stop integrations, cancel room timers, notify clients, drain and retain a timeout fallback (0.637ms)",
+        "ℹ tests 2",
+        "ℹ suites 0",
+        "ℹ pass 2",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 118.1011"
+      ]
+    },
+    {
+      "id": "discord-voice",
+      "command": [
+        "node",
+        "--test",
+        "tests/ai_repro/discord_voice_regression.js"
+      ],
+      "lane": "core",
+      "diagnostic": false,
+      "startedAt": "2026-12-14T17:26:25.969Z",
+      "durationMs": 636,
+      "exitCode": 0,
+      "timedOut": false,
+      "launchError": null,
+      "status": "PASS",
+      "log": "discord-voice.log",
+      "artifacts": "discord-voice",
+      "tail": [
+        "✔ server accepts fresh heartbeat snapshots, deduplicates browser updates, and still clears stale IPC (7.5712ms)",
+        "ℹ tests 16",
+        "ℹ suites 0",
+        "ℹ pass 16",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 536.3697"
+      ]
+    },
+    {
+      "id": "server_modules_regression",
+      "command": [
+        "node",
+        "tests/ai_repro/server_modules_regression.js"
+      ],
+      "lane": "core",
+      "diagnostic": false,
+      "startedAt": "2026-12-14T17:26:26.606Z",
+      "durationMs": 1851,
+      "exitCode": 0,
+      "timedOut": false,
+      "launchError": null,
+      "status": "PASS",
+      "log": "server_modules_regression.log",
+      "artifacts": "server_modules_regression",
+      "tail": [
+        "PASS: page/static routes, no-cache headers, catalog, HOST access and public answer/special-cell secrecy",
+        "PASS: HOST authorization, default/unknown/explicit game selection, live health room count and seasons API"
+      ]
+    },
+    {
+      "id": "game_safety_regression",
+      "command": [
+        "node",
+        "tests/ai_repro/game_safety_regression.js"
+      ],
+      "lane": "core",
+      "diagnostic": false,
+      "startedAt": "2026-12-14T17:26:28.458Z",
+      "durationMs": 1381,
+      "exitCode": 0,
+      "timedOut": false,
+      "launchError": null,
+      "status": "PASS",
+      "log": "game_safety_regression.log",
+      "artifacts": "game_safety_regression",
+      "tail": [
+        "PASS: numeric/audience/first-turn/final pause preserves time; numeric, first-turn and final keep 2-second answer windows; closed audience timers are ignored",
+        "PASS: concurrent Grand Final saves and season creation",
+        "PASS: stale/double final/start buttons, missing-bet recovery, PLAYER reconnect, no repeated scoring, test results cannot enter the season, server health"
+      ]
+    },
+    {
+      "id": "static-preflight",
+      "command": [
+        "node",
+        "tests/ai_repro/full_local_suite.js",
+        "--static"
+      ],
+      "lane": "core",
+      "diagnostic": false,
+      "startedAt": "2026-12-14T17:26:19.611Z",
+      "durationMs": 11719,
+      "exitCode": 0,
+      "timedOut": false,
+      "launchError": null,
+      "status": "PASS",
+      "log": "static-preflight.log",
+      "artifacts": "static-preflight",
+      "tail": [
+        "PASS: syntax of 114 JavaScript files and 6 inline scripts; 12 game JSON files parse; git diff --check"
+      ]
+    },
+    {
+      "id": "archived_games_regression",
+      "command": [
+        "node",
+        "tests/ai_repro/archived_games_regression.js"
+      ],
+      "lane": "core",
+      "diagnostic": false,
+      "startedAt": "2026-12-14T17:26:31.330Z",
+      "durationMs": 1833,
+      "exitCode": 1,
+      "timedOut": false,
+      "launchError": null,
+      "status": "FAIL",
+      "log": "archived_games_regression.log",
+      "artifacts": "archived_games_regression",
+      "tail": [
+        "    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)",
+        "    at node:internal/main/run_main_module:33:47 {",
+        "  generatedMessage: false,",
+        "  code: 'ERR_ASSERTION',",
+        "  actual: false,",
+        "  expected: true,",
+        "  operator: '==',",
+        "  diff: 'simple'",
+        "}"
+      ]
+    },
+    {
+      "id": "numeric_turn_regression",
+      "command": [
+        "node",
+        "tests/ai_repro/numeric_turn_regression.js"
+      ],
+      "lane": "core",
+      "diagnostic": false,
+      "startedAt": "2026-12-14T17:26:29.841Z",
+      "durationMs": 32032,
+      "exitCode": 1,
+      "timedOut": false,
+      "launchError": null,
+      "status": "FAIL",
+      "log": "numeric_turn_regression.log",
+      "artifacts": "numeric_turn_regression",
+      "tail": [
+        "    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)",
+        "    at async main (C:\\Users\\user\\smokerlol-local\\tests\\ai_repro\\numeric_turn_regression.js:91:5) {",
+        "  generatedMessage: false,",
+        "  code: 'ERR_ASSERTION',",
+        "  actual: false,",
+        "  expected: true,",
+        "  operator: 'strictEqual',",
+        "  diff: 'simple'",
+        "}"
+      ]
+    },
+    {
+      "id": "buzz_reactions",
+      "command": [
+        "node",
+        "tests/ai_repro/buzz_reactions.js"
+      ],
+      "lane": "core",
+      "diagnostic": false,
+      "startedAt": "2026-12-14T17:27:01.875Z",
+      "durationMs": 5715,
+      "exitCode": 0,
+      "timedOut": false,
+      "launchError": null,
+      "status": "PASS",
+      "log": "buzz_reactions.log",
+      "artifacts": "buzz_reactions",
+      "tail": [
+        "PASS: reaction timing, multiple presses, false start, late/locked presses, repeated resets, red markers, result retention, board reset, UI and script syntax"
+      ]
+    },
+    {
+      "id": "audience_public_url",
+      "command": [
+        "node",
+        "tests/ai_repro/audience_public_url.js"
+      ],
+      "lane": "core",
+      "diagnostic": false,
+      "startedAt": "2026-12-14T17:27:07.593Z",
+      "durationMs": 3990,
+      "exitCode": 0,
+      "timedOut": false,
+      "launchError": null,
+      "status": "PASS",
+      "log": "audience_public_url.log",
+      "artifacts": "audience_public_url",
+      "tail": [
+        "PASS: Funnel link and QR match; local host renders public URL; viewer joins and answers.",
+        "PASS: explicit PUBLIC_URL takes precedence over Funnel configuration."
+      ]
+    },
+    {
+      "id": "classic_quiz_regression",
+      "command": [
+        "node",
+        "tests/ai_repro/classic_quiz_regression.js"
+      ],
+      "lane": "core",
+      "diagnostic": false,
+      "startedAt": "2026-12-14T17:26:20.029Z",
+      "durationMs": 61848,
+      "exitCode": 0,
+      "timedOut": false,
+      "launchError": null,
+      "status": "PASS",
+      "log": "classic_quiz_regression.log",
+      "artifacts": "classic_quiz_regression",
+      "tail": [
+        "PASS: arbitrary pool size, 60-second authoritative deadline, pause/resume, last-ms/late/stale packets, private answers, five teams, manual judgments, idempotent scoring, tied places and timer cleanup",
+        "PASS: real HTTP/Socket.IO, five captains, private responses, secret-key reconnect, old socket revocation, cross-mode/role isolation, manual scoring and stale-question guards",
+        "Waiting for the real 60-second classic answer deadline...",
+        "PASS: real deadline/late rejection, finish, private export history, two-way mode isolation and complete room cleanup"
+      ]
+    },
+    {
+      "id": "audience_rejoin_security",
+      "command": [
+        "node",
+        "tests/ai_repro/audience_rejoin_security.js"
+      ],
+      "lane": "core",
+      "diagnostic": false,
+      "startedAt": "2026-12-14T17:27:21.878Z",
+      "durationMs": 1298,
+      "exitCode": 0,
+      "timedOut": false,
+      "launchError": null,
+      "status": "PASS",
+      "log": "audience_rejoin_security.log",
+      "artifacts": "audience_rejoin_security",
+      "tail": [
+        "PASS: public-ID impersonation blocked; keys private; winner reconnect and HOST prize preserved."
+      ]
+    },
+    {
+      "id": "season_grand_final",
+      "command": [
+        "node",
+        "tests/ai_repro/season_grand_final.js"
+      ],
+      "lane": "core",
+      "diagnostic": false,
+      "startedAt": "2026-12-14T17:27:23.177Z",
+      "durationMs": 4785,
+      "exitCode": 0,
+      "timedOut": false,
+      "launchError": null,
+      "status": "PASS",
+      "log": "season_grand_final.log",
+      "artifacts": "season_grand_final",
+      "tail": [
+        "PASS: legacy history, existing Season 2, arbitrary future season name, persistence, archive and tie validation",
+        "PASS: three qualifiers, zero starting scores, automatic Grand Final, tie resolution, no double points, canonical champion on HOST/public/OBS, duplicate/extra game guards, correction/deletion"
+      ]
+    },
+    {
+      "id": "grand_final_smoke",
+      "command": [
+        "node",
+        "tests/ai_repro/grand_final_smoke.js"
+      ],
+      "lane": "core",
+      "diagnostic": false,
+      "startedAt": "2026-12-14T17:26:33.164Z",
+      "durationMs": 57906,
+      "exitCode": 0,
+      "timedOut": false,
+      "launchError": null,
+      "status": "PASS",
+      "log": "grand_final_smoke.log",
+      "artifacts": "grand_final_smoke",
+      "tail": [
+        "PASS: round 1, 25 cells and 3 audience questions",
+        "PASS: round 2, 25 cells and 3 audience questions",
+        "PASS: 50 cells, formats text, emoji, imageReveal, video, va_bank, triplet, cat, audio, duel, numericClosest, 28 nonempty assets/HTTP 200, first turn, 6 audience questions, real final and server health"
+      ]
+    },
+    {
+      "id": "season_wild_card",
+      "command": [
+        "node",
+        "tests/ai_repro/season_wild_card.js"
+      ],
+      "lane": "core",
+      "diagnostic": false,
+      "startedAt": "2026-12-14T17:27:27.963Z",
+      "durationMs": 4348,
+      "exitCode": 0,
+      "timedOut": false,
+      "launchError": null,
+      "status": "PASS",
+      "log": "season_wild_card.log",
+      "artifacts": "season_wild_card",
+      "tail": [
+        "PASS: audience-only default before/after game 3, points mode rejected, manual winner, HOST token renewal after reconnect, authorization, validation, persistence, unchanged results/leaderboard/room, real HOST/public UI, invalidation and final/archive lock"
+      ]
+    },
+    {
+      "id": "player_join_regression",
+      "command": [
+        "node",
+        "tests/ai_repro/player_join_regression.js"
+      ],
+      "lane": "core",
+      "diagnostic": false,
+      "startedAt": "2026-12-14T17:27:31.072Z",
+      "durationMs": 5177,
+      "exitCode": 0,
+      "timedOut": false,
+      "launchError": null,
+      "status": "PASS",
+      "log": "player_join_regression.log",
+      "artifacts": "player_join_regression",
+      "tail": [
+        "PASS: manual join and game start render; persistent media elements survive",
+        "PASS: reload restores the same player during the game",
+        "PASS: reconnect restores the session and the host receives the answer",
+        "PASS: both real players see the board; only the chooser can select; server rejects the other player and selected tile is shared",
+        "PASS: live server sends the active prompt to PLAYER, keeps answers hidden and preserves the prompt during BUZZ",
+        "PASS: PLAYER shows its own reaction, red late-press difference, missing-time dash, resets and duel/phase visibility (simulated states)",
+        "PASS: prompt appears once across active question phases, escapes HTML and stays hidden during selection/bets (simulated states)"
+      ]
+    },
+    {
+      "id": "host_reload_repro",
+      "command": [
+        "node",
+        "tests/ai_repro/host_reload_repro.js"
+      ],
+      "lane": "core",
+      "diagnostic": false,
+      "startedAt": "2026-12-14T17:27:32.312Z",
+      "durationMs": 5912,
+      "exitCode": 0,
+      "timedOut": false,
+      "launchError": null,
+      "status": "PASS",
+      "log": "host_reload_repro.log",
+      "artifacts": "host_reload_repro",
+      "tail": [
+        "[R19] (EASY-07) Host page reload during audience podium",
+        "  errors: none",
+        "  => NOT REPRODUCED"
+      ]
+    },
+    {
+      "id": "css_check",
+      "command": [
+        "node",
+        "tests/ai_repro/css_check.js"
+      ],
+      "lane": "core",
+      "diagnostic": false,
+      "startedAt": "2026-12-14T17:27:38.226Z",
+      "durationMs": 651,
+      "exitCode": 0,
+      "timedOut": false,
+      "launchError": null,
+      "status": "PASS",
+      "log": "css_check.log",
+      "artifacts": "css_check",
+      "tail": [
+        "=> NOT REPRODUCED (no escaped element selectors)"
+      ]
+    },
+    {
+      "id": "validate_games",
+      "command": [
+        "node",
+        "tests/ai_repro/validate_games.js"
+      ],
+      "lane": "core",
+      "diagnostic": true,
+      "startedAt": "2026-12-14T17:27:38.880Z",
+      "durationMs": 186,
+      "exitCode": 1,
+      "timedOut": false,
+      "launchError": null,
+      "status": "DIAGNOSTIC_FINDINGS",
+      "log": "validate_games.log",
+      "artifacts": "validate_games",
+      "tail": [
+        " (no issues found)",
+        "",
+        "### season3-streamers-vs-reality (season3_streamers_vs_reality.json) enabled=true",
+        " (no issues found)",
+        "",
+        "### league-of-legends-special (league_of_legends_special.json) enabled=true",
+        " (no issues found)",
+        "",
+        "1 issue(s) total"
+      ]
+    },
+    {
+      "id": "host_review_risks",
+      "command": [
+        "node",
+        "tests/ai_repro/host_review_risks.js",
+        "--fixed"
+      ],
+      "lane": "core",
+      "diagnostic": false,
+      "startedAt": "2026-12-14T17:27:36.250Z",
+      "durationMs": 4709,
+      "exitCode": 0,
+      "timedOut": false,
+      "launchError": null,
+      "status": "PASS",
+      "log": "host_review_risks.log",
+      "artifacts": "host_review_risks",
+      "tail": [
+        "      \"checked\": false,",
+        "      \"checkedWithHeadHandler\": false",
+        "    },",
+        "    \"voiceCancel\": {",
+        "      \"enabledDuringRecovery\": true,",
+        "      \"sentEnabled\": false",
+        "    }",
+        "  }",
+        "}"
+      ]
+    },
+    {
+      "id": "storage_repros",
+      "command": [
+        "node",
+        "tests/ai_repro/storage_repros.js"
+      ],
+      "lane": "core",
+      "diagnostic": true,
+      "startedAt": "2026-12-14T17:27:40.960Z",
+      "durationMs": 482,
+      "exitCode": 1,
+      "timedOut": false,
+      "launchError": null,
+      "status": "DIAGNOSTIC_FINDINGS",
+      "log": "storage_repros.log",
+      "artifacts": "storage_repros",
+      "tail": [
+        "  => REPRODUCED",
+        "",
+        "[R15] ERROR Error: Спочатку збережіть окрему гру Grand Final, яка визначає чемпіона сезону.",
+        "    at setSeasonStatus (C:\\Users\\user\\smokerlol-local\\storage.js:101:13)",
+        "    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)",
+        "",
+        "[R16] ERROR Error: Спочатку збережіть окрему гру Grand Final, яка визначає чемпіона сезону.",
+        "    at setSeasonStatus (C:\\Users\\user\\smokerlol-local\\storage.js:101:13)",
+        "    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)"
+      ]
+    },
+    {
+      "id": "express_protocol_check",
+      "command": [
+        "node",
+        "tests/ai_repro/express_protocol_check.js"
+      ],
+      "lane": "core",
+      "diagnostic": true,
+      "startedAt": "2026-12-14T17:27:41.444Z",
+      "durationMs": 507,
+      "exitCode": 1,
+      "timedOut": false,
+      "launchError": null,
+      "status": "DIAGNOSTIC_FINDINGS",
+      "log": "express_protocol_check.log",
+      "artifacts": "express_protocol_check",
+      "tail": [
+        "[PARK-12] server.js sets 'trust proxy': false; req.protocol with X-Forwarded-Proto: https -> http",
+        "  => REPRODUCED (QR would encode http://)"
+      ]
+    },
+    {
+      "id": "check_doc_refs",
+      "command": [
+        "node",
+        "tests/ai_repro/check_doc_refs.js"
+      ],
+      "lane": "core",
+      "diagnostic": true,
+      "startedAt": "2026-12-14T17:27:41.953Z",
+      "durationMs": 112,
+      "exitCode": 1,
+      "timedOut": false,
+      "launchError": null,
+      "status": "DIAGNOSTIC_FINDINGS",
+      "log": "check_doc_refs.log",
+      "artifacts": "check_doc_refs",
+      "tail": [
+        "DRIFT public/play.html:100 expected \"async function ensureGameData\" -> \"\\r\"",
+        "DRIFT public/screen.html:388 expected \"latest.p.beforeScore\" -> \"      }\\r\"",
+        "DRIFT public/screen.html:327 expected \"roomCode\" -> \"        display: block;\\r\"",
+        "DRIFT public/screen.html:349 expected \"/audience-qr/\" -> \"        border: 0 !important;\\r\"",
+        "DRIFT public/screen.html:129 expected \"/games/\" -> \"    <style>\\r\"",
+        "DRIFT public/screen.html:75 expected \"cueAudioCtx\" -> \"      body.screen #app .numericResult img.numericResultImage { max-height: 22vh !important; margin: \"",
+        "DRIFT public/screen.html:161 expected \"mediaPlaybackSnapshot\" -> \"        max-height: 64vh;\\r\"",
+        "DRIFT public/screen.html:251 expected \"function resumeVideoResult(){}\" -> \"        height: 100%;\\r\"",
+        "98 line references checked, 97 drifted"
+      ]
+    },
+    {
+      "id": "server_repros",
+      "command": [
+        "node",
+        "tests/ai_repro/server_repros.js"
+      ],
+      "lane": "core",
+      "diagnostic": true,
+      "startedAt": "2026-12-14T17:27:39.068Z",
+      "durationMs": 50141,
+      "exitCode": 1,
+      "timedOut": false,
+      "launchError": null,
+      "status": "DIAGNOSTIC_FINDINGS",
+      "log": "server_repros.log",
+      "artifacts": "server_repros",
+      "tail": [
+        "R07_R08 ?        error",
+        "R09   PARK-05  NOT REPRODUCED",
+        "R10   EASY-03  REPRODUCED",
+        "R13   WORK-02  REPRODUCED",
+        "R17   WORK-05  REPRODUCED",
+        "R18   PARK-07  REPRODUCED",
+        "R20   PARK-06  REPRODUCED",
+        "R11   WORK-04  NOT REPRODUCED",
+        "R21   RULE-03  REPRODUCED"
+      ]
+    },
+    {
+      "id": "all_games_smoke",
+      "command": [
+        "node",
+        "tests/ai_repro/all_games_smoke.js"
+      ],
+      "lane": "core",
+      "diagnostic": false,
+      "startedAt": "2026-12-14T17:27:11.585Z",
+      "durationMs": 177897,
+      "exitCode": 0,
+      "timedOut": false,
+      "launchError": null,
+      "status": "PASS",
+      "log": "all_games_smoke.log",
+      "artifacts": "all_games_smoke",
+      "tail": [
+        "PASS season2-memes-internet: round 1, 25 cumulative cells",
+        "PASS season2-grand-final: round 1, 25 cumulative cells",
+        "PASS halloween-special-2026: round 1, 25 cumulative cells",
+        "PASS season2-memes-internet: round 2, 50 cumulative cells",
+        "PASS season2-grand-final: round 2, 50 cumulative cells",
+        "PASS halloween-special-2026: round 2, 50 cumulative cells",
+        "GAME SUMMARY: [{\"gameId\":\"back-to-2000s-test\",\"passed\":true,\"checked\":50,\"firstTurn\":true,\"audienceQuestions\":6,\"assets\":24,\"formats\":[\"text\",\"audio\",\"video\",\"audioReveal\",\"imageReveal\",\"numericClosest\",\"va_bank\",\"duel\",\"numeric\"],\"fallbacks\":[{\"tile\":\"1:4:1\",\"type\":\"numeric\",\"observedPhase\":\"question\"}]},{\"gameId\":\"general-knowledge\",\"passed\":true,\"checked\":50,\"firstTurn\":true,\"audienceQuestions\":6,\"assets\":2,\"formats\":[\"text\",\"numericClosest\",\"imageReveal\",\"cat\",\"va_bank\",\"duel\"],\"fallbacks\":[]},{\"gameId\":\"kinohardkor\",\"passed\":true,\"checked\":50,\"firstTurn\":true,\"audienceQuestions\":0,\"assets\":1,\"formats\":[\"text\",\"imageReveal\",\"duel\",\"cat\",\"va_bank\"],\"fallbacks\":[]},{\"gameId\":\"friends-super-final\",\"passed\":true,\"checked\":50,\"firstTurn\":true,\"audienceQuestions\":6,\"assets\":13,\"formats\":[\"text\",\"numericClosest\",\"audio\",\"imageReveal\",\"va_bank\",\"cat\",\"audioReveal\",\"duel\",\"video\"],\"fallbacks\":[]},{\"gameId\":\"season2-kinohardkor-2\",\"passed\":true,\"checked\":50,\"firstTurn\":true,\"audienceQuestions\":6,\"assets\":10,\"formats\":[\"text\",\"emoji\",\"cat\",\"imageReveal\",\"duel\",\"numericClosest\",\"audio\",\"triplet\",\"va_bank\",\"video\",\"audioReveal\"],\"fallbacks\":[]},{\"gameId\":\"season2-general-knowledge-2\",\"passed\":true,\"checked\":50,\"firstTurn\":true,\"audienceQuestions\":6,\"assets\":6,\"formats\":[\"text\",\"cat\",\"emoji\",\"numericClosest\",\"video\",\"audio\",\"va_bank\",\"triplet\",\"duel\",\"imageReveal\"],\"fallbacks\":[]},{\"gameId\":\"season2-memes-internet\",\"passed\":true,\"checked\":50,\"firstTurn\":true,\"audienceQuestions\":6,\"assets\":23,\"formats\":[\"duel\",\"text\",\"imageReveal\",\"audio\",\"va_bank\",\"emoji\",\"numericClosest\",\"cat\",\"video\",\"audioReveal\",\"triplet\"],\"fallbacks\":[]},{\"gameId\":\"season2-grand-final\",\"passed\":true,\"checked\":50,\"firstTurn\":true,\"audienceQuestions\":6,\"assets\":29,\"formats\":[\"text\",\"emoji\",\"imageReveal\",\"va_bank\",\"video\",\"duel\",\"triplet\",\"audio\",\"cat\",\"numericClosest\"],\"fallbacks\":[]},{\"gameId\":\"halloween-special-2026\",\"passed\":true,\"checked\":50,\"firstTurn\":true,\"audienceQuestions\":6,\"assets\":28,\"formats\":[\"text\",\"imageReveal\",\"video\",\"va_bank\",\"audio\",\"duel\",\"cat\",\"numericClosest\",\"emoji\",\"triplet\",\"audioReveal\"],\"fallbacks\":[]}]",
+        "PASS: 9 enabled games, 450 cells, 48 audience questions, first turns/finals, four players per room, no saved seasons",
+        "DATA FINDING: unsupported legacy types use the existing normal-question fallback; see all-games-summary.json and validate_games.log"
+      ]
+    }
+  ],
+  "protectedFilesChanged": [],
+  "completedAt": "2026-12-14T17:30:09.576Z",
+  "summary": {
+    "acceptancePassed": 19,
+    "acceptanceFailed": 5,
+    "diagnosticsWithFindings": 5,
+    "protectedFilesUnchanged": true
+  }
+}

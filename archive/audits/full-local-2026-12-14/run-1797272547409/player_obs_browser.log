@@ -1,0 +1,4 @@
+Error: CDP timeout: Page.captureScreenshot
+    at Timeout._onTimeout (C:\Users\user\smokerlol-local\tests\ai_repro\lib\edge.js:61:69)
+    at listOnTimeout (node:internal/timers:635:17)
+    at process.processTimers (node:internal/timers:571:7)

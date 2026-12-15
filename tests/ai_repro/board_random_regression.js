@@ -56,7 +56,8 @@ async function main() {
     assert.equal((await call('boardRandomPreview',{hostKey:'wrong'})).ok,false);
     assert.equal((await ok('boardRandomOptions')).themes.length,8);
     const {game}=await ok('boardRandomPreview');
-    assert.deepEqual(await(await fetch(server.url+'/games')).json(),[],'old games stay archived and previews are not listed');
+    const activeIds=JSON.parse(fs.readFileSync(path.join(REPO_ROOT,'games/index.json'),'utf8')).filter(g=>g.enabled!==false).map(g=>g.id);
+    assert.deepEqual((await(await fetch(server.url+'/games')).json()).map(g=>g.id),activeIds,'old games stay archived and generated previews are not listed');
     const privateGame=await(await fetch(server.url+'/games/'+game.id+'.json?key='+key)).json();
     assert.deepEqual(privateGame.rounds,game.rounds);
     const publicGame=await(await fetch(server.url+'/games/'+game.id+'.json')).json();

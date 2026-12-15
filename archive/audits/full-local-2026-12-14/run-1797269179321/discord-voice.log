@@ -1,0 +1,24 @@
+✔ continuous speech stays highlighted for 45 seconds without another start event (22.8108ms)
+✔ periodic snapshots stay fresh through silence without inventing speakers (1.5843ms)
+✔ overlapping speakers stop independently and end excludes the user before map removal (1.6388ms)
+✔ temporary connection loss clears highlighting and ready restores an ongoing speaker (2.2688ms)
+✔ outage beyond 30 seconds retries automatically and ignores old receiver events (1.3879ms)
+✔ HOST disable cancels a scheduled network retry (1.6805ms)
+✔ transient fetch failure retries but missing access stops retries (3.0347ms)
+✔ gateway recovery after the initial ready event still resumes voice retries (2.069ms)
+✔ failed joins back off and keep trying beyond multiple 30-second deadlines (2.5349ms)
+✔ administrative disconnect stops retries even when only the reason changes (1.797ms)
+✔ manual disconnect stops heartbeat and recovery and cannot rejoin by itself (1.3698ms)
+✔ disabling during a pending guild fetch cancels the join (0.7976ms)
+✔ quick disable/enable while fetching creates just the newest connection (1.2471ms)
+✔ enable before login is honored on ready, unless HOST disabled in the meantime (1.6194ms)
+✔ disable before login prevents a late ready event from joining (1.5628ms)
+✔ server accepts fresh heartbeat snapshots, deduplicates browser updates, and still clears stale IPC (7.5712ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 536.3697

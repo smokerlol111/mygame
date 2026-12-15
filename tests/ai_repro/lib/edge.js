@@ -87,6 +87,11 @@ async function startEdge(options = {}) {
       }
       return {
         evaluate, errors, requests, responses, sentFrames, receivedFrames,
+        async metrics() {
+          await send('Performance.enable');
+          const result=await send('Performance.getMetrics');
+          return Object.fromEntries(result.metrics.filter(x=>['TaskDuration','JSHeapUsedSize','Nodes','Documents'].includes(x.name)).map(x=>[x.name,x.value]));
+        },
         async activate() { await send('Page.bringToFront'); },
         async screenshot(file) {
           const { data } = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });

@@ -1,0 +1,275 @@
+{
+  "clientDate": "2026-12-14",
+  "timezone": "Europe/Kiev",
+  "startedAt": "2026-12-14T17:33:41.639Z",
+  "head": "458fe9fc2ed7e546c6ed23c2c5f0722d58c44398",
+  "workingTree": " M .gitignore\n M CHANGELOG.md\n M README.md\n M docs/OBS_LAYOUT.md\n M docs/PLAYER_LAYOUT.md\n M output/player-layout/player-1920.png\n M output/player-layout/player-390.png\n M output/player-layout/player-answering-other-1920.png\n M output/player-layout/player-answering-other-390.png\n M output/player-layout/player-answering-self-1920.png\n M output/player-layout/player-answering-self-390.png\n M output/player-layout/player-board-1920.png\n M output/player-layout/player-board-390.png\n M output/player-layout/player-board-waiting-1920.png\n M output/player-layout/player-board-waiting-390.png\n M output/player-layout/player-false-start-1920.png\n M output/player-layout/player-false-start-390.png\n M output/player-layout/player-paragraph-1366.png\n M output/player-layout/player-reactions-1920.png\n M output/player-layout/player-reactions-390.png\n M output/player-layout/player-text-only-1920.png\n M output/player-layout/player-text-only-390.png\n M public/common.js\n M public/host.html\n M public/play.html\n M public/player-layout.css\n M public/player-layout.js\n M public/screen.html\n M public/themes/theme.js\n M server/app.js\n M server/modes/board/first-turn.js\n M server/rooms/handlers.js\n M server/rooms/store.js\n M server/routes.js\n M server/transport/publish-state.js\n M tests/ai_repro/README.md\n M tests/ai_repro/archived_games_regression.js\n M tests/ai_repro/board_random_regression.js\n M tests/ai_repro/classic_random_pool_regression.js\n M tests/ai_repro/lib/edge.js\n M tests/ai_repro/numeric_turn_regression.js\n M tests/ai_repro/player_layout.js\n M tests/ai_repro/server_modules_regression.js\n M tests/ai_repro/server_registration_regression.js\n?? archive/audits/full-local-2026-12-14/\n?? docs/PLAYER_OBS.md\n?? docs/VDO_NINJA.md\n?? output/player-obs/\n?? output/vdo-ninja/\n?? public/camera-publish.css\n?? public/camera-publish.html\n?? public/camera-publish.js\n?? public/cameras.css\n?? public/cameras.js\n?? public/player-obs.css\n?? public/player-obs.js\n?? scripts/start-vdo-ninja-dev.js\n?? server/cameras/\n?? server/player-obs/\n?? tests/ai_repro/change_audit_regression.js\n?? tests/ai_repro/change_audit_stress.js\n?? tests/ai_repro/final_score_reveal_browser.js\n?? tests/ai_repro/lib/player-obs-fixture.js\n?? tests/ai_repro/player_obs_browser.js\n?? tests/ai_repro/player_obs_load.js\n?? tests/ai_repro/player_obs_regression.js\n?? tests/ai_repro/vdo_cameras_browser.js\n?? tests/ai_repro/vdo_cameras_regression.js\n?? tests/ai_repro/vdo_player_capture.js\n",
+  "node": "v24.19.0",
+  "scope": "Isolated local servers, throwaway JSON storage, jsdom and headless Edge; no live server/Funnel, production database, real Discord, phones or OBS compositor.",
+  "excluded": [
+    "tailscale_media_preflight.js (uses the existing server/Funnel)",
+    "host_review_risks.js without --fixed (expects repaired defects)",
+    "PostgreSQL integration (no isolated PostgreSQL configured)"
+  ],
+  "results": [
+    {
+      "id": "board_random_ui",
+      "command": [
+        "node",
+        "tests/ai_repro/board_random_ui.js"
+      ],
+      "lane": "browser",
+      "diagnostic": false,
+      "startedAt": "2026-12-14T17:33:41.705Z",
+      "durationMs": 2161,
+      "exitCode": 1,
+      "timedOut": false,
+      "launchError": null,
+      "status": "FAIL",
+      "log": "board_random_ui.log",
+      "artifacts": "board_random_ui",
+      "tail": [
+        "",
+        "    at main (C:\\Users\\user\\smokerlol-local\\tests\\ai_repro\\board_random_ui.js:17:12) {",
+        "  generatedMessage: true,",
+        "  code: 'ERR_ASSERTION',",
+        "  actual: 2,",
+        "  expected: 0,",
+        "  operator: 'strictEqual',",
+        "  diff: 'simple'",
+        "}"
+      ]
+    },
+    {
+      "id": "classic_ui_regression",
+      "command": [
+        "node",
+        "tests/ai_repro/classic_ui_regression.js"
+      ],
+      "lane": "browser",
+      "diagnostic": false,
+      "startedAt": "2026-12-14T17:33:43.867Z",
+      "durationMs": 24472,
+      "exitCode": 0,
+      "timedOut": false,
+      "launchError": null,
+      "status": "PASS",
+      "log": "classic_ui_regression.log",
+      "artifacts": "classic_ui_regression",
+      "tail": [
+        "PASS: random existing-question preview, real Edge HOST/captain/OBS flow, JSON upload, draft/focus preservation, reconnect, judging, scores, native media control and responsive layout",
+        "ARTIFACTS: archive\\audits\\full-local-2026-12-14\\run-1797269621449\\classic_ui_regression"
+      ]
+    },
+    {
+      "id": "host_live_updates",
+      "command": [
+        "node",
+        "tests/ai_repro/host_live_updates.js",
+        "--browser",
+        "--liveness"
+      ],
+      "lane": "browser",
+      "diagnostic": false,
+      "startedAt": "2026-12-14T17:34:08.340Z",
+      "durationMs": 18457,
+      "exitCode": 0,
+      "timedOut": false,
+      "launchError": null,
+      "status": "PASS",
+      "log": "host_live_updates.log",
+      "artifacts": "host_live_updates",
+      "tail": [
+        "PASS: real 14-second clock-sync expiry and resulting state/hostSecrets preserve controls, draft and focus.",
+        "PASS: identical/network states, HOST reconnect, voice status, three real audience answers, 50 repeated states preserve nodes/drafts/focus; real phase changes render.",
+        "PASS: actual Edge keeps timer/input nodes, draft, focus and scroll through three real audience answers, 50 states and Discord status; one document navigation."
+      ]
+    },
+    {
+      "id": "halloween_theme",
+      "command": [
+        "node",
+        "tests/ai_repro/halloween_theme.js",
+        "--screenshots",
+        "--traffic"
+      ],
+      "lane": "browser",
+      "diagnostic": false,
+      "startedAt": "2026-12-14T17:34:26.798Z",
+      "durationMs": 24765,
+      "exitCode": 1,
+      "timedOut": false,
+      "launchError": null,
+      "status": "FAIL",
+      "log": "halloween_theme.log",
+      "artifacts": "halloween_theme",
+      "tail": [
+        "    at checkPlayerThemeLayout (C:\\Users\\user\\smokerlol-local\\tests\\ai_repro\\lib\\player-theme-layout.js:38:16)",
+        "    at async main (C:\\Users\\user\\smokerlol-local\\tests\\ai_repro\\halloween_theme.js:355:11) {",
+        "  generatedMessage: false,",
+        "  code: 'ERR_ASSERTION',",
+        "  actual: [Array],",
+        "  expected: [Array],",
+        "  operator: 'deepStrictEqual',",
+        "  diff: 'simple'",
+        "}"
+      ]
+    },
+    {
+      "id": "player_join_theme",
+      "command": [
+        "node",
+        "tests/ai_repro/player_join_theme.js",
+        "--browser"
+      ],
+      "lane": "browser",
+      "diagnostic": false,
+      "startedAt": "2026-12-14T17:34:51.564Z",
+      "durationMs": 7486,
+      "exitCode": 0,
+      "timedOut": false,
+      "launchError": null,
+      "status": "PASS",
+      "log": "player_join_theme.log",
+      "artifacts": "player_join_theme",
+      "tail": [
+        "PASS: themed link/manual-code login, no partial/duplicate/idle lookups, theme-only public response, no seat/subscription, inputs preserved, stale responses ignored, real join",
+        "PASS: actual Edge pre-join form, one lookup, 3.5 s idle without repeated theme commands/assets; screenshot saved"
+      ]
+    },
+    {
+      "id": "grand_final_standard_browser",
+      "command": [
+        "node",
+        "tests/ai_repro/grand_final_standard_browser.js",
+        "--screenshots"
+      ],
+      "lane": "browser",
+      "diagnostic": false,
+      "startedAt": "2026-12-14T17:34:59.051Z",
+      "durationMs": 23306,
+      "exitCode": 0,
+      "timedOut": false,
+      "launchError": null,
+      "status": "PASS",
+      "log": "grand_final_standard_browser.log",
+      "artifacts": "grand_final_standard_browser",
+      "tail": [
+        "PASS: 198 actual Edge HOST/PLAYER/OBS renders, 54 decoded question images, standard colors/layout unchanged by Halloween CSS; live default room, start and two-way theme change",
+        "PASS: all 29 Grand Final image/audio/video paths decode in Edge and each audio/video advances during muted playback; every configured STOP is inside its file",
+        "PASS: all 6 actual HOST video players pause at their configured STOP during native Edge playback (seek to 0.3 s before the mark; tolerance 0.08 s)"
+      ]
+    },
+    {
+      "id": "media_live_regression",
+      "command": [
+        "node",
+        "tests/ai_repro/media_live_regression.js"
+      ],
+      "lane": "browser",
+      "diagnostic": false,
+      "startedAt": "2026-12-14T17:35:22.358Z",
+      "durationMs": 4541,
+      "exitCode": 1,
+      "timedOut": false,
+      "launchError": null,
+      "status": "FAIL",
+      "log": "media_live_regression.log",
+      "artifacts": "media_live_regression",
+      "tail": [
+        "AssertionError [ERR_ASSERTION]: native video decode/playback",
+        "    at main (C:\\Users\\user\\smokerlol-local\\tests\\ai_repro\\media_live_regression.js:53:14) {",
+        "  generatedMessage: false,",
+        "  code: 'ERR_ASSERTION',",
+        "  actual: false,",
+        "  expected: true,",
+        "  operator: '==',",
+        "  diff: 'simple'",
+        "}"
+      ]
+    },
+    {
+      "id": "player_audio_host",
+      "command": [
+        "node",
+        "tests/ai_repro/player_audio_host.js"
+      ],
+      "lane": "browser",
+      "diagnostic": false,
+      "startedAt": "2026-12-14T17:35:26.899Z",
+      "durationMs": 4964,
+      "exitCode": 0,
+      "timedOut": false,
+      "launchError": null,
+      "status": "PASS",
+      "log": "player_audio_host.log",
+      "artifacts": "player_audio_host",
+      "tail": [
+        "PASS: desktop player joined",
+        "PASS: HOST-only audio, no PLAYER controls/local start, server authorization, play/pause/seek",
+        "PASS: 50 routine states and actual PLAYER reconnect paused/playing",
+        "PASS: controlled autoplay denial and click recovery",
+        "PASS: command context checks and superseded metadata callbacks",
+        "PASS: desktop audio recovery checks (isolated Edge; physical audio/OBS not tested)"
+      ]
+    },
+    {
+      "id": "obs_content_fit",
+      "command": [
+        "node",
+        "tests/ai_repro/obs_content_fit.js"
+      ],
+      "lane": "browser",
+      "diagnostic": false,
+      "startedAt": "2026-12-14T17:35:31.865Z",
+      "durationMs": 6776,
+      "exitCode": 0,
+      "timedOut": false,
+      "launchError": null,
+      "status": "PASS",
+      "log": "obs_content_fit.log",
+      "artifacts": "obs_content_fit",
+      "tail": [
+        "PASS 1024x576 numeric: all text fits, no scrolling, fixed camera windows",
+        "PASS 1024x576 numeric-result-0: all text fits, no scrolling, fixed camera windows",
+        "PASS 1024x576 numeric-result-1: all text fits, no scrolling, fixed camera windows",
+        "PASS 1024x576 numeric-result-2: all text fits, no scrolling, fixed camera windows",
+        "PASS 1024x576 numeric-result-3: all text fits, no scrolling, fixed camera windows",
+        "PASS 1024x576 numeric-result-4: all text fits, no scrolling, fixed camera windows",
+        "PASS 1024x576 numeric-no-answers: all text fits, no scrolling, fixed camera windows",
+        "PASS 1024x576 audience: all text fits, no scrolling, fixed camera windows",
+        "PASS real numeric question: 4 submissions, HOST reveals, server tie winner and award match OBS"
+      ]
+    },
+    {
+      "id": "obs_camera_stability",
+      "command": [
+        "node",
+        "tests/ai_repro/obs_camera_stability.js"
+      ],
+      "lane": "browser",
+      "diagnostic": false,
+      "startedAt": "2026-12-14T17:35:38.642Z",
+      "durationMs": 7317,
+      "exitCode": 0,
+      "timedOut": false,
+      "launchError": null,
+      "status": "PASS",
+      "log": "obs_camera_stability.log",
+      "artifacts": "obs_camera_stability",
+      "tail": [
+        "PASS: 8 live transitions, player and screen reconnect, room close; fixed windows",
+        "PASS: 1920x1080: 44 layouts with unchanged window coordinates/owners, standard host area stable; theme change removes frames",
+        "PASS: 1280x720: 44 layouts with unchanged window coordinates/owners, standard host area stable; theme change removes frames"
+      ]
+    }
+  ],
+  "protectedFilesChanged": [],
+  "completedAt": "2026-12-14T17:35:46.075Z",
+  "summary": {
+    "acceptancePassed": 7,
+    "acceptanceFailed": 3,
+    "diagnosticsWithFindings": 0,
+    "protectedFilesUnchanged": true
+  }
+}

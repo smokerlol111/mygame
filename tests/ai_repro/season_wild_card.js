@@ -73,11 +73,12 @@ async function main() {
     host.emit('finishFinalNow', { code });
     await waitFor(() => host.state.phase === 'final_review', 'final review');
     await ok(host, 'scoreFinal', { code, results: [] });
+    for (let i=0;i<players.length;i++) await ok(host,'revealNextFinalResult',{code});
     await ok(host, 'saveSeasonResult', { code, seasonId, isGrandFinal });
     currentHost = host;
     currentCode = code;
   };
-  const data = async () => (await (await fetch(server.url + '/api/seasons')).json()).seasons;
+  const data = async () => (await (await fetch(server.url + '/api/seasons',{headers:{'X-Quiz-Host-Key':KEY}})).json()).seasons;
   try {
     const admin = await connect();
     assert.equal((await emit(admin, 'seasonAdminInit', { hostKey: 'wrong' })).ok, false);
@@ -174,7 +175,8 @@ async function main() {
     // Use a separate season through a fresh isolated storage instance to avoid changing the live fixture.
     const storageSource = fs.readFileSync(path.join(REPO_ROOT, 'storage.js'), 'utf8');
     let fixture = JSON.stringify({ seasons: [{ id: 's', name: 'Сезон 2', status: 'active', wildCardSelection: { mode: 'audience', name: VIEWER } }], games: season.games.map(g => ({ ...g, seasonId: 's' })) });
-    const sandbox = { module: { exports: {} }, __dirname: REPO_ROOT, console: { log() {} }, process: { env: { DATA_DIR: '/isolated' } }, require(id) {
+    const sandbox = { module: { exports: {} }, __dirname: REPO_ROOT, structuredClone, console: { log() {} }, process: { env: { DATA_DIR: '/isolated' } }, require(id) {
+      if(id==='./server/storage/json-file')return {createJSONStore:()=>({read:()=>JSON.parse(fixture),write:value=>{fixture=JSON.stringify(value);},ensureBackup(){}})};
       if (id === 'fs') return { mkdirSync() {}, existsSync: () => true, readFileSync: () => fixture, writeFileSync: (_, value) => { fixture = value; } };
       return require(id);
     } };

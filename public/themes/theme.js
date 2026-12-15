@@ -233,16 +233,18 @@ window.QuizTheme = (() => {
       setText(card.querySelector('.camera-placeholder'), player ? `КАМЕРА ${slot + 1}` : 'ВІЛЬНЕ МІСЦЕ');
       setText(card.querySelector('.camera-status'), active ? 'ВІДПОВІДАЄ' : player && !player.connected ? 'НЕ В МЕРЕЖІ' : '');
       setText(card.querySelector('.camera-caption b'), player ? player.name : `Гравець ${slot + 1}`);
-      setText(card.querySelector('.camera-caption > span'), player ? String(player.score) : '—');
+      setText(card.querySelector('.camera-caption > span'), player ? GameUI.finalScoreText(player,state) : '—');
     }
   }
   function renderOBS(state, app) {
     const theme = apply(state);
+    const persistentCameras = window.QuizCameras?.renderOBS(state) || false;
     if (!theme) {
       document.getElementById("halloweenHeader")?.remove();
       document.getElementById("halloweenCameras")?.remove();
       document.getElementById("halloweenBroadcast")?.remove();
-      renderStandardCameras(state);
+      if (!persistentCameras) renderStandardCameras(state);
+      window.PlayerOBS?.render(state);
       observeOBSFit(app);
       fitOBS(app);
       return;
@@ -290,6 +292,7 @@ window.QuizTheme = (() => {
       document.body.append(broadcast);
     }
 
+    if (!persistentCameras) {
     let cameras = document.getElementById("halloweenCameras");
     if (!cameras) {
       cameras = document.createElement("section");
@@ -307,12 +310,13 @@ window.QuizTheme = (() => {
       const wrong = p ? GameUI.wrongAnswerClass(p, state) : "";
       return `<article class="halloween-camera ${active ? "is-answering" : ""} ${p && speaking.has(p.id) ? "is-speaking" : ""} ${wrong} ${p ? "" : "is-empty"}" data-camera-slot="${slot}"${p ? ` data-player-id="${esc(p.id)}"` : ""}>
         <div class="camera-window"><span class="camera-placeholder">${p ? `КАМЕРА ${slot + 1}` : "ВІЛЬНЕ МІСЦЕ"}</span><span class="camera-status">${active ? "ВІДПОВІДАЄ" : p && !p.connected ? "НЕ В МЕРЕЖІ" : ""}</span></div>
-        <div class="camera-caption"><b>${p ? esc(p.name) : `Гравець ${slot + 1}`}</b><span>${p ? esc(p.score) : "—"}</span></div>
+        <div class="camera-caption"><b>${p ? esc(p.name) : `Гравець ${slot + 1}`}</b><span>${p ? esc(GameUI.finalScoreText(p,state)) : "—"}</span></div>
       </article>`;
     }).join("");
     if (cameraContent.get(cameras) !== cameraHTML) {
       cameras.innerHTML = cameraHTML;
       cameraContent.set(cameras, cameraHTML);
+    }
     }
 
     const layout = app.querySelector(".obsGameLayout");
@@ -325,6 +329,7 @@ window.QuizTheme = (() => {
     }
     observeOBSFit(app);
     fitOBS(app);
+    window.PlayerOBS?.render(state);
   }
   function bind(socket, getState, afterChange = () => {}) {
     socket.on("uiThemeChanged", update => {

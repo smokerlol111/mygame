@@ -1,0 +1,1 @@
+PASS: syntax of 125 JavaScript files and 6 inline scripts; 12 game JSON files parse; git diff --check

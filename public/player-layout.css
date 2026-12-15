@@ -3,8 +3,6 @@
  * Configuration guide: docs/PLAYER_LAYOUT.md.
  */
 body[data-ui-view="player"] {
-  --player-sidebar-width: 16.5vw;
-  --player-column-gap: 1.2vw;
   --player-edge: 1.1dvh;
   --player-right-inset: 1.25vw;
   --player-gap: .75dvh;
@@ -22,7 +20,7 @@ body[data-ui-view="player"] {
   --player-buzz-scale: .75;
   --player-buzz-base-height: clamp(72px, 12dvh, 140px);
   --player-buzz-height: calc(var(--player-buzz-base-height) * var(--player-buzz-scale));
-  --player-main-left: calc(var(--player-sidebar-width) + var(--player-column-gap));
+  --player-main-left: var(--player-edge);
   --player-main-width: calc(100vw - var(--player-main-left) - var(--player-right-inset));
   --player-camera-width: calc((var(--player-main-width) - 3 * var(--player-camera-gap)) / 4);
   --player-camera-video-height: calc((var(--player-camera-width) - 4px) * 9 / 16);
@@ -110,11 +108,10 @@ body[data-ui-view="player"] #app img[alt="Ілюстрація правильн�
 body[data-ui-view="player"] :is(#playerVideoPanel,#playerAudioPanel) { flex: 0 0 auto; max-width: none !important; width: 100%; margin: 0 !important; padding: 6px; }
 body[data-ui-view="player"] #playerVideo { display: block; width: auto !important; max-width: 100%; height: auto; max-height: var(--player-media-max-height) !important; margin: auto; object-fit: contain; }
 body[data-ui-view="player"] #playerAudioInfo { margin: 0 !important; font-size: 13px; }
+body[data-ui-view="player"] .playerAudienceInvite { max-width: 760px; margin: auto; }
+body[data-ui-view="player"] .playerAudienceInvite input { width: 100%; min-width: 0; box-sizing: border-box; margin: 10px 0; font-size: 16px; }
+body[data-ui-view="player"] .playerAudienceInvite .btn { max-width: 100%; white-space: normal; }
 
-#playerBroadcast { position: fixed; left: var(--player-edge); top: var(--player-edge); bottom: var(--player-edge); width: calc(var(--player-sidebar-width) - var(--player-edge)); display: flex; flex-direction: column; gap: var(--player-gap); }
-#playerBroadcast > section { min-height: 0; border: 1px solid #63527d; border-radius: 12px; background: #100d2080; }
-#playerBroadcast [data-player-slot="host-camera"] { flex: 0 0 auto; aspect-ratio: 16 / 9; }
-#playerBroadcast [data-player-slot="chat"] { flex: 1; }
 #playerCameras { position: fixed; left: var(--player-main-left); right: var(--player-right-inset); bottom: var(--player-cameras-bottom); height: var(--player-cameras-height); overflow: clip; }
 .playerCamera { position: absolute; top: 0; left: 0; width: var(--player-camera-width); height: var(--player-camera-card-height); min-width: 0; min-height: 0; display: flex; flex-direction: column; border: 2px solid #63527d; border-radius: 12px; overflow: hidden; background: #100d20; transform: scale(var(--player-camera-scale)); transform-origin: left top; }
 .playerCamera:nth-child(2) { left: calc((100% - var(--player-visible-camera-width)) / 3); }
@@ -134,10 +131,14 @@ body[data-ui-view="player"] #playerAudioInfo { margin: 0 !important; font-size: 
 .playerCamera.answer-wrong { border-color: #e68a96; }
 .playerCamera.is-offline { border-style: dashed; }
 
+@media (min-width: 601px) and (max-height: 500px) {
+  body[data-ui-view="player"] {
+    --player-camera-video-height: min(calc((var(--player-camera-width) - 4px) * 9 / 16), 20dvh);
+  }
+}
+
 @media (max-width: 600px) {
   body[data-ui-view="player"] {
-    --player-sidebar-width: 16vw;
-    --player-column-gap: 1.5vw;
     --player-caption-height: 22px;
     --player-camera-width: calc((var(--player-main-width) - var(--player-camera-gap)) / 2);
     --player-cameras-height: calc(2 * var(--player-visible-camera-height) + var(--player-camera-gap));

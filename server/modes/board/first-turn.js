@@ -1,7 +1,7 @@
 const { ANSWER_GRACE_MS } = require("./timers");
 
 function registerFirstTurnHandlers(socket, {
-  io, getRoomGame, emitState, getRoom, isHost, startFirstTurnCountdown, randomSpecialCells
+  io, getRoomGame, emitState, getRoom, isHost, startFirstTurnCountdown, randomSpecialCells, playerObs
 }) {
   socket.on("startGame", ({ code: c }, cb = () => {}) => {
     const room = getRoom(c);
@@ -86,6 +86,7 @@ function registerFirstTurnHandlers(socket, {
       remainingMs: room.firstTurnEndsAt ? Math.max(0, room.firstTurnEndsAt - Date.now()) : 0,
       timerStatus: room.firstTurnTimerStatus,
     });
+    playerObs?.changed(room);
   });
 
   socket.on("revealFirstTurnResults", ({ code: c }, cb = () => {}) => {
