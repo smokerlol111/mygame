@@ -31,11 +31,7 @@
               "type": "imageReveal",
               "image": "/media/cinema_r1_malyovani_emotsii_300_hotaru_ice.jpg",
               "revealValues": [
-                300,
-                250,
-                200,
-                150,
-                100
+                300
               ]
             },
             {
@@ -77,11 +73,7 @@
               "type": "imageReveal",
               "image": "/media/sami_r1_c2_300_jordan.jpg",
               "revealValues": [
-                300,
-                250,
-                200,
-                150,
-                100
+                300
               ]
             },
             {
@@ -243,11 +235,7 @@
               "type": "imageReveal",
               "image": "/media/sami_r1_c5_400_pulp_fiction_trophy.jpg",
               "revealValues": [
-                400,
-                325,
-                250,
-                175,
-                100
+                400
               ]
             },
             {
