@@ -31,11 +31,7 @@
               "type": "imageReveal",
               "image": "/media/cinema_r1_malyovani_emotsii_300_hotaru_ice.jpg",
               "revealValues": [
-                300,
-                250,
-                200,
-                150,
-                100
+                300
               ]
             },
             {
@@ -74,15 +70,7 @@
               "value": 300,
               "q": "Щоб переконати грабіжників, що вдома відбувається вечірка, Кевін використав манекени, іграшковий потяг та картонну фігуру всесвітньо відомого спортсмена. Хто став несподіваним гостем цієї вечірки?",
               "a": "Майкл Джордан.",
-              "type": "imageReveal",
-              "image": "/media/sami_r1_c2_300_jordan.jpg",
-              "revealValues": [
-                300,
-                250,
-                200,
-                150,
-                100
-              ]
+              "answerImage": "/media/sami_r1_c2_300_jordan.jpg"
             },
             {
               "value": 400,
@@ -135,22 +123,8 @@
               "value": 500,
               "q": "З якого фільму ця музична композиція?",
               "a": "Армагеддон (Armageddon, 1998).",
-              "type": "audioReveal",
-              "media": "/media/sami_r1_c3_500_armageddon_reveal.mp3",
-              "revealValues": [
-                500,
-                400,
-                300,
-                200,
-                100
-              ],
-              "revealSeconds": [
-                2,
-                5,
-                10,
-                17,
-                "full"
-              ]
+              "type": "audio",
+              "media": "/media/sami_r1_c3_500_armageddon_reveal.mp3"
             }
           ]
         },
@@ -243,11 +217,7 @@
               "type": "imageReveal",
               "image": "/media/sami_r1_c5_400_pulp_fiction_trophy.jpg",
               "revealValues": [
-                400,
-                325,
-                250,
-                175,
-                100
+                400
               ]
             },
             {
