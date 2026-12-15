@@ -113,5 +113,13 @@
     "description": "50 основних питань, старт, фінал, 6 спецклітинок та 2 глядацькі раунди • тестова версія",
     "file": "league_of_legends_special.json",
     "enabled": true
+  },
+  {
+    "id": "sami-naprosylysia",
+    "title": "САМІ НАПРОСИЛИСЯ — ТЕСТ РАУНДУ 1",
+    "icon": "🎬",
+    "description": "Раунд 1 — фільми • 25 клітинок • тестова версія",
+    "file": "sami_naprosylysia.json",
+    "enabled": true
   }
 ]
