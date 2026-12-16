@@ -14,7 +14,8 @@ async function main() {
     edge=await startEdge({muteAudio:true});
     const page=async(route,width,height,ready)=>{const value=await edge.page(server.url+route,width,height,{ready});pages.push(value);return value;};
     host=await page('/host?key='+key,1440,1080,'!!document.getElementById("randomBoardOptions") && socket.connected');
-    assert.equal(await host.evaluate('document.querySelectorAll(".gameCard").length'),0);
+    const activeCount=JSON.parse(fs.readFileSync(path.join(REPO_ROOT,'games/index.json'),'utf8')).filter(g=>g.enabled!==false).length;
+    assert.equal(await host.evaluate('document.querySelectorAll(".gameCard").length'),activeCount);
     await host.evaluate(`window.realFetch=fetch;window.fetch=(url,options)=>String(url).includes('/api/capabilities')?Promise.resolve(new Response(JSON.stringify({classicRandomPool:true}),{status:200})):realFetch(url,options);document.getElementById('randomBoardOptions').click()`);
     await until(host,'document.getElementById("randomBoardNotice").textContent.includes("перезапустити")');
     await host.evaluate(`window.fetch=window.realFetch;document.getElementById('randomBoardOptions').click()`);

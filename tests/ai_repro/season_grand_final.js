@@ -34,7 +34,9 @@ async function checkStorageCompatibility() {
   const original = fixture;
   const sandbox = {
     module: { exports: {} }, __dirname: REPO_ROOT, console: { log() {} }, process: { env: { DATA_DIR: '/isolated' } },
+    structuredClone,
     require(id) {
+      if(id==='./server/storage/json-file')return {createJSONStore:()=>({read:()=>JSON.parse(fixture),write:value=>{fixture=JSON.stringify(value);},ensureBackup(){}})};
       if (id === 'fs') return {
         mkdirSync() {}, existsSync: () => true, readFileSync: () => fixture,
         writeFileSync: (_, value) => { fixture = value; },
@@ -124,7 +126,7 @@ async function main() {
     await waitFor(() => host.state?.phase === 'final_result', 'final results');
     return { host, token, code };
   };
-  const getSeason = async id => (await (await fetch(server.url + '/api/seasons')).json()).seasons.find(s => s.id === id);
+  const getSeason = async id => (await (await fetch(server.url + '/api/seasons',{headers:{'X-Quiz-Host-Key':KEY}})).json()).seasons.find(s => s.id === id);
   try {
     const admin = await connect();
     const { adminToken, seasons } = await ok(admin, 'seasonAdminInit', { hostKey: KEY });

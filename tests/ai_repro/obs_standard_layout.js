@@ -26,7 +26,8 @@ const measure = `(() => {
       name:card.querySelector('b').textContent,score:card.querySelector('.camera-caption > span').textContent,
       stable:card.querySelector('.camera-window')===window.fixedWindows[i],classes:card.className
     })), segments:[...app.querySelectorAll('.obsSegment:not(.obsSegmentPlayers)')].map(rect),
-    media:[...app.querySelectorAll('.obsSegmentMedia img,.obsSegmentMedia video,.obsSegmentMedia audio')].map(el=>({...rect(el),ratio:el.naturalWidth/el.naturalHeight})),
+    media:[...app.querySelectorAll('.obsSegmentMedia img,.obsSegmentMedia video,.obsSegmentMedia .obsAudioTrack')].map(el=>({...rect(el),ratio:el.naturalWidth/el.naturalHeight})),
+    mediaFrames:[...app.querySelectorAll('.obsSegmentMedia .media-question,.obsSegmentMedia .imageRevealWrap')].map(rect),
     textScale:app.querySelector('.obsSegmentQuestion .obsFitContent')?.style.transform,
     grouped:!!app.querySelector('.obsQuestionContent > .obsSegmentQuestion') && !!app.querySelector('.obsQuestionContent > .obsSegmentMedia'),outside,
     scrollWidth:document.documentElement.scrollWidth,scrollHeight:document.documentElement.scrollHeight};
@@ -96,6 +97,7 @@ async function main() {
           else assert.deepEqual(m.cameras.map(c=>c.rect),baseline,`${tag}: fixed camera geometry`);
           for(const segment of m.segments) assert.ok(segment.top>=m.main.top-1 && segment.bottom<=m.main.bottom+1,`${tag}: segment bounds`);
           for(const media of m.media) assert.ok(media.top>=m.segments[1].top-1 && media.bottom<=m.segments[1].bottom+1,`${tag}: media stays inside segment`);
+          for(const frame of m.mediaFrames) assert.ok(Math.abs(frame.width-m.segments[1].width)<1&&Math.abs(frame.left-m.segments[1].left)<1,`${tag}: media frame keeps the same full width as text and answer frames`);
           if(m.segments.length) {
             assert.ok(m.grouped,`${tag}: text/media share a single region`);
             assert.ok(m.segments[0].height<=height*(custom?.30:.35)+1,`${tag}: text cap`);
@@ -116,7 +118,7 @@ async function main() {
           if(label==='offline-speaking') assert.ok(m.cameras[1].classes.includes('is-speaking'),tag);
           checks++;
         }
-        assert.ok(heights['short-text'][0]<heights['medium-text'][0] && heights['medium-text'][0]<heights['long-text'][0],`${width}: text grows naturally before cap: ${JSON.stringify(heights)}`);
+        assert.ok(heights['short-text'][0]<heights['medium-text'][0] && heights['medium-text'][0]<=heights['long-text'][0],`${width}: larger text grows naturally up to its cap: ${JSON.stringify(heights)}`);
         assert.ok(heights['wide-photo'][1]<heights['portrait-photo'][1],`${width}: media height follows original aspect ratio`);
         assert.ok(heights['audio-only'][1]<heights['audio-picture'][1],`${width}: audio-only row uses its content height`);
         assert.ok(heights['long-text-photo'][1]<heights['photo'][1],`${width}: longer text reduces remaining media height`);

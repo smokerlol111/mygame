@@ -1,0 +1,1536 @@
+{
+  "durationMs": 180013,
+  "scope": "One real PLAYER and five headless OBS pages, four stub camera publishers; VDO DNS blocked, not actual WebRTC or physical OBS Studio",
+  "samples": [
+    {
+      "elapsedMs": 20,
+      "server": {
+        "cpu": {
+          "user": 937000,
+          "system": 468000
+        },
+        "rss": 69754880,
+        "heap": 14089840,
+        "websocketBytes": 1267244,
+        "httpBytes": 36055792,
+        "packets": 799,
+        "sockets": 16,
+        "rooms": 1,
+        "eventLoop": {
+          "meanMs": 15.444904522613065,
+          "p95Ms": 16.605183,
+          "maxMs": 27.557887
+        }
+      },
+      "metrics": [
+        {
+          "Documents": 12,
+          "Nodes": 3339,
+          "TaskDuration": 0.000057,
+          "JSHeapUsedSize": 1895016
+        },
+        {
+          "Documents": 16,
+          "Nodes": 5175,
+          "TaskDuration": 0.000026,
+          "JSHeapUsedSize": 2444636
+        },
+        {
+          "Documents": 12,
+          "Nodes": 3498,
+          "TaskDuration": 0.000036,
+          "JSHeapUsedSize": 2009552
+        },
+        {
+          "Documents": 12,
+          "Nodes": 3541,
+          "TaskDuration": 0.000026,
+          "JSHeapUsedSize": 1999440
+        },
+        {
+          "Documents": 16,
+          "Nodes": 3678,
+          "TaskDuration": 0.000025,
+          "JSHeapUsedSize": 1804608
+        }
+      ],
+      "live": [
+        {
+          "nodes": 76,
+          "frames": 4,
+          "same": true,
+          "listeners": 0
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 2
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 1
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 1
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 1
+        }
+      ]
+    },
+    {
+      "elapsedMs": 10665,
+      "server": {
+        "cpu": {
+          "user": 1093000,
+          "system": 515000
+        },
+        "rss": 70336512,
+        "heap": 13974792,
+        "websocketBytes": 1272489,
+        "httpBytes": 36055792,
+        "packets": 940,
+        "sockets": 16,
+        "rooms": 1,
+        "eventLoop": {
+          "meanMs": 15.573879566617864,
+          "p95Ms": 16.523263,
+          "maxMs": 17.301503
+        }
+      },
+      "metrics": [
+        {
+          "Documents": 2,
+          "Nodes": 318,
+          "TaskDuration": 0.026723,
+          "JSHeapUsedSize": 1289284
+        },
+        {
+          "Documents": 2,
+          "Nodes": 329,
+          "TaskDuration": 0.032224,
+          "JSHeapUsedSize": 1384732
+        },
+        {
+          "Documents": 2,
+          "Nodes": 328,
+          "TaskDuration": 0.029558,
+          "JSHeapUsedSize": 1321156
+        },
+        {
+          "Documents": 2,
+          "Nodes": 328,
+          "TaskDuration": 0.026923,
+          "JSHeapUsedSize": 1322360
+        },
+        {
+          "Documents": 2,
+          "Nodes": 350,
+          "TaskDuration": 0.077127,
+          "JSHeapUsedSize": 1403568
+        }
+      ],
+      "live": [
+        {
+          "nodes": 76,
+          "frames": 4,
+          "same": true,
+          "listeners": 0
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 2
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 1
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 1
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 1
+        }
+      ]
+    },
+    {
+      "elapsedMs": 21432,
+      "server": {
+        "cpu": {
+          "user": 1156000,
+          "system": 562000
+        },
+        "rss": 70610944,
+        "heap": 14125488,
+        "websocketBytes": 1486418,
+        "httpBytes": 36055792,
+        "packets": 1235,
+        "sockets": 16,
+        "rooms": 1,
+        "eventLoop": {
+          "meanMs": 15.536039213872833,
+          "p95Ms": 16.465919,
+          "maxMs": 21.544959
+        }
+      },
+      "metrics": [
+        {
+          "Documents": 2,
+          "Nodes": 809,
+          "TaskDuration": 0.082926,
+          "JSHeapUsedSize": 1565728
+        },
+        {
+          "Documents": 2,
+          "Nodes": 900,
+          "TaskDuration": 0.074239,
+          "JSHeapUsedSize": 1636184
+        },
+        {
+          "Documents": 2,
+          "Nodes": 899,
+          "TaskDuration": 0.081737,
+          "JSHeapUsedSize": 1604328
+        },
+        {
+          "Documents": 2,
+          "Nodes": 899,
+          "TaskDuration": 0.096313,
+          "JSHeapUsedSize": 1605436
+        },
+        {
+          "Documents": 2,
+          "Nodes": 964,
+          "TaskDuration": 0.163468,
+          "JSHeapUsedSize": 1724916
+        }
+      ],
+      "live": [
+        {
+          "nodes": 76,
+          "frames": 4,
+          "same": true,
+          "listeners": 0
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 2
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 1
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 1
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 1
+        }
+      ]
+    },
+    {
+      "elapsedMs": 32175,
+      "server": {
+        "cpu": {
+          "user": 1234000,
+          "system": 578000
+        },
+        "rss": 70410240,
+        "heap": 14485528,
+        "websocketBytes": 1489080,
+        "httpBytes": 36055792,
+        "packets": 1370,
+        "sockets": 16,
+        "rooms": 1,
+        "eventLoop": {
+          "meanMs": 15.57072701306241,
+          "p95Ms": 16.588799,
+          "maxMs": 17.743871
+        }
+      },
+      "metrics": [
+        {
+          "Documents": 2,
+          "Nodes": 820,
+          "TaskDuration": 0.08673,
+          "JSHeapUsedSize": 1569984
+        },
+        {
+          "Documents": 2,
+          "Nodes": 911,
+          "TaskDuration": 0.078278,
+          "JSHeapUsedSize": 1640404
+        },
+        {
+          "Documents": 2,
+          "Nodes": 910,
+          "TaskDuration": 0.08627,
+          "JSHeapUsedSize": 1608568
+        },
+        {
+          "Documents": 2,
+          "Nodes": 910,
+          "TaskDuration": 0.100722,
+          "JSHeapUsedSize": 1609676
+        },
+        {
+          "Documents": 2,
+          "Nodes": 1017,
+          "TaskDuration": 0.226314,
+          "JSHeapUsedSize": 1796708
+        }
+      ],
+      "live": [
+        {
+          "nodes": 76,
+          "frames": 4,
+          "same": true,
+          "listeners": 0
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 2
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 1
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 1
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 1
+        }
+      ]
+    },
+    {
+      "elapsedMs": 42936,
+      "server": {
+        "cpu": {
+          "user": 1375000,
+          "system": 593000
+        },
+        "rss": 70541312,
+        "heap": 14841608,
+        "websocketBytes": 1491830,
+        "httpBytes": 36055792,
+        "packets": 1505,
+        "sockets": 16,
+        "rooms": 1,
+        "eventLoop": {
+          "meanMs": 15.562556104347827,
+          "p95Ms": 16.531455,
+          "maxMs": 18.169855
+        }
+      },
+      "metrics": [
+        {
+          "Documents": 2,
+          "Nodes": 822,
+          "TaskDuration": 0.095209,
+          "JSHeapUsedSize": 1573288
+        },
+        {
+          "Documents": 2,
+          "Nodes": 922,
+          "TaskDuration": 0.088569,
+          "JSHeapUsedSize": 1644608
+        },
+        {
+          "Documents": 2,
+          "Nodes": 912,
+          "TaskDuration": 0.093174,
+          "JSHeapUsedSize": 1611856
+        },
+        {
+          "Documents": 2,
+          "Nodes": 921,
+          "TaskDuration": 0.111106,
+          "JSHeapUsedSize": 1613900
+        },
+        {
+          "Documents": 2,
+          "Nodes": 1071,
+          "TaskDuration": 0.302354,
+          "JSHeapUsedSize": 1869604
+        }
+      ],
+      "live": [
+        {
+          "nodes": 76,
+          "frames": 4,
+          "same": true,
+          "listeners": 0
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 2
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 1
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 1
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 1
+        }
+      ]
+    },
+    {
+      "elapsedMs": 53640,
+      "server": {
+        "cpu": {
+          "user": 1453000,
+          "system": 625000
+        },
+        "rss": 70623232,
+        "heap": 14281152,
+        "websocketBytes": 1494534,
+        "httpBytes": 36055792,
+        "packets": 1639,
+        "sockets": 16,
+        "rooms": 1,
+        "eventLoop": {
+          "meanMs": 15.595728979591836,
+          "p95Ms": 16.605183,
+          "maxMs": 20.709375
+        }
+      },
+      "metrics": [
+        {
+          "Documents": 2,
+          "Nodes": 822,
+          "TaskDuration": 0.101262,
+          "JSHeapUsedSize": 1576384
+        },
+        {
+          "Documents": 2,
+          "Nodes": 932,
+          "TaskDuration": 0.092707,
+          "JSHeapUsedSize": 1648708
+        },
+        {
+          "Documents": 2,
+          "Nodes": 912,
+          "TaskDuration": 0.09658,
+          "JSHeapUsedSize": 1614936
+        },
+        {
+          "Documents": 2,
+          "Nodes": 931,
+          "TaskDuration": 0.117045,
+          "JSHeapUsedSize": 1618020
+        },
+        {
+          "Documents": 2,
+          "Nodes": 1125,
+          "TaskDuration": 0.365416,
+          "JSHeapUsedSize": 1942676
+        }
+      ],
+      "live": [
+        {
+          "nodes": 76,
+          "frames": 4,
+          "same": true,
+          "listeners": 0
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 2
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 1
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 1
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 1
+        }
+      ]
+    },
+    {
+      "elapsedMs": 64339,
+      "server": {
+        "cpu": {
+          "user": 1531000,
+          "system": 656000
+        },
+        "rss": 70651904,
+        "heap": 14610168,
+        "websocketBytes": 1497561,
+        "httpBytes": 36055792,
+        "packets": 1776,
+        "sockets": 16,
+        "rooms": 1,
+        "eventLoop": {
+          "meanMs": 15.570890262390671,
+          "p95Ms": 16.506879,
+          "maxMs": 23.183359
+        }
+      },
+      "metrics": [
+        {
+          "Documents": 2,
+          "Nodes": 822,
+          "TaskDuration": 0.106341,
+          "JSHeapUsedSize": 1580548
+        },
+        {
+          "Documents": 2,
+          "Nodes": 938,
+          "TaskDuration": 0.096377,
+          "JSHeapUsedSize": 1653460
+        },
+        {
+          "Documents": 2,
+          "Nodes": 912,
+          "TaskDuration": 0.099065,
+          "JSHeapUsedSize": 1619084
+        },
+        {
+          "Documents": 2,
+          "Nodes": 942,
+          "TaskDuration": 0.120503,
+          "JSHeapUsedSize": 1622244
+        },
+        {
+          "Documents": 2,
+          "Nodes": 1178,
+          "TaskDuration": 0.430402,
+          "JSHeapUsedSize": 2014452
+        }
+      ],
+      "live": [
+        {
+          "nodes": 76,
+          "frames": 4,
+          "same": true,
+          "listeners": 0
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 2
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 1
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 1
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 1
+        }
+      ]
+    },
+    {
+      "elapsedMs": 75037,
+      "server": {
+        "cpu": {
+          "user": 1562000,
+          "system": 671000
+        },
+        "rss": 70864896,
+        "heap": 14858280,
+        "websocketBytes": 1500308,
+        "httpBytes": 36055792,
+        "packets": 1911,
+        "sockets": 16,
+        "rooms": 1,
+        "eventLoop": {
+          "meanMs": 15.549137420669577,
+          "p95Ms": 16.515071,
+          "maxMs": 17.088511
+        }
+      },
+      "metrics": [
+        {
+          "Documents": 2,
+          "Nodes": 312,
+          "TaskDuration": 0.120108,
+          "JSHeapUsedSize": 1291176
+        },
+        {
+          "Documents": 2,
+          "Nodes": 939,
+          "TaskDuration": 0.099406,
+          "JSHeapUsedSize": 1656624
+        },
+        {
+          "Documents": 2,
+          "Nodes": 913,
+          "TaskDuration": 0.102458,
+          "JSHeapUsedSize": 1622268
+        },
+        {
+          "Documents": 2,
+          "Nodes": 953,
+          "TaskDuration": 0.125313,
+          "JSHeapUsedSize": 1627544
+        },
+        {
+          "Documents": 2,
+          "Nodes": 1232,
+          "TaskDuration": 0.491087,
+          "JSHeapUsedSize": 2090868
+        }
+      ],
+      "live": [
+        {
+          "nodes": 76,
+          "frames": 4,
+          "same": true,
+          "listeners": 0
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 2
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 1
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 1
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 1
+        }
+      ]
+    },
+    {
+      "elapsedMs": 85872,
+      "server": {
+        "cpu": {
+          "user": 1625000,
+          "system": 671000
+        },
+        "rss": 70963200,
+        "heap": 15092664,
+        "websocketBytes": 1503055,
+        "httpBytes": 36055792,
+        "packets": 2046,
+        "sockets": 16,
+        "rooms": 1,
+        "eventLoop": {
+          "meanMs": 15.470996326180257,
+          "p95Ms": 16.547839,
+          "maxMs": 27.197439
+        }
+      },
+      "metrics": [
+        {
+          "Documents": 2,
+          "Nodes": 312,
+          "TaskDuration": 0.122981,
+          "JSHeapUsedSize": 1298976
+        },
+        {
+          "Documents": 2,
+          "Nodes": 939,
+          "TaskDuration": 0.101938,
+          "JSHeapUsedSize": 1659692
+        },
+        {
+          "Documents": 2,
+          "Nodes": 913,
+          "TaskDuration": 0.11065,
+          "JSHeapUsedSize": 1625348
+        },
+        {
+          "Documents": 2,
+          "Nodes": 964,
+          "TaskDuration": 0.142676,
+          "JSHeapUsedSize": 1631768
+        },
+        {
+          "Documents": 2,
+          "Nodes": 1286,
+          "TaskDuration": 0.567922,
+          "JSHeapUsedSize": 2176784
+        }
+      ],
+      "live": [
+        {
+          "nodes": 76,
+          "frames": 4,
+          "same": true,
+          "listeners": 0
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 2
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 1
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 1
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 1
+        }
+      ]
+    },
+    {
+      "elapsedMs": 96598,
+      "server": {
+        "cpu": {
+          "user": 1703000,
+          "system": 671000
+        },
+        "rss": 71446528,
+        "heap": 14444776,
+        "websocketBytes": 1505786,
+        "httpBytes": 36055792,
+        "packets": 2180,
+        "sockets": 16,
+        "rooms": 1,
+        "eventLoop": {
+          "meanMs": 15.552042357039188,
+          "p95Ms": 16.564223,
+          "maxMs": 18.776063
+        }
+      },
+      "metrics": [
+        {
+          "Documents": 2,
+          "Nodes": 312,
+          "TaskDuration": 0.126083,
+          "JSHeapUsedSize": 1302144
+        },
+        {
+          "Documents": 2,
+          "Nodes": 939,
+          "TaskDuration": 0.105251,
+          "JSHeapUsedSize": 1662752
+        },
+        {
+          "Documents": 2,
+          "Nodes": 913,
+          "TaskDuration": 0.113206,
+          "JSHeapUsedSize": 1628568
+        },
+        {
+          "Documents": 2,
+          "Nodes": 974,
+          "TaskDuration": 0.150527,
+          "JSHeapUsedSize": 1635960
+        },
+        {
+          "Documents": 2,
+          "Nodes": 1340,
+          "TaskDuration": 0.64294,
+          "JSHeapUsedSize": 1449260
+        }
+      ],
+      "live": [
+        {
+          "nodes": 76,
+          "frames": 4,
+          "same": true,
+          "listeners": 0
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 2
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 1
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 1
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 1
+        }
+      ]
+    },
+    {
+      "elapsedMs": 107336,
+      "server": {
+        "cpu": {
+          "user": 1796000,
+          "system": 718000
+        },
+        "rss": 71434240,
+        "heap": 14875264,
+        "websocketBytes": 1508704,
+        "httpBytes": 36055792,
+        "packets": 2325,
+        "sockets": 16,
+        "rooms": 1,
+        "eventLoop": {
+          "meanMs": 15.55339056231884,
+          "p95Ms": 16.539647,
+          "maxMs": 21.069823
+        }
+      },
+      "metrics": [
+        {
+          "Documents": 2,
+          "Nodes": 312,
+          "TaskDuration": 0.129392,
+          "JSHeapUsedSize": 1305408
+        },
+        {
+          "Documents": 2,
+          "Nodes": 323,
+          "TaskDuration": 0.116413,
+          "JSHeapUsedSize": 1342572
+        },
+        {
+          "Documents": 2,
+          "Nodes": 913,
+          "TaskDuration": 0.116402,
+          "JSHeapUsedSize": 1631800
+        },
+        {
+          "Documents": 2,
+          "Nodes": 985,
+          "TaskDuration": 0.154934,
+          "JSHeapUsedSize": 1640336
+        },
+        {
+          "Documents": 2,
+          "Nodes": 1393,
+          "TaskDuration": 0.709338,
+          "JSHeapUsedSize": 1521768
+        }
+      ],
+      "live": [
+        {
+          "nodes": 76,
+          "frames": 4,
+          "same": true,
+          "listeners": 0
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 2
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 1
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 1
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 1
+        }
+      ]
+    },
+    {
+      "elapsedMs": 118152,
+      "server": {
+        "cpu": {
+          "user": 1843000,
+          "system": 718000
+        },
+        "rss": 71434240,
+        "heap": 14850904,
+        "websocketBytes": 1511930,
+        "httpBytes": 36055792,
+        "packets": 2489,
+        "sockets": 16,
+        "rooms": 1,
+        "eventLoop": {
+          "meanMs": 15.53935765179856,
+          "p95Ms": 16.580607,
+          "maxMs": 23.773183
+        }
+      },
+      "metrics": [
+        {
+          "Documents": 2,
+          "Nodes": 312,
+          "TaskDuration": 0.14065,
+          "JSHeapUsedSize": 1308484
+        },
+        {
+          "Documents": 2,
+          "Nodes": 323,
+          "TaskDuration": 0.119693,
+          "JSHeapUsedSize": 1349912
+        },
+        {
+          "Documents": 2,
+          "Nodes": 913,
+          "TaskDuration": 0.118774,
+          "JSHeapUsedSize": 1634860
+        },
+        {
+          "Documents": 2,
+          "Nodes": 996,
+          "TaskDuration": 0.158577,
+          "JSHeapUsedSize": 1644540
+        },
+        {
+          "Documents": 2,
+          "Nodes": 1447,
+          "TaskDuration": 0.788143,
+          "JSHeapUsedSize": 1593288
+        }
+      ],
+      "live": [
+        {
+          "nodes": 76,
+          "frames": 4,
+          "same": true,
+          "listeners": 0
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 2
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 1
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 1
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 1
+        }
+      ]
+    },
+    {
+      "elapsedMs": 128885,
+      "server": {
+        "cpu": {
+          "user": 1906000,
+          "system": 765000
+        },
+        "rss": 71434240,
+        "heap": 14953184,
+        "websocketBytes": 1515454,
+        "httpBytes": 36055792,
+        "packets": 2655,
+        "sockets": 16,
+        "rooms": 1,
+        "eventLoop": {
+          "meanMs": 15.575730604651163,
+          "p95Ms": 16.621567,
+          "maxMs": 19.496959
+        }
+      },
+      "metrics": [
+        {
+          "Documents": 2,
+          "Nodes": 312,
+          "TaskDuration": 0.143715,
+          "JSHeapUsedSize": 1311560
+        },
+        {
+          "Documents": 2,
+          "Nodes": 323,
+          "TaskDuration": 0.123959,
+          "JSHeapUsedSize": 1352972
+        },
+        {
+          "Documents": 2,
+          "Nodes": 323,
+          "TaskDuration": 0.128741,
+          "JSHeapUsedSize": 1319348
+        },
+        {
+          "Documents": 2,
+          "Nodes": 1007,
+          "TaskDuration": 0.162188,
+          "JSHeapUsedSize": 1648744
+        },
+        {
+          "Documents": 2,
+          "Nodes": 1501,
+          "TaskDuration": 0.862836,
+          "JSHeapUsedSize": 1665200
+        }
+      ],
+      "live": [
+        {
+          "nodes": 76,
+          "frames": 4,
+          "same": true,
+          "listeners": 0
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 2
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 1
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 1
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 1
+        }
+      ]
+    },
+    {
+      "elapsedMs": 139565,
+      "server": {
+        "cpu": {
+          "user": 1984000,
+          "system": 812000
+        },
+        "rss": 71434240,
+        "heap": 14894760,
+        "websocketBytes": 1518710,
+        "httpBytes": 36055792,
+        "packets": 2819,
+        "sockets": 16,
+        "rooms": 1,
+        "eventLoop": {
+          "meanMs": 15.5492041516035,
+          "p95Ms": 16.556031,
+          "maxMs": 17.530879
+        }
+      },
+      "metrics": [
+        {
+          "Documents": 2,
+          "Nodes": 313,
+          "TaskDuration": 0.146381,
+          "JSHeapUsedSize": 1315808
+        },
+        {
+          "Documents": 2,
+          "Nodes": 324,
+          "TaskDuration": 0.128435,
+          "JSHeapUsedSize": 1357204
+        },
+        {
+          "Documents": 2,
+          "Nodes": 324,
+          "TaskDuration": 0.131222,
+          "JSHeapUsedSize": 1327860
+        },
+        {
+          "Documents": 2,
+          "Nodes": 1017,
+          "TaskDuration": 0.165595,
+          "JSHeapUsedSize": 1652844
+        },
+        {
+          "Documents": 2,
+          "Nodes": 339,
+          "TaskDuration": 0.935277,
+          "JSHeapUsedSize": 1422744
+        }
+      ],
+      "live": [
+        {
+          "nodes": 76,
+          "frames": 4,
+          "same": true,
+          "listeners": 0
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 2
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 1
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 1
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 1
+        }
+      ]
+    },
+    {
+      "elapsedMs": 150928,
+      "server": {
+        "cpu": {
+          "user": 2109000,
+          "system": 859000
+        },
+        "rss": 71524352,
+        "heap": 14922176,
+        "websocketBytes": 1521926,
+        "httpBytes": 36055792,
+        "packets": 2983,
+        "sockets": 16,
+        "rooms": 1,
+        "eventLoop": {
+          "meanMs": 15.684807701244813,
+          "p95Ms": 16.941055,
+          "maxMs": 27.983871
+        }
+      },
+      "metrics": [
+        {
+          "Documents": 2,
+          "Nodes": 313,
+          "TaskDuration": 0.156789,
+          "JSHeapUsedSize": 1318884
+        },
+        {
+          "Documents": 2,
+          "Nodes": 324,
+          "TaskDuration": 0.131543,
+          "JSHeapUsedSize": 1360264
+        },
+        {
+          "Documents": 2,
+          "Nodes": 324,
+          "TaskDuration": 0.135964,
+          "JSHeapUsedSize": 1330920
+        },
+        {
+          "Documents": 2,
+          "Nodes": 1029,
+          "TaskDuration": 0.170227,
+          "JSHeapUsedSize": 1658220
+        },
+        {
+          "Documents": 2,
+          "Nodes": 396,
+          "TaskDuration": 1.018338,
+          "JSHeapUsedSize": 1500704
+        }
+      ],
+      "live": [
+        {
+          "nodes": 76,
+          "frames": 4,
+          "same": true,
+          "listeners": 0
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 2
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 1
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 1
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 1
+        }
+      ]
+    },
+    {
+      "elapsedMs": 162143,
+      "server": {
+        "cpu": {
+          "user": 2140000,
+          "system": 859000
+        },
+        "rss": 71966720,
+        "heap": 14847024,
+        "websocketBytes": 1525097,
+        "httpBytes": 36055792,
+        "packets": 3142,
+        "sockets": 16,
+        "rooms": 1,
+        "eventLoop": {
+          "meanMs": 15.523346437673132,
+          "p95Ms": 16.744447,
+          "maxMs": 24.264703
+        }
+      },
+      "metrics": [
+        {
+          "Documents": 2,
+          "Nodes": 313,
+          "TaskDuration": 0.168932,
+          "JSHeapUsedSize": 1321960
+        },
+        {
+          "Documents": 2,
+          "Nodes": 324,
+          "TaskDuration": 0.136889,
+          "JSHeapUsedSize": 1363324
+        },
+        {
+          "Documents": 2,
+          "Nodes": 324,
+          "TaskDuration": 0.139567,
+          "JSHeapUsedSize": 1333980
+        },
+        {
+          "Documents": 2,
+          "Nodes": 1040,
+          "TaskDuration": 0.206868,
+          "JSHeapUsedSize": 1662424
+        },
+        {
+          "Documents": 2,
+          "Nodes": 452,
+          "TaskDuration": 1.114635,
+          "JSHeapUsedSize": 1575044
+        }
+      ],
+      "live": [
+        {
+          "nodes": 76,
+          "frames": 4,
+          "same": true,
+          "listeners": 0
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 2
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 1
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 1
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 1
+        }
+      ]
+    },
+    {
+      "elapsedMs": 172927,
+      "server": {
+        "cpu": {
+          "user": 2265000,
+          "system": 859000
+        },
+        "rss": 71909376,
+        "heap": 14888688,
+        "websocketBytes": 1528323,
+        "httpBytes": 36055792,
+        "packets": 3306,
+        "sockets": 16,
+        "rooms": 1,
+        "eventLoop": {
+          "meanMs": 15.518032414985592,
+          "p95Ms": 16.564223,
+          "maxMs": 17.465343
+        }
+      },
+      "metrics": [
+        {
+          "Documents": 2,
+          "Nodes": 313,
+          "TaskDuration": 0.173638,
+          "JSHeapUsedSize": 1325036
+        },
+        {
+          "Documents": 2,
+          "Nodes": 324,
+          "TaskDuration": 0.139324,
+          "JSHeapUsedSize": 1366384
+        },
+        {
+          "Documents": 2,
+          "Nodes": 324,
+          "TaskDuration": 0.141379,
+          "JSHeapUsedSize": 1337040
+        },
+        {
+          "Documents": 2,
+          "Nodes": 326,
+          "TaskDuration": 0.224594,
+          "JSHeapUsedSize": 1318920
+        },
+        {
+          "Documents": 2,
+          "Nodes": 506,
+          "TaskDuration": 1.190761,
+          "JSHeapUsedSize": 1646568
+        }
+      ],
+      "live": [
+        {
+          "nodes": 76,
+          "frames": 4,
+          "same": true,
+          "listeners": 0
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 2
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 1
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 1
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 1
+        }
+      ]
+    },
+    {
+      "elapsedMs": 180012,
+      "server": {
+        "cpu": {
+          "user": 2296000,
+          "system": 890000
+        },
+        "rss": 71954432,
+        "heap": 14994024,
+        "websocketBytes": 1530557,
+        "httpBytes": 36055792,
+        "packets": 3410,
+        "sockets": 16,
+        "rooms": 1,
+        "eventLoop": {
+          "meanMs": 15.537559349450548,
+          "p95Ms": 16.670719,
+          "maxMs": 22.167551
+        }
+      },
+      "metrics": [
+        {
+          "Documents": 2,
+          "Nodes": 313,
+          "TaskDuration": 0.176512,
+          "JSHeapUsedSize": 1328112
+        },
+        {
+          "Documents": 2,
+          "Nodes": 324,
+          "TaskDuration": 0.141721,
+          "JSHeapUsedSize": 1369444
+        },
+        {
+          "Documents": 2,
+          "Nodes": 324,
+          "TaskDuration": 0.143646,
+          "JSHeapUsedSize": 1340100
+        },
+        {
+          "Documents": 2,
+          "Nodes": 333,
+          "TaskDuration": 0.227502,
+          "JSHeapUsedSize": 1327296
+        },
+        {
+          "Documents": 2,
+          "Nodes": 542,
+          "TaskDuration": 1.235499,
+          "JSHeapUsedSize": 1694568
+        }
+      ],
+      "live": [
+        {
+          "nodes": 76,
+          "frames": 4,
+          "same": true,
+          "listeners": 0
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 2
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 1
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 1
+        },
+        {
+          "nodes": 84,
+          "frames": 4,
+          "same": true,
+          "listeners": 1
+        }
+      ]
+    }
+  ]
+}

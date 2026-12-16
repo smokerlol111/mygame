@@ -1,0 +1,24 @@
+{
+  "sourceCommit": "a8420e67846c14fd42573f062ab70041e47ed8e3",
+  "scope": "Isolated Socket.IO game traversal with four players; temporary data, no Discord/database or real phones/OBS.",
+  "uiFilesUnchanged": 34,
+  "gameId": "sami-naprosylysia",
+  "passed": true,
+  "checked": 50,
+  "firstTurn": true,
+  "audienceQuestions": 6,
+  "assets": 23,
+  "formats": [
+    "text",
+    "emoji",
+    "imageReveal",
+    "audio",
+    "cat",
+    "video",
+    "va_bank",
+    "numericClosest",
+    "triplet",
+    "duel"
+  ],
+  "fallbacks": []
+}

@@ -1,0 +1,157 @@
+{
+  "clientDate": "2026-12-14",
+  "timezone": "Europe/Kiev",
+  "startedAt": "2026-12-14T18:25:18.569Z",
+  "head": "458fe9fc2ed7e546c6ed23c2c5f0722d58c44398",
+  "workingTree": " M .gitignore\n M CHANGELOG.md\n M README.md\n M docs/OBS_LAYOUT.md\n M docs/PLAYER_LAYOUT.md\n M output/player-layout/player-1920.png\n M output/player-layout/player-390.png\n M output/player-layout/player-answering-other-1920.png\n M output/player-layout/player-answering-other-390.png\n M output/player-layout/player-answering-self-1920.png\n M output/player-layout/player-answering-self-390.png\n M output/player-layout/player-board-1920.png\n M output/player-layout/player-board-390.png\n M output/player-layout/player-board-waiting-1920.png\n M output/player-layout/player-board-waiting-390.png\n M output/player-layout/player-false-start-1920.png\n M output/player-layout/player-false-start-390.png\n M output/player-layout/player-paragraph-1366.png\n M output/player-layout/player-reactions-1920.png\n M output/player-layout/player-reactions-390.png\n M output/player-layout/player-text-only-1920.png\n M output/player-layout/player-text-only-390.png\n M public/common.js\n M public/host.html\n M public/play.html\n M public/player-layout.css\n M public/player-layout.js\n M public/screen.html\n M public/themes/theme.js\n M scripts/archive-completed-games.js\n M server/app.js\n M server/modes/board/first-turn.js\n M server/modes/board/state.js\n M server/rooms/handlers.js\n M server/rooms/store.js\n M server/routes.js\n M server/seasons/handlers.js\n M server/transport/publish-state.js\n M storage.js\n M tests/ai_repro/README.md\n M tests/ai_repro/archived_games_regression.js\n M tests/ai_repro/board_random_regression.js\n M tests/ai_repro/board_random_ui.js\n M tests/ai_repro/classic_random_pool_regression.js\n M tests/ai_repro/full_local_suite.js\n M tests/ai_repro/game_safety_regression.js\n M tests/ai_repro/halloween_theme.js\n M tests/ai_repro/lib/edge.js\n M tests/ai_repro/lib/player-theme-layout.js\n M tests/ai_repro/media_live_regression.js\n M tests/ai_repro/numeric_turn_regression.js\n M tests/ai_repro/player_layout.js\n M tests/ai_repro/season_grand_final.js\n M tests/ai_repro/season_wild_card.js\n M tests/ai_repro/server_modules_regression.js\n M tests/ai_repro/server_registration_regression.js\n?? archive/audits/full-local-2026-12-14/\n?? docs/CHANGE_AUDIT_2026-12-14.md\n?? docs/PLAYER_OBS.md\n?? docs/VDO_NINJA.md\n?? output/change-audit/\n?? output/player-obs/\n?? output/vdo-ninja/\n?? public/camera-publish.css\n?? public/camera-publish.html\n?? public/camera-publish.js\n?? public/cameras.css\n?? public/cameras.js\n?? public/player-obs.css\n?? public/player-obs.js\n?? scripts/start-vdo-ninja-dev.js\n?? server/cameras/\n?? server/modes/board/final-visibility.js\n?? server/player-obs/\n?? server/storage/\n?? tests/ai_repro/change_audit_regression.js\n?? tests/ai_repro/change_audit_stress.js\n?? tests/ai_repro/final_score_reveal_browser.js\n?? tests/ai_repro/final_state_privacy_regression.js\n?? tests/ai_repro/lib/player-obs-fixture.js\n?? tests/ai_repro/player_obs_browser.js\n?? tests/ai_repro/player_obs_load.js\n?? tests/ai_repro/player_obs_regression.js\n?? tests/ai_repro/storage_durability_regression.js\n?? tests/ai_repro/vdo_cameras_browser.js\n?? tests/ai_repro/vdo_cameras_regression.js\n?? tests/ai_repro/vdo_player_capture.js\n",
+  "node": "v24.19.0",
+  "scope": "Isolated local servers, throwaway JSON storage, jsdom and headless Edge; no live server/Funnel, production database, real Discord, phones or OBS compositor.",
+  "excluded": [
+    "tailscale_media_preflight.js (uses the existing server/Funnel)",
+    "host_review_risks.js without --fixed (expects repaired defects)",
+    "PostgreSQL integration (no isolated PostgreSQL configured)"
+  ],
+  "results": [
+    {
+      "id": "game_safety_regression",
+      "command": [
+        "node",
+        "tests/ai_repro/game_safety_regression.js"
+      ],
+      "lane": "core",
+      "diagnostic": false,
+      "startedAt": "2026-12-14T18:25:18.615Z",
+      "durationMs": 1024,
+      "exitCode": 0,
+      "timedOut": false,
+      "launchError": null,
+      "status": "PASS",
+      "log": "game_safety_regression.log",
+      "artifacts": "game_safety_regression",
+      "tail": [
+        "PASS: numeric/audience/first-turn/final pause preserves time; numeric, first-turn and final keep 2-second answer windows; closed audience timers are ignored",
+        "PASS: concurrent Grand Final saves and season creation",
+        "PASS: stale/double final/start buttons, missing-bet recovery, PLAYER reconnect, no repeated scoring, test results cannot enter the season, server health"
+      ]
+    },
+    {
+      "id": "season_grand_final",
+      "command": [
+        "node",
+        "tests/ai_repro/season_grand_final.js"
+      ],
+      "lane": "core",
+      "diagnostic": false,
+      "startedAt": "2026-12-14T18:25:18.622Z",
+      "durationMs": 3024,
+      "exitCode": 0,
+      "timedOut": false,
+      "launchError": null,
+      "status": "PASS",
+      "log": "season_grand_final.log",
+      "artifacts": "season_grand_final",
+      "tail": [
+        "PASS: legacy history, existing Season 2, arbitrary future season name, persistence, archive and tie validation",
+        "PASS: three qualifiers, zero starting scores, automatic Grand Final, tie resolution, no double points, canonical champion on HOST/public/OBS, duplicate/extra game guards, correction/deletion"
+      ]
+    },
+    {
+      "id": "storage-durability",
+      "command": [
+        "node",
+        "--test",
+        "tests/ai_repro/storage_durability_regression.js"
+      ],
+      "lane": "core",
+      "diagnostic": false,
+      "startedAt": "2026-12-14T18:25:21.647Z",
+      "durationMs": 255,
+      "exitCode": 0,
+      "timedOut": false,
+      "launchError": null,
+      "status": "PASS",
+      "log": "storage-durability.log",
+      "artifacts": "storage-durability",
+      "tail": [
+        "✔ public season projection excludes pending games and derived leaderboard/champion values (11.158ms)",
+        "ℹ tests 8",
+        "ℹ suites 0",
+        "ℹ pass 8",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 187.9979"
+      ]
+    },
+    {
+      "id": "season_wild_card",
+      "command": [
+        "node",
+        "tests/ai_repro/season_wild_card.js"
+      ],
+      "lane": "core",
+      "diagnostic": false,
+      "startedAt": "2026-12-14T18:25:19.640Z",
+      "durationMs": 2639,
+      "exitCode": 0,
+      "timedOut": false,
+      "launchError": null,
+      "status": "PASS",
+      "log": "season_wild_card.log",
+      "artifacts": "season_wild_card",
+      "tail": [
+        "PASS: audience-only default before/after game 3, points mode rejected, manual winner, HOST token renewal after reconnect, authorization, validation, persistence, unchanged results/leaderboard/room, real HOST/public UI, invalidation and final/archive lock"
+      ]
+    },
+    {
+      "id": "final_state_privacy_regression",
+      "command": [
+        "node",
+        "tests/ai_repro/final_state_privacy_regression.js"
+      ],
+      "lane": "core",
+      "diagnostic": false,
+      "startedAt": "2026-12-14T18:25:21.902Z",
+      "durationMs": 1008,
+      "exitCode": 0,
+      "timedOut": false,
+      "launchError": null,
+      "status": "PASS",
+      "log": "final_state_privacy_regression.log",
+      "artifacts": "final_state_privacy_regression",
+      "tail": [
+        "PASS: unannounced score/rank/answers absent from PLAYER, OBS and audience payloads, late joins/reconnect/paused state; full HOST state; season placeholders and private/public history; restart and in-flight save protection."
+      ]
+    },
+    {
+      "id": "static-preflight",
+      "command": [
+        "node",
+        "tests/ai_repro/full_local_suite.js",
+        "--static"
+      ],
+      "lane": "core",
+      "diagnostic": false,
+      "startedAt": "2026-12-14T18:25:18.605Z",
+      "durationMs": 7427,
+      "exitCode": 0,
+      "timedOut": false,
+      "launchError": null,
+      "status": "PASS",
+      "log": "static-preflight.log",
+      "artifacts": "static-preflight",
+      "tail": [
+        "PASS: syntax of 125 JavaScript files and 6 inline scripts; 12 game JSON files parse; git diff --check"
+      ]
+    }
+  ],
+  "protectedFilesChanged": [],
+  "completedAt": "2026-12-14T18:25:26.097Z",
+  "summary": {
+    "acceptancePassed": 6,
+    "acceptanceFailed": 0,
+    "diagnosticsWithFindings": 0,
+    "protectedFilesUnchanged": true
+  }
+}

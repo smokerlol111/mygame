@@ -53,7 +53,8 @@ async function main() {
     assert.equal(generated.ok,true);assert.equal(generated.pool.questions.length,47);
     assert.equal(new Set(generated.pool.questions.map(q=>q.id)).size,47);
     assert.equal((await(await fetch(server.url+'/health')).json()).rooms,0,'preparation creates no room');
-    assert.deepEqual(await(await fetch(server.url+'/games')).json(),[],'completed games remain hidden');
+    const activeIds=JSON.parse(fs.readFileSync(path.join(REPO_ROOT,'games/index.json'),'utf8')).filter(g=>g.enabled!==false).map(g=>g.id);
+    assert.deepEqual((await(await fetch(server.url+'/games')).json()).map(g=>g.id),activeIds,'random preparation does not change the catalog or unhide archived games');
     const room=await call(host,'classicCreateRoom',{hostKey:'random-test',pool:generated.pool});
     assert.equal(room.ok,true);assert.deepEqual(room.hostState.pool,generated.pool);
     const publicRoom=await call(spy,'classicJoinScreen',{code:room.code});

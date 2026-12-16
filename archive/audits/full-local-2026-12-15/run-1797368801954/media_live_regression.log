@@ -1,0 +1,20 @@
+PASS halloween-special-2026 0:0:4 video: native decode, controls, 50 service updates, reconnect, answer and board
+PASS halloween-special-2026 0:2:0 audio: native decode, controls, 50 service updates, reconnect, answer and board
+PASS halloween-special-2026 0:2:1 audio: native decode, controls, 50 service updates, reconnect, answer and board
+PASS halloween-special-2026 0:2:4 audio: native decode, controls, 50 service updates, reconnect, answer and board
+PASS halloween-special-2026 0:4:4 audio: native decode, controls, 50 service updates, reconnect, answer and board
+PASS halloween-special-2026 1:1:3 video: native decode, controls, 50 service updates, reconnect, answer and board
+PASS halloween-special-2026 1:1:4 audio: native decode, controls, 50 service updates, reconnect, answer and board
+PASS halloween-special-2026 1:2:0 audio: native decode, controls, 50 service updates, reconnect, answer and board
+PASS halloween-special-2026 1:3:2 audio: native decode, controls, 50 service updates, reconnect, answer and board
+PASS halloween-special-2026 1:4:1 audio: native decode, controls, 50 service updates, reconnect, answer and board
+PASS halloween-special-2026 1:4:3 audio: native decode, controls, 50 service updates, reconnect, answer and board
+AssertionError [ERR_ASSERTION]: new audio fragment starts paused from zero
+    at main (C:\Users\user\smokerlol-local\tests\ai_repro\media_live_regression.js:77:71) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

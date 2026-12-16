@@ -41,6 +41,8 @@ async function main(){
      if(process.argv.includes('--only-combined')&&!(q.type==='audio'&&q.image))continue;
      await command('chooseTile',{ci,qi});
      for(const page of [host,player,obs])await until(page,`state.current?.media === ${JSON.stringify(q.media)} && ["question","buzz"].includes(state.phase)`,'media question reaches all screens');
+     for(const page of [host,player,obs])assert.equal(await page.evaluate('state.phase'),q.type==='audioReveal'?'buzz':'question','only Audio Reveal opens BUZZ automatically');
+     assert.equal(await host.evaluate('!!document.getElementById("openBuzz")'),q.type!=='audioReveal','HOST has the manual BUZZ control for ordinary audio/video');
      if(q.image)for(const page of [host,obs])assert.ok(await page.evaluate(`(async()=>{const img=[...document.images].find(el=>el.getAttribute('src')===${JSON.stringify(q.image)});if(!img)throw new Error('Missing audio clue image');await img.decode();return img.naturalWidth>0;})()`),'audio clue image decodes');
      const framesBeforeOld=host.sentFrames.length;
      await host.evaluate(`if(window.previousMedia){previousMedia.dispatchEvent(new Event('play'));previousMedia.dispatchEvent(new Event('pause'));previousMedia.dispatchEvent(new Event('seeked'));}true`);
@@ -49,8 +51,8 @@ async function main(){
      const tag=q.type==='video'?'video':'audio',playerSelector=q.type==='video'?'#playerVideo':'#playerAudio';
      for(const [page,sel]of [[host,selector],[player,playerSelector],[obs,selector]]){
       const hostOnlyAudio=page===player&&q.type!=='video';
-      const decoded=await native(page,`(async()=>{const e=document.querySelector(${JSON.stringify(sel)});e.muted=false;e.volume=0;await new Promise((r,j)=>{if(e.readyState>=2)return r();const t=setTimeout(()=>j(new Error('media load '+e.getAttribute('src'))),7000);e.addEventListener('loadeddata',()=>{clearTimeout(t);r();},{once:true});e.addEventListener('error',()=>j(new Error('media decode')),{once:true});});if(!${hostOnlyAudio}){await e.play();await new Promise(r=>setTimeout(r,80));e.pause();}return {duration:e.duration,time:e.currentTime};})()`);
-      assert.ok(decoded.duration>0&&(hostOnlyAudio||decoded.time>0),'native '+tag+' decode/playback');
+      const decoded=await native(page,`(async()=>{const e=document.querySelector(${JSON.stringify(sel)});e.muted=false;e.volume=0;await new Promise((r,j)=>{if(e.readyState>=2)return r();const t=setTimeout(()=>j(new Error('media load '+e.getAttribute('src'))),7000);e.addEventListener('loadeddata',()=>{clearTimeout(t);r();},{once:true});e.addEventListener('error',()=>j(new Error('media decode')),{once:true});});if(!${hostOnlyAudio}){await e.play();await new Promise(r=>setTimeout(r,80));e.pause();}return {duration:e.duration,time:e.currentTime,paused:e.paused,readyState:e.readyState,error:e.error?.code,src:e.currentSrc};})()`);
+      assert.ok(decoded.duration>0&&(hostOnlyAudio||decoded.time>0),'native '+tag+' decode/playback: '+JSON.stringify(decoded));
      }
      await native(host,`(async()=>{const e=document.querySelector(${JSON.stringify(selector)});e.currentTime=0.15;await new Promise(r=>e.addEventListener('seeked',r,{once:true}));await e.play();return true;})()`);
      await until(obs,`!document.querySelector(${JSON.stringify(selector)}).paused`,'HOST native play reaches OBS');
@@ -72,7 +74,7 @@ async function main(){
        if(stage){
         if(stage===1)await native(host,"(async()=>{const e=document.querySelector('audio.quizAudio');e.currentTime=0.2;await new Promise(r=>e.addEventListener('seeked',r,{once:true}));await e.play();return true;})()");
         await command('revealAudioStep');for(const page of [host,player,obs])await until(page,`state.current.revealStage === ${stage}`,'next audio fragment');
-        for(const page of [host,obs]){const v=await read(page);assert.ok(v.paused&&v.time<0.15,'new audio fragment starts paused from zero');}
+        for(const page of [host,obs]){const v=await read(page);assert.ok(v.paused&&v.time<0.15,'new audio fragment starts paused from zero: '+JSON.stringify({game:game.id,stage,role:page===host?'HOST':'OBS',...v}));}
         assert.ok(await player.evaluate("document.querySelector('#playerAudio').paused && document.querySelector('#playerAudio').currentTime<0.15"),'PLAYER fragment resets paused too');
        }
        const last=stage===q.revealValues.length-1;
@@ -87,6 +89,12 @@ async function main(){
      if(q.type==='video'){
       const stop=await native(host,`(async()=>{const e=document.querySelector('video.quizVideo');e.muted=true;e.currentTime=${q.pauseAt}-0.25;await new Promise(r=>e.addEventListener('seeked',r,{once:true}));await e.play();await new Promise(r=>setTimeout(r,800));return {paused:e.paused,time:e.currentTime};})()`);
       assert.ok(stop.paused&&Math.abs(stop.time-q.pauseAt)<0.12,'native video STOP');
+     }
+     if(q.type!=='audioReveal'){
+      for(const page of [host,player,obs])assert.equal(await page.evaluate('state.phase'),'question','play/pause/seek/STOP do not open BUZZ');
+      await until(host,'document.getElementById("openBuzz") && !document.getElementById("openBuzz").disabled','PLAYER synchronization before manual opening');
+      await native(host,'document.getElementById("openBuzz").click();true');
+      for(const page of [host,player,obs])await until(page,'state.phase === "buzz" && Date.now() >= state.buzzOpensAt','HOST opens BUZZ on all screens');
      }
      if(q.type==='audio'){
       await native(host,`(async()=>{const e=document.querySelector('audio.quizAudio');e.currentTime=0.05;await new Promise(r=>e.addEventListener('seeked',r,{once:true}));await e.play();return true;})()`);

@@ -7,6 +7,8 @@
     <link rel="stylesheet" href="/style.css?v=307" />
     <script src="/socket.io/socket.io.js"></script>
     <script src="/common.js?v=307"></script>
+    <script src="/cameras.js"></script>
+    <link rel="stylesheet" href="/cameras.css" />
     <script src="/themes/theme.js"></script>
     <script src="/themes/halloween/preview.js"></script>
     <style>
@@ -103,6 +105,7 @@
     </style>
     <link rel="stylesheet" href="/themes/halloween/theme.css" />
     <link rel="stylesheet" href="/player-layout.css" />
+    <!-- PLAYER_OBS_ASSETS -->
   </head>
   <body data-ui-view="player">
     <div
@@ -122,11 +125,7 @@
     >
       🟡 Підключення…
     </div>
-    <aside id="playerBroadcast" aria-label="Місце для камери та чату">
-      <section data-player-slot="host-camera" aria-label="Камера"></section>
-      <section data-player-slot="chat" aria-label="Чат"></section>
-    </aside>
-    <section id="playerCameras" aria-label="Камери гравців"></section>
+    <section id="playerCameras" aria-label="Рахунок гравців"></section>
     <div class="wrap">
       <header class="playerPageHeader">
       <div class="brand">SMOKERLOL • PLAYER</div>
@@ -401,8 +400,10 @@
       }
 
       function clearSession(keepName = true) {
+        document.dispatchEvent(new Event('playerSessionCleared'));
         playerId = ""; playerKey=''; code = "";
         state = null;
+        QuizCameras.sync(null);
         joined = false;
         PlayerLayout.update(null);
         localStorage.removeItem("sgPlayerId"); localStorage.removeItem('sgPlayerKey'); localStorage.removeItem("sgCode");
@@ -858,7 +859,6 @@
       }
       function playerQuestionHTML(cur) {
         if (!cur || !cur.q) return "";
-        if (cur.questionType === "video") return "";
         return `<div class="question" style="font-size:clamp(1.15rem,4vw,1.65rem);margin-bottom:14px">${GameUI.esc(cur.q)}</div>`;
       }
       function playerEmojiHTML(cur) {
@@ -971,6 +971,7 @@
         numericClockHandle = setInterval(tick, 200);
       }
       function render() {
+        QuizCameras.sync(state);
         QuizTheme.apply(state);
         PlayerLayout.update(state);
         if (!state) return;
@@ -993,7 +994,10 @@
           h += playerQuestionHTML(activeQuestion);
         if (state.phase === "lobby")
           h += `<div class="center"><h2>Ви в грі ✅</h2><p class="muted">Чекаємо, поки ведучий почне.</p></div>`;
-        else if (state.phase === "first_turn_quiz") {
+        else if (state.phase === "audience_lobby") {
+          const invite = GameUI.publicUrl('/audience/' + encodeURIComponent(state.code));
+          h += `<div class="center playerAudienceInvite"><h2>👥 Грають глядачі</h2><p>${GameUI.esc(state.audience?.title || '')}</p><label for="audienceInviteLink">Посилання для твого чату</label><input id="audienceInviteLink" type="text" readonly value="${GameUI.esc(invite)}" spellcheck="false"><button id="copyAudienceInvite" type="button" class="btn gold">Копіювати посилання</button><p id="audienceCopyStatus" class="muted" role="status">Скопіюй і надішли у свій чат, щоб глядачі приєдналися.</p></div>`;
+        } else if (state.phase === "first_turn_quiz") {
           const q = state.firstTurnQuiz || {},
             submitted = q.submittedPlayerIds || [],
             status = q.timerStatus || "ready";
@@ -1111,9 +1115,9 @@
               ? `<div class="center"><div class="huge">🐈</div><h2>${GameUI.esc(halloweenSpecialLabel("cat") || "Кіт у мішку")} — відповідаєте ви!</h2></div>${playerEmojiHTML(activeQuestion)}`
               : `<div class="center"><h2>${GameUI.esc(halloweenSpecialLabel("cat") || "Кіт у мішку")} дістався іншому гравцю.</h2>${playerEmojiHTML(activeQuestion)}</div>`;
         else if (state.phase === "video_result") {
-          h += `${mediaQuestionHTML(state.current)}<p class="center">✅ Продовження відео</p><div class="center"><h2>Правильна відповідь: ${GameUI.esc(String(state.current?.a ?? ""))}</h2>${answerMediaHTML(state.current)}</div>`;
+          h += `${mediaQuestionHTML(state.current)}<div class="center playerQuestionResult"><h2>Правильна відповідь: ${GameUI.esc(String(state.current?.a ?? ""))}</h2>${answerMediaHTML(state.current)}</div>`;
         } else if (state.phase === "result")
-          h += `${playerImageRevealHTML(activeQuestion)}${state.current?.questionType === "video" ? mediaQuestionHTML(state.current) : ""}<div class="center"><h2>Правильна відповідь: ${GameUI.esc(String(state.current?.a ?? ""))}</h2>${answerMediaHTML(state.current)}</div>`;
+          h += `${playerEmojiHTML(activeQuestion)}${playerImageRevealHTML(activeQuestion)}${state.current?.questionType === "video" ? mediaQuestionHTML(state.current) : ""}<div class="center playerQuestionResult"><h2>Правильна відповідь: ${GameUI.esc(String(state.current?.a ?? ""))}</h2>${answerMediaHTML(state.current)}</div>`;
         else if (state.phase === "final_bets") {
           let max = Math.max(0, p.score);
           h += p.hasBet
@@ -1127,9 +1131,27 @@
             : `<h2>Фінал • <span id="finalSeconds">${state.finalSeconds}</span> с</h2><textarea id="finalAnswer" rows="5" placeholder="Введіть відповідь" autocomplete="off"></textarea><br><br><button id="sendFinal" class="btn">Надіслати відповідь</button>`;
         } else if (state.phase === "final_review")
           h += `<div class="center"><h2>Відповіді перевіряє ведучий</h2></div>`;
-        else if (state.phase === "final_result")
-          h += `<div class="center"><h2>🏆 Гру завершено</h2><div class="huge">${p.score}</div></div>`;
+        else if (state.phase === "final_result") {
+          const finalScore = GameUI.finalScoreText(p,state);
+          h += `<div class="center"><h2>🏆 Гру завершено</h2>${finalScore ? `<div class="huge">${GameUI.esc(finalScore)}</div>` : '<p>Очікуємо оголошення твого місця</p>'}</div>`;
+        }
         app.innerHTML = h;
+        const copyAudienceInvite = document.getElementById('copyAudienceInvite');
+        if (copyAudienceInvite) copyAudienceInvite.onclick = async () => {
+          const input = document.getElementById('audienceInviteLink');
+          const status = document.getElementById('audienceCopyStatus');
+          const select = () => { input.focus(); input.select(); input.setSelectionRange(0,input.value.length); };
+          try {
+            if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
+            await navigator.clipboard.writeText(input.value);
+            status.textContent = 'Скопійовано — надішли посилання у свій чат.';
+          } catch {
+            select();
+            let copied = false;
+            try { copied = document.execCommand?.('copy') === true; } catch {}
+            status.textContent = copied ? 'Скопійовано — надішли посилання у свій чат.' : 'Посилання виділено — скопіюй його вручну.';
+          }
+        };
         syncPersistentPlayerVideo();
         syncPersistentPlayerAudio();
         armFirstTurnClock();
@@ -1230,7 +1252,7 @@
       // iPhone lets code start a video with sound only after a tap has played that same element once.
       // A tap while the video is paused does a silent play()+pause(), so the next HOST play can start it.
       function unlockPlayerVideo(event) {
-        if (event?.target?.closest?.('#playerCueMixer')) return;
+        if (event?.target?.closest?.('#playerCueMixer,#quizCameraControls,#quizCameraCapture,#playerObsControls,.playerAudienceInvite')) return;
         if (!playerVideo.paused || playerVideo.ended) return; // play() on an ended video would rewind it
         const p = playerVideo.play();
         playerVideo.pause();
@@ -1238,6 +1260,8 @@
       }
       document.addEventListener("touchend", unlockPlayerVideo, { capture: true });
       document.addEventListener("click", unlockPlayerVideo, { capture: true });
+      QuizCameras.attach({ socket, role: 'player', getState: () => state, getCode: () => code });
+      window.PlayerOBS?.attachPlayer({socket,getState:()=>state,getCode:()=>code});
     </script>
   </body>
 </html>

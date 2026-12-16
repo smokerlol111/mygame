@@ -1,0 +1,82 @@
+{
+  "clientDate": "2026-12-14",
+  "timezone": "Europe/Kiev",
+  "startedAt": "2026-12-14T17:41:47.791Z",
+  "head": "458fe9fc2ed7e546c6ed23c2c5f0722d58c44398",
+  "workingTree": " M .gitignore\n M CHANGELOG.md\n M README.md\n M docs/OBS_LAYOUT.md\n M docs/PLAYER_LAYOUT.md\n M output/player-layout/player-1920.png\n M output/player-layout/player-390.png\n M output/player-layout/player-answering-other-1920.png\n M output/player-layout/player-answering-other-390.png\n M output/player-layout/player-answering-self-1920.png\n M output/player-layout/player-answering-self-390.png\n M output/player-layout/player-board-1920.png\n M output/player-layout/player-board-390.png\n M output/player-layout/player-board-waiting-1920.png\n M output/player-layout/player-board-waiting-390.png\n M output/player-layout/player-false-start-1920.png\n M output/player-layout/player-false-start-390.png\n M output/player-layout/player-paragraph-1366.png\n M output/player-layout/player-reactions-1920.png\n M output/player-layout/player-reactions-390.png\n M output/player-layout/player-text-only-1920.png\n M output/player-layout/player-text-only-390.png\n M public/common.js\n M public/host.html\n M public/play.html\n M public/player-layout.css\n M public/player-layout.js\n M public/screen.html\n M public/themes/theme.js\n M scripts/archive-completed-games.js\n M server/app.js\n M server/modes/board/first-turn.js\n M server/rooms/handlers.js\n M server/rooms/store.js\n M server/routes.js\n M server/transport/publish-state.js\n M tests/ai_repro/README.md\n M tests/ai_repro/archived_games_regression.js\n M tests/ai_repro/board_random_regression.js\n M tests/ai_repro/board_random_ui.js\n M tests/ai_repro/classic_random_pool_regression.js\n M tests/ai_repro/halloween_theme.js\n M tests/ai_repro/lib/edge.js\n M tests/ai_repro/lib/player-theme-layout.js\n M tests/ai_repro/media_live_regression.js\n M tests/ai_repro/numeric_turn_regression.js\n M tests/ai_repro/player_layout.js\n M tests/ai_repro/server_modules_regression.js\n M tests/ai_repro/server_registration_regression.js\n?? archive/audits/full-local-2026-12-14/\n?? docs/PLAYER_OBS.md\n?? docs/VDO_NINJA.md\n?? output/change-audit/\n?? output/player-obs/\n?? output/vdo-ninja/\n?? public/camera-publish.css\n?? public/camera-publish.html\n?? public/camera-publish.js\n?? public/cameras.css\n?? public/cameras.js\n?? public/player-obs.css\n?? public/player-obs.js\n?? scripts/start-vdo-ninja-dev.js\n?? server/cameras/\n?? server/player-obs/\n?? tests/ai_repro/change_audit_regression.js\n?? tests/ai_repro/change_audit_stress.js\n?? tests/ai_repro/final_score_reveal_browser.js\n?? tests/ai_repro/lib/player-obs-fixture.js\n?? tests/ai_repro/player_obs_browser.js\n?? tests/ai_repro/player_obs_load.js\n?? tests/ai_repro/player_obs_regression.js\n?? tests/ai_repro/vdo_cameras_browser.js\n?? tests/ai_repro/vdo_cameras_regression.js\n?? tests/ai_repro/vdo_player_capture.js\n",
+  "node": "v24.19.0",
+  "scope": "Isolated local servers, throwaway JSON storage, jsdom and headless Edge; no live server/Funnel, production database, real Discord, phones or OBS compositor.",
+  "excluded": [
+    "tailscale_media_preflight.js (uses the existing server/Funnel)",
+    "host_review_risks.js without --fixed (expects repaired defects)",
+    "PostgreSQL integration (no isolated PostgreSQL configured)"
+  ],
+  "results": [
+    {
+      "id": "halloween_theme",
+      "command": [
+        "node",
+        "tests/ai_repro/halloween_theme.js",
+        "--screenshots",
+        "--traffic"
+      ],
+      "lane": "browser",
+      "diagnostic": false,
+      "startedAt": "2026-12-14T17:41:47.850Z",
+      "durationMs": 38704,
+      "exitCode": 0,
+      "timedOut": false,
+      "launchError": null,
+      "status": "PASS",
+      "log": "halloween_theme.log",
+      "artifacts": "halloween_theme",
+      "tail": [
+        "SCREENSHOT: C:\\Users\\user\\smokerlol-local\\archive\\audits\\full-local-2026-12-14\\run-1797270107585\\halloween_theme\\host-board.png",
+        "SCREENSHOT: C:\\Users\\user\\smokerlol-local\\archive\\audits\\full-local-2026-12-14\\run-1797270107585\\halloween_theme\\host-photo.png",
+        "SCREENSHOT: C:\\Users\\user\\smokerlol-local\\archive\\audits\\full-local-2026-12-14\\run-1797270107585\\halloween_theme\\player-board.png",
+        "SCREENSHOT: C:\\Users\\user\\smokerlol-local\\archive\\audits\\full-local-2026-12-14\\run-1797270107585\\halloween_theme\\player-photo.png",
+        "SCREENSHOT: C:\\Users\\user\\smokerlol-local\\archive\\audits\\full-local-2026-12-14\\run-1797270107585\\halloween_theme\\player-buzz.png",
+        "SCREENSHOT: C:\\Users\\user\\smokerlol-local\\archive\\audits\\full-local-2026-12-14\\run-1797270107585\\halloween_theme\\player-long.png",
+        "SCREENSHOT: C:\\Users\\user\\smokerlol-local\\archive\\audits\\full-local-2026-12-14\\run-1797270107585\\halloween_theme\\player-photo-320.png",
+        "SCREENSHOT: C:\\Users\\user\\smokerlol-local\\archive\\audits\\full-local-2026-12-14\\run-1797270107585\\halloween_theme\\player-paused.png",
+        "PASS: Edge layouts at 320/390/1280/1920 px; PLAYER uses standard theme geometry"
+      ]
+    },
+    {
+      "id": "media_live_regression",
+      "command": [
+        "node",
+        "tests/ai_repro/media_live_regression.js"
+      ],
+      "lane": "browser",
+      "diagnostic": false,
+      "startedAt": "2026-12-14T17:42:26.555Z",
+      "durationMs": 56508,
+      "exitCode": 0,
+      "timedOut": false,
+      "launchError": null,
+      "status": "PASS",
+      "log": "media_live_regression.log",
+      "artifacts": "media_live_regression",
+      "tail": [
+        "PASS season2-grand-final 0:3:1 audio: native decode, controls, 50 service updates, reconnect, answer and board",
+        "PASS season2-grand-final 0:3:4 video: native decode, controls, 50 service updates, reconnect, answer and board",
+        "PASS season2-grand-final 1:0:0 audio: native decode, controls, 50 service updates, reconnect, answer and board",
+        "PASS season2-grand-final 1:0:3 video: native decode, controls, 50 service updates, reconnect, answer and board",
+        "PASS season2-grand-final 1:2:1 audio: native decode, controls, 50 service updates, reconnect, answer and board",
+        "PASS season2-grand-final 1:2:4 video: native decode, controls, 50 service updates, reconnect, answer and board",
+        "PASS season2-grand-final 1:3:1 audio: native decode, controls, 50 service updates, reconnect, answer and board",
+        "PASS season2-grand-final 1:3:3 video: native decode, controls, 50 service updates, reconnect, answer and board",
+        "PASS: all 23 media questions"
+      ]
+    }
+  ],
+  "protectedFilesChanged": [],
+  "completedAt": "2026-12-14T17:43:23.170Z",
+  "summary": {
+    "acceptancePassed": 2,
+    "acceptanceFailed": 0,
+    "diagnosticsWithFindings": 0,
+    "protectedFilesUnchanged": true
+  }
+}

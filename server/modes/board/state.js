@@ -1,11 +1,12 @@
 // Public payload for the existing board game. Keep hidden answers and HOST secrets out.
+const { publicFinalState } = require('./final-visibility');
 function createBoardState({ getRoomGame }) {
-  function publicState(room) {
+  function publicState(room, { forHost = false } = {}) {
     // A fixed photo special is not disclosed before the stake/opponent is chosen.
     const hideSpecialImage = room.current?.questionType === "imageReveal"
       && ((room.current.type === "va_bank" && room.phase === "va_bank_bet")
         || (room.current.type === "duel" && room.phase === "duel_choose"));
-    return {
+    const state = {
       code: room.code,
       title: getRoomGame(room).title,
       gameId: room.gameId,
@@ -211,6 +212,7 @@ function createBoardState({ getRoomGame }) {
           }
         : null,
     };
+    return forHost ? state : publicFinalState(state);
   }
   return publicState;
 }

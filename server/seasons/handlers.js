@@ -82,6 +82,7 @@ function registerSeasonHandlers(socket, {
     if (room.isTestResult) return cb({ ok: false, error: "Тестові результати не зберігаються в сезон. Проведіть справжню гру." });
     if (room.phase !== "final_result" || !room.finalResults)
       return cb({ ok: false, error: "Спочатку завершіть фінал." });
+    room.savingSeasonResult = Number(room.savingSeasonResult || 0) + 1;
     try {
       isGrandFinal = getRoomGame(room).isGrandFinal === true || isGrandFinal === true;
       const before = await storage.seasonDetails(seasonId);
@@ -128,6 +129,8 @@ function registerSeasonHandlers(socket, {
       emitState(room);
     } catch (e) {
       cb({ ok: false, error: e.message });
+    } finally {
+      room.savingSeasonResult = Math.max(0, Number(room.savingSeasonResult || 0) - 1);
     }
   });
   async function refreshSeasonFinal(room) {

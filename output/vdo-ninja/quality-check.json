@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-13",
+  "method": "Bounded official VDO.Ninja getStats in a temporary hidden receiver; no video recording",
+  "cameraCount": 1,
+  "display": { "width": 373.515625, "height": 210.109375 },
+  "firstDefaultSamples": [
+    { "resolution": "94 x 53", "fps": 30 },
+    { "resolution": "187 x 105", "fps": 30 },
+    { "resolution": "281 x 158", "fps": 30 }
+  ],
+  "sequentialUrlComparison": {
+    "beforeAt8Seconds": { "resolution": "187 x 105", "fps": 30, "packetsLost": 0 },
+    "urlChange": "scale=100",
+    "after8Seconds": { "resolution": "480 x 270", "fps": 30, "packetsLost": 0 },
+    "after16Seconds": { "resolution": "960 x 540", "fps": 30, "packetsLost": 0 }
+  },
+  "limits": [
+    "Sequential observations, not a controlled network benchmark",
+    "Not measured in the user's OBS process",
+    "Not four-camera performance or sustained-quality proof",
+    "Receiver closed after sampling; no peer addresses or stream credentials retained"
+  ]
+}

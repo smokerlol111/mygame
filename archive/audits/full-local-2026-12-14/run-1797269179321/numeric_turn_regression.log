@@ -1,0 +1,16 @@
+PASS: turn rotation with/without a winner, wraparound, one/zero players and repeated-finish guards
+Waiting for the real 30-second numeric timer with no submissions...
+AssertionError [ERR_ASSERTION]: finishNumericQuestion: {"ok":false,"error":"Ще є час і не всі відповіли."}
+
+false !== true
+
+    at emit (C:\Users\user\smokerlol-local\tests\ai_repro\numeric_turn_regression.js:74:14)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async main (C:\Users\user\smokerlol-local\tests\ai_repro\numeric_turn_regression.js:91:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: 'strictEqual',
+  diff: 'simple'
+}

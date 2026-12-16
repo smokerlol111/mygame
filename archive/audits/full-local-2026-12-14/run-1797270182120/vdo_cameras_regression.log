@@ -1,0 +1,3 @@
+PASS: CAM-02..24 stubbed camera lifecycle, 4 streams, private roles, source/origin, stable iframe DOM across 25 phases/themes/slots, local status, reconnect, reset, limits, cleanup
+PASS: CAM-25 URL policy: audiodevice=0, noaudio, no quiz credentials sent to VDO.Ninja; real hardware/WebRTC/audio remain manual
+PASS: CAM-01 feature disabled by configuration; old PLAYER geometry/UI remains untouched

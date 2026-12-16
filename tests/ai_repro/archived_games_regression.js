@@ -22,6 +22,7 @@ async function main() {
   const manifest = JSON.parse(fs.readFileSync(path.join(archive, 'manifest.json'), 'utf8'));
   const records = JSON.parse(fs.readFileSync(path.join(archive, 'question-records.json'), 'utf8'));
   const bank = fs.readFileSync(path.join(REPO_ROOT, 'archive/QUESTION_BANK.md'), 'utf8');
+  const searchBank=bank.replace(/\r\n/g,'\n');
   assert.equal(manifest.games, 9);
   assert.equal(records.length, 516);
   assert.equal(new Set(records.map(record => record.id)).size, records.length);
@@ -32,9 +33,9 @@ async function main() {
     games.set(game.gameId, JSON.parse(fs.readFileSync(file, 'utf8')));
   }
   function checkText(item) {
-    assert.ok(bank.includes(quote(item.q ?? item.question ?? '')), 'prompt preserved');
+    assert.ok(searchBank.includes(quote(item.q ?? item.question ?? '')), 'prompt preserved');
     const answer = item.options ? item.options[item.correct] : item.a ?? item.answer;
-    if (answer !== undefined && answer !== '') assert.ok(bank.includes(quote(answer)), 'answer preserved');
+    if (answer !== undefined && answer !== '') assert.ok(searchBank.includes(quote(answer)), 'answer preserved');
     for (const part of item.triplet || []) checkText(part);
     if (item.cat) checkText(item.cat);
   }
@@ -44,7 +45,8 @@ async function main() {
     assert.ok(bank.includes('`' + record.id + '`'), 'searchable unique source ID');
     checkText(original);
   }
-  assert.equal(sha(path.join(REPO_ROOT, manifest.questionBank.archivedPath)), manifest.questionBank.sha256);
+  const canonicalArchiveBank=fs.readFileSync(path.join(REPO_ROOT, manifest.questionBank.archivedPath),'utf8').replace(/\r\n/g,'\n');
+  assert.equal(crypto.createHash('sha256').update(canonicalArchiveBank).digest('hex'), manifest.questionBank.sha256);
   const archivedBank = fs.readFileSync(path.join(REPO_ROOT, manifest.questionBank.archivedPath), 'utf8');
   assert.ok(bank.startsWith(archivedBank), 'the immutable historical block stays intact while approved questions can be appended');
   process.stdout.write(execFileSync(process.execPath, ['scripts/archive-completed-games.js', '--verify'], { cwd: REPO_ROOT, encoding: 'utf8' }));
@@ -55,10 +57,11 @@ async function main() {
   let socket, dom;
   try {
     const index = JSON.parse(fs.readFileSync(server.catalogPath, 'utf8'));
-    assert.ok(index.every(meta => meta.enabled === false && meta.archived === true));
-    assert.deepEqual(await (await fetch(server.url + '/games')).json(), []);
+    const archived=index.filter(meta=>meta.archived===true),active=index.filter(meta=>meta.enabled!==false);
+    assert.equal(archived.length,9);assert.ok(archived.every(meta=>meta.enabled===false));
+    assert.deepEqual((await (await fetch(server.url + '/games')).json()).map(g=>g.id),active.map(g=>g.id));
     socket = await connect(server);
-    for (const game of index) {
+    for (const game of archived) {
       assert.equal((await fetch(server.url + '/games/' + game.id + '.json?key=' + hostKey)).status, 404);
       assert.equal((await socket.timeout(3000).emitWithAck('createRoom', { hostKey, gameId: game.id })).ok, false);
     }
@@ -80,16 +83,15 @@ async function main() {
       assert.ok(Date.now() < deadline, errors.join('; '));
       await new Promise(resolve => setTimeout(resolve, 25));
     }
-    assert.equal(dom.window.document.querySelectorAll('.gameCard').length, 0);
-    assert.ok(dom.window.document.body.textContent.includes('Поки немає активних ігор'));
-    assert.ok(dom.window.document.body.textContent.includes('Завершені ігри збережено в архіві'));
+    assert.equal(dom.window.document.querySelectorAll('.gameCard').length, active.length);
+    if(!active.length){assert.ok(dom.window.document.body.textContent.includes('Поки немає активних ігор'));assert.ok(dom.window.document.body.textContent.includes('Завершені ігри збережено в архіві'));}
     assert.deepEqual(errors, []);
     assert.equal((await (await fetch(server.url + '/health')).json()).rooms, 0);
-    console.log('PASS: empty HOST catalog, season controls remain available, all archived IDs blocked, bank/ZIP private and server healthy');
+    console.log('PASS: current HOST catalog, season controls remain available, all nine archived IDs blocked, bank/ZIP private and server healthy');
   } finally { dom?.window.close(); socket?.disconnect(); server.stop(); }
 
   const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'smokerlol-future-catalog-'));
-  const activeIndex = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'games/index.json'), 'utf8'));
+  const activeIndex = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'games/index.json'), 'utf8')).filter(g=>g.archived===true);
   fs.copyFileSync(path.join(archive, 'games/kinohardkor.json'), path.join(fixture, 'new.json'));
   fs.writeFileSync(path.join(fixture, 'index.json'), JSON.stringify([...activeIndex, { id: 'future-game-fixture', title: 'Нова гра', file: 'new.json', enabled: true }]));
   const future = await startServer({ HOST_KEY: hostKey, GAMES_INDEX_FILE: path.join(fixture, 'index.json') });

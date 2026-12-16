@@ -16,6 +16,7 @@ const snapshot = `(() => {
       styles:Object.fromEntries(metrics.map(key=>[key,style[key]]))};
   });
 })()`;
+const settle = '(async()=>{await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));return true;})()';
 
 async function checkPlayerThemeLayout(browser, url, screenshotDirectory) {
   const profiles = [[320,740,true], [390,844,true], [768,1024,true], [1280,900,false], [1920,1080,false]];
@@ -31,9 +32,11 @@ async function checkPlayerThemeLayout(browser, url, screenshotDirectory) {
         if (view === 'final-input') await page.evaluate('state.phase="final_question";state.finalSeconds=30;render();document.getElementById("finalAnswer").focus()');
         if (view === 'video') await page.evaluate(`(async()=>{const video=document.getElementById('playerVideo');if(video.readyState>=1)return;await new Promise((resolve,reject)=>{const timeout=setTimeout(()=>reject(new Error('Video metadata timeout')),5000);video.addEventListener('loadedmetadata',()=>{clearTimeout(timeout);resolve();},{once:true});});})()`);
         await page.evaluate('receiveThemeForLayoutTest({code:state?.code || QuizPreview.state.code,uiTheme:null})');
+        await page.evaluate(settle);
         const standard = await page.evaluate(snapshot);
         if (screenshotDirectory && width === 1920 && ['login','lobby','board'].includes(view)) await page.screenshot(path.join(screenshotDirectory, `player-${view}-desktop-standard.png`));
         await page.evaluate('receiveThemeForLayoutTest({code:state?.code || QuizPreview.state.code,uiTheme:"halloween"})');
+        await page.evaluate(settle);
         const themed = await page.evaluate(snapshot);
         assert.deepEqual(themed, standard, `${width}x${height}/${view}: every PLAYER box, spacing and font must match standard`);
         assert.equal(await page.evaluate('!!document.getElementById("toggleTheme")'), false);

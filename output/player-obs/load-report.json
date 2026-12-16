@@ -1,0 +1,136 @@
+{
+  "date": "2026-12-14",
+  "method": "Isolated localhost, separate headless Edge profile/cache per OBS, same 3 media fixtures and 32 draft updates per pass, cold then warm, 5 actual server-confirmed BUZZ presses per scenario; fair arbitration window 90ms",
+  "limits": [
+    "Application payload/body bytes, not Render billed egress",
+    "Server RSS/CPU and browser JS/main-thread metrics, not physical OBS Studio CPU/GPU",
+    "No real WebRTC camera receivers; no multi-hour soak test",
+    "Synthetic fixtures and shortened durations; do not extrapolate to a full game or monthly quota"
+  ],
+  "rows": [
+    {
+      "extraPlayerObs": 0,
+      "totalObs": 1,
+      "bootstrapHttpBodyBytes": 7746669,
+      "cold": {
+        "elapsedMs": 4340,
+        "httpBodyBytes": 395371,
+        "websocketPayloadBytes": 124665,
+        "serverCpuMs": 31,
+        "serverRssBytes": 81170432,
+        "browserTaskMs": 155.90300000000002,
+        "browserJsHeapBytes": 1642420,
+        "domNodes": 891
+      },
+      "warm": {
+        "elapsedMs": 4323,
+        "httpBodyBytes": 0,
+        "websocketPayloadBytes": 124693,
+        "serverCpuMs": 78,
+        "serverRssBytes": 65851392,
+        "browserTaskMs": 47.538,
+        "browserJsHeapBytes": 1874632,
+        "domNodes": 1561
+      },
+      "buzzMs": {
+        "samples": 5,
+        "min": 90.54140000000007,
+        "median": 105.64680000000044,
+        "max": 107.91940000000068
+      }
+    },
+    {
+      "extraPlayerObs": 1,
+      "totalObs": 2,
+      "bootstrapHttpBodyBytes": 7922189,
+      "cold": {
+        "elapsedMs": 4341,
+        "httpBodyBytes": 790742,
+        "websocketPayloadBytes": 151562,
+        "serverCpuMs": 31,
+        "serverRssBytes": 84971520,
+        "browserTaskMs": 329.73699999999997,
+        "browserJsHeapBytes": 3528396,
+        "domNodes": 1912
+      },
+      "warm": {
+        "elapsedMs": 4315,
+        "httpBodyBytes": 0,
+        "websocketPayloadBytes": 151594,
+        "serverCpuMs": 93,
+        "serverRssBytes": 67670016,
+        "browserTaskMs": 130.30300000000003,
+        "browserJsHeapBytes": 4075636,
+        "domNodes": 3353
+      },
+      "buzzMs": {
+        "samples": 5,
+        "min": 91.75330000000031,
+        "median": 103.5551000000014,
+        "max": 105.446899999999
+      }
+    },
+    {
+      "extraPlayerObs": 2,
+      "totalObs": 3,
+      "bootstrapHttpBodyBytes": 8160265,
+      "cold": {
+        "elapsedMs": 4392,
+        "httpBodyBytes": 1186113,
+        "websocketPayloadBytes": 178459,
+        "serverCpuMs": 140,
+        "serverRssBytes": 77090816,
+        "browserTaskMs": 536.1610000000001,
+        "browserJsHeapBytes": 5423472,
+        "domNodes": 2847
+      },
+      "warm": {
+        "elapsedMs": 4337,
+        "httpBodyBytes": 0,
+        "websocketPayloadBytes": 178495,
+        "serverCpuMs": 125,
+        "serverRssBytes": 77172736,
+        "browserTaskMs": 213.65999999999997,
+        "browserJsHeapBytes": 6294164,
+        "domNodes": 5059
+      },
+      "buzzMs": {
+        "samples": 5,
+        "min": 102.34970000000612,
+        "median": 104.91150000000198,
+        "max": 108.2135999999955
+      }
+    },
+    {
+      "extraPlayerObs": 4,
+      "totalObs": 5,
+      "bootstrapHttpBodyBytes": 8507263,
+      "cold": {
+        "elapsedMs": 4405,
+        "httpBodyBytes": 1976855,
+        "websocketPayloadBytes": 232253,
+        "serverCpuMs": 110,
+        "serverRssBytes": 80097280,
+        "browserTaskMs": 1152.5159999999998,
+        "browserJsHeapBytes": 9213040,
+        "domNodes": 4803
+      },
+      "warm": {
+        "elapsedMs": 4349,
+        "httpBodyBytes": 0,
+        "websocketPayloadBytes": 232297,
+        "serverCpuMs": 31,
+        "serverRssBytes": 67768320,
+        "browserTaskMs": 344.88100000000003,
+        "browserJsHeapBytes": 10726700,
+        "domNodes": 8557
+      },
+      "buzzMs": {
+        "samples": 5,
+        "min": 100.62090000000171,
+        "median": 103.76729999999952,
+        "max": 108.30420000000595
+      }
+    }
+  ]
+}

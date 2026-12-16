@@ -1,0 +1,9 @@
+AssertionError [ERR_ASSERTION]: native video decode/playback
+    at main (C:\Users\user\smokerlol-local\tests\ai_repro\media_live_regression.js:53:14) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

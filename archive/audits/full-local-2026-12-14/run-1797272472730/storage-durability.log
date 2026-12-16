@@ -1,0 +1,19 @@
+Season storage: JSON (C:\Users\user\AppData\Local\Temp\smokerlol-durable-Fyd0NM\seasons.json)
+Season storage: JSON (C:\Users\user\AppData\Local\Temp\smokerlol-durable-CzQ4kU\seasons.json)
+Season storage: JSON (C:\Users\user\AppData\Local\Temp\smokerlol-durable-7TWsZq\seasons.json)
+Season storage: JSON (C:\Users\user\AppData\Local\Temp\smokerlol-durable-HGCy18\seasons.json)
+✔ fresh store and every committed mutation retain a valid previous backup (19.8383ms)
+✔ corrupt or invalid JSON stops initialization without modifying main or backup (31.4205ms)
+✔ a missing main file with an existing backup never initializes an empty replacement (3.1065ms)
+✔ failed main replacement preserves on-disk data, rolls memory back and permits retry (18.3157ms)
+✔ interrupted temporary-file write leaves originals and backup unchanged (9.06ms)
+✔ external corruption during runtime cannot overwrite the good backup or leak a failed mutation into memory (9.4393ms)
+✔ public season projection excludes pending games and derived leaderboard/champion values (11.0041ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 181.3953

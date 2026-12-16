@@ -1,0 +1,362 @@
+{
+  "date": "2026-12-14",
+  "branch": "dev_idiot",
+  "base": "458fe9fc2ed7e546c6ed23c2c5f0722d58c44398",
+  "acceptanceCount": 44,
+  "acceptance": {
+    "question-topic-index": {
+      "status": "PASS",
+      "diagnostic": false,
+      "report": "archive/audits/full-local-2026-12-14/run-1797270218312/results.json",
+      "durationMs": 184,
+      "log": "archive/audits/full-local-2026-12-14/run-1797270218312/question-topic-index.log"
+    },
+    "question_bank_approval_regression": {
+      "status": "PASS",
+      "diagnostic": false,
+      "report": "archive/audits/full-local-2026-12-14/run-1797269179321/results.json",
+      "durationMs": 390,
+      "log": "archive/audits/full-local-2026-12-14/run-1797269179321/question_bank_approval_regression.log"
+    },
+    "server-registration": {
+      "status": "PASS",
+      "diagnostic": false,
+      "report": "archive/audits/full-local-2026-12-14/run-1797270218312/results.json",
+      "durationMs": 1445,
+      "log": "archive/audits/full-local-2026-12-14/run-1797270218312/server-registration.log"
+    },
+    "classic_random_pool_regression": {
+      "status": "PASS",
+      "diagnostic": false,
+      "report": "archive/audits/full-local-2026-12-14/run-1797270218312/results.json",
+      "durationMs": 2663,
+      "log": "archive/audits/full-local-2026-12-14/run-1797270218312/classic_random_pool_regression.log"
+    },
+    "board_random_regression": {
+      "status": "PASS",
+      "diagnostic": false,
+      "report": "archive/audits/full-local-2026-12-14/run-1797270218312/results.json",
+      "durationMs": 64101,
+      "log": "archive/audits/full-local-2026-12-14/run-1797270218312/board_random_regression.log"
+    },
+    "server-lifecycle": {
+      "status": "PASS",
+      "diagnostic": false,
+      "report": "archive/audits/full-local-2026-12-14/run-1797269179321/results.json",
+      "durationMs": 223,
+      "log": "archive/audits/full-local-2026-12-14/run-1797269179321/server-lifecycle.log"
+    },
+    "discord-voice": {
+      "status": "PASS",
+      "diagnostic": false,
+      "report": "archive/audits/full-local-2026-12-14/run-1797269179321/results.json",
+      "durationMs": 636,
+      "log": "archive/audits/full-local-2026-12-14/run-1797269179321/discord-voice.log"
+    },
+    "server_modules_regression": {
+      "status": "PASS",
+      "diagnostic": false,
+      "report": "archive/audits/full-local-2026-12-14/run-1797270218312/results.json",
+      "durationMs": 2021,
+      "log": "archive/audits/full-local-2026-12-14/run-1797270218312/server_modules_regression.log"
+    },
+    "game_safety_regression": {
+      "status": "PASS",
+      "diagnostic": false,
+      "report": "archive/audits/full-local-2026-12-14/run-1797269179321/results.json",
+      "durationMs": 1381,
+      "log": "archive/audits/full-local-2026-12-14/run-1797269179321/game_safety_regression.log"
+    },
+    "static-preflight": {
+      "status": "PASS",
+      "diagnostic": false,
+      "report": "archive/audits/full-local-2026-12-14/run-1797270218312/results.json",
+      "durationMs": 15285,
+      "log": "archive/audits/full-local-2026-12-14/run-1797270218312/static-preflight.log"
+    },
+    "archived_games_regression": {
+      "status": "PASS",
+      "diagnostic": false,
+      "report": "archive/audits/full-local-2026-12-14/run-1797270218312/results.json",
+      "durationMs": 6880,
+      "log": "archive/audits/full-local-2026-12-14/run-1797270218312/archived_games_regression.log"
+    },
+    "numeric_turn_regression": {
+      "status": "PASS",
+      "diagnostic": false,
+      "report": "archive/audits/full-local-2026-12-14/run-1797270218312/results.json",
+      "durationMs": 35515,
+      "log": "archive/audits/full-local-2026-12-14/run-1797270218312/numeric_turn_regression.log"
+    },
+    "buzz_reactions": {
+      "status": "PASS",
+      "diagnostic": false,
+      "report": "archive/audits/full-local-2026-12-14/run-1797269179321/results.json",
+      "durationMs": 5715,
+      "log": "archive/audits/full-local-2026-12-14/run-1797269179321/buzz_reactions.log"
+    },
+    "audience_public_url": {
+      "status": "PASS",
+      "diagnostic": false,
+      "report": "archive/audits/full-local-2026-12-14/run-1797269179321/results.json",
+      "durationMs": 3990,
+      "log": "archive/audits/full-local-2026-12-14/run-1797269179321/audience_public_url.log"
+    },
+    "classic_quiz_regression": {
+      "status": "PASS",
+      "diagnostic": false,
+      "report": "archive/audits/full-local-2026-12-14/run-1797269179321/results.json",
+      "durationMs": 61848,
+      "log": "archive/audits/full-local-2026-12-14/run-1797269179321/classic_quiz_regression.log"
+    },
+    "audience_rejoin_security": {
+      "status": "PASS",
+      "diagnostic": false,
+      "report": "archive/audits/full-local-2026-12-14/run-1797269179321/results.json",
+      "durationMs": 1298,
+      "log": "archive/audits/full-local-2026-12-14/run-1797269179321/audience_rejoin_security.log"
+    },
+    "season_grand_final": {
+      "status": "PASS",
+      "diagnostic": false,
+      "report": "archive/audits/full-local-2026-12-14/run-1797269179321/results.json",
+      "durationMs": 4785,
+      "log": "archive/audits/full-local-2026-12-14/run-1797269179321/season_grand_final.log"
+    },
+    "grand_final_smoke": {
+      "status": "PASS",
+      "diagnostic": false,
+      "report": "archive/audits/full-local-2026-12-14/run-1797269179321/results.json",
+      "durationMs": 57906,
+      "log": "archive/audits/full-local-2026-12-14/run-1797269179321/grand_final_smoke.log"
+    },
+    "season_wild_card": {
+      "status": "PASS",
+      "diagnostic": false,
+      "report": "archive/audits/full-local-2026-12-14/run-1797269179321/results.json",
+      "durationMs": 4348,
+      "log": "archive/audits/full-local-2026-12-14/run-1797269179321/season_wild_card.log"
+    },
+    "player_join_regression": {
+      "status": "PASS",
+      "diagnostic": false,
+      "report": "archive/audits/full-local-2026-12-14/run-1797269179321/results.json",
+      "durationMs": 5177,
+      "log": "archive/audits/full-local-2026-12-14/run-1797269179321/player_join_regression.log"
+    },
+    "host_reload_repro": {
+      "status": "PASS",
+      "diagnostic": false,
+      "report": "archive/audits/full-local-2026-12-14/run-1797269179321/results.json",
+      "durationMs": 5912,
+      "log": "archive/audits/full-local-2026-12-14/run-1797269179321/host_reload_repro.log"
+    },
+    "css_check": {
+      "status": "PASS",
+      "diagnostic": false,
+      "report": "archive/audits/full-local-2026-12-14/run-1797269179321/results.json",
+      "durationMs": 651,
+      "log": "archive/audits/full-local-2026-12-14/run-1797269179321/css_check.log"
+    },
+    "host_review_risks": {
+      "status": "PASS",
+      "diagnostic": false,
+      "report": "archive/audits/full-local-2026-12-14/run-1797269179321/results.json",
+      "durationMs": 4709,
+      "log": "archive/audits/full-local-2026-12-14/run-1797269179321/host_review_risks.log"
+    },
+    "all_games_smoke": {
+      "status": "PASS",
+      "diagnostic": false,
+      "report": "archive/audits/full-local-2026-12-14/run-1797269179321/results.json",
+      "durationMs": 177897,
+      "log": "archive/audits/full-local-2026-12-14/run-1797269179321/all_games_smoke.log"
+    },
+    "board_random_ui": {
+      "status": "PASS",
+      "diagnostic": false,
+      "report": "archive/audits/full-local-2026-12-14/run-1797269828325/results.json",
+      "durationMs": 6001,
+      "log": "archive/audits/full-local-2026-12-14/run-1797269828325/board_random_ui.log"
+    },
+    "classic_ui_regression": {
+      "status": "PASS",
+      "diagnostic": false,
+      "report": "archive/audits/full-local-2026-12-14/run-1797269621449/results.json",
+      "durationMs": 24472,
+      "log": "archive/audits/full-local-2026-12-14/run-1797269621449/classic_ui_regression.log"
+    },
+    "host_live_updates": {
+      "status": "PASS",
+      "diagnostic": false,
+      "report": "archive/audits/full-local-2026-12-14/run-1797269621449/results.json",
+      "durationMs": 18457,
+      "log": "archive/audits/full-local-2026-12-14/run-1797269621449/host_live_updates.log"
+    },
+    "halloween_theme": {
+      "status": "PASS",
+      "diagnostic": false,
+      "report": "archive/audits/full-local-2026-12-14/run-1797270107585/results.json",
+      "durationMs": 38704,
+      "log": "archive/audits/full-local-2026-12-14/run-1797270107585/halloween_theme.log"
+    },
+    "player_join_theme": {
+      "status": "PASS",
+      "diagnostic": false,
+      "report": "archive/audits/full-local-2026-12-14/run-1797269621449/results.json",
+      "durationMs": 7486,
+      "log": "archive/audits/full-local-2026-12-14/run-1797269621449/player_join_theme.log"
+    },
+    "grand_final_standard_browser": {
+      "status": "PASS",
+      "diagnostic": false,
+      "report": "archive/audits/full-local-2026-12-14/run-1797269621449/results.json",
+      "durationMs": 23306,
+      "log": "archive/audits/full-local-2026-12-14/run-1797269621449/grand_final_standard_browser.log"
+    },
+    "media_live_regression": {
+      "status": "PASS",
+      "diagnostic": false,
+      "report": "archive/audits/full-local-2026-12-14/run-1797270107585/results.json",
+      "durationMs": 56508,
+      "log": "archive/audits/full-local-2026-12-14/run-1797270107585/media_live_regression.log"
+    },
+    "player_audio_host": {
+      "status": "PASS",
+      "diagnostic": false,
+      "report": "archive/audits/full-local-2026-12-14/run-1797269621449/results.json",
+      "durationMs": 4964,
+      "log": "archive/audits/full-local-2026-12-14/run-1797269621449/player_audio_host.log"
+    },
+    "obs_content_fit": {
+      "status": "PASS",
+      "diagnostic": false,
+      "report": "archive/audits/full-local-2026-12-14/run-1797269621449/results.json",
+      "durationMs": 6776,
+      "log": "archive/audits/full-local-2026-12-14/run-1797269621449/obs_content_fit.log"
+    },
+    "obs_camera_stability": {
+      "status": "PASS",
+      "diagnostic": false,
+      "report": "archive/audits/full-local-2026-12-14/run-1797269621449/results.json",
+      "durationMs": 7317,
+      "log": "archive/audits/full-local-2026-12-14/run-1797269621449/obs_camera_stability.log"
+    },
+    "player_obs_regression": {
+      "status": "PASS",
+      "diagnostic": false,
+      "report": "archive/audits/full-local-2026-12-14/run-1797270182120/results.json",
+      "durationMs": 3966,
+      "log": "archive/audits/full-local-2026-12-14/run-1797270182120/player_obs_regression.log"
+    },
+    "change_audit_regression": {
+      "status": "PASS",
+      "diagnostic": false,
+      "report": "archive/audits/full-local-2026-12-14/run-1797270182120/results.json",
+      "durationMs": 5877,
+      "log": "archive/audits/full-local-2026-12-14/run-1797270182120/change_audit_regression.log"
+    },
+    "number_auto_submit_regression": {
+      "status": "PASS",
+      "diagnostic": false,
+      "report": "archive/audits/full-local-2026-12-14/run-1797270182120/results.json",
+      "durationMs": 10835,
+      "log": "archive/audits/full-local-2026-12-14/run-1797270182120/number_auto_submit_regression.log"
+    },
+    "vdo_cameras_regression": {
+      "status": "PASS",
+      "diagnostic": false,
+      "report": "archive/audits/full-local-2026-12-14/run-1797270182120/results.json",
+      "durationMs": 12271,
+      "log": "archive/audits/full-local-2026-12-14/run-1797270182120/vdo_cameras_regression.log"
+    },
+    "player_layout": {
+      "status": "PASS",
+      "diagnostic": false,
+      "report": "archive/audits/full-local-2026-12-14/run-1797270182120/results.json",
+      "durationMs": 27006,
+      "log": "archive/audits/full-local-2026-12-14/run-1797270182120/player_layout.log"
+    },
+    "obs_standard_layout": {
+      "status": "PASS",
+      "diagnostic": false,
+      "report": "archive/audits/full-local-2026-12-14/run-1797270182120/results.json",
+      "durationMs": 8152,
+      "log": "archive/audits/full-local-2026-12-14/run-1797270182120/obs_standard_layout.log"
+    },
+    "vdo_cameras_browser": {
+      "status": "PASS",
+      "diagnostic": false,
+      "report": "archive/audits/full-local-2026-12-14/run-1797270182120/results.json",
+      "durationMs": 6576,
+      "log": "archive/audits/full-local-2026-12-14/run-1797270182120/vdo_cameras_browser.log"
+    },
+    "vdo_player_capture": {
+      "status": "PASS",
+      "diagnostic": false,
+      "report": "archive/audits/full-local-2026-12-14/run-1797270182120/results.json",
+      "durationMs": 8439,
+      "log": "archive/audits/full-local-2026-12-14/run-1797270182120/vdo_player_capture.log"
+    },
+    "final_score_reveal_browser": {
+      "status": "PASS",
+      "diagnostic": false,
+      "report": "archive/audits/full-local-2026-12-14/run-1797270182120/results.json",
+      "durationMs": 4749,
+      "log": "archive/audits/full-local-2026-12-14/run-1797270182120/final_score_reveal_browser.log"
+    },
+    "player_obs_browser": {
+      "status": "PASS",
+      "diagnostic": false,
+      "command": "QUIZ_AUDIT_SOAK_MS=180000 node tests/ai_repro/player_obs_browser.js",
+      "artifact": "output/change-audit/browser-soak.json",
+      "note": "Direct run completed with both timed-soak and full browser-regression PASS output."
+    }
+  },
+  "diagnostics": {
+    "validate_games": {
+      "status": "DIAGNOSTIC_FINDINGS",
+      "diagnostic": true,
+      "report": "archive/audits/full-local-2026-12-14/run-1797269179321/results.json",
+      "durationMs": 186,
+      "log": "archive/audits/full-local-2026-12-14/run-1797269179321/validate_games.log"
+    },
+    "storage_repros": {
+      "status": "DIAGNOSTIC_FINDINGS",
+      "diagnostic": true,
+      "report": "archive/audits/full-local-2026-12-14/run-1797269179321/results.json",
+      "durationMs": 482,
+      "log": "archive/audits/full-local-2026-12-14/run-1797269179321/storage_repros.log"
+    },
+    "express_protocol_check": {
+      "status": "DIAGNOSTIC_FINDINGS",
+      "diagnostic": true,
+      "report": "archive/audits/full-local-2026-12-14/run-1797269179321/results.json",
+      "durationMs": 507,
+      "log": "archive/audits/full-local-2026-12-14/run-1797269179321/express_protocol_check.log"
+    },
+    "check_doc_refs": {
+      "status": "DIAGNOSTIC_FINDINGS",
+      "diagnostic": true,
+      "report": "archive/audits/full-local-2026-12-14/run-1797269179321/results.json",
+      "durationMs": 112,
+      "log": "archive/audits/full-local-2026-12-14/run-1797269179321/check_doc_refs.log"
+    },
+    "server_repros": {
+      "status": "DIAGNOSTIC_FINDINGS",
+      "diagnostic": true,
+      "report": "archive/audits/full-local-2026-12-14/run-1797269179321/results.json",
+      "durationMs": 50141,
+      "log": "archive/audits/full-local-2026-12-14/run-1797269179321/server_repros.log"
+    }
+  },
+  "stress": "output/change-audit/stress-report.json",
+  "soak": "output/change-audit/browser-soak.json",
+  "benchmark": "output/player-obs/load-report.json",
+  "limits": [
+    "No real WebRTC camera encoding/decoding",
+    "No physical OBS Studio/phone/GPU measurements",
+    "No production Render/Neon audit",
+    "Historical diagnostic findings remain and are explained in docs/CHANGE_AUDIT_2026-12-14.md"
+  ]
+}

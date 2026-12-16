@@ -29,6 +29,8 @@ const { registerFinalHandlers } = require("./modes/board/final");
 const { registerSeasonHandlers } = require("./seasons/handlers");
 const { createClassicMode } = require("./modes/classic");
 const { registerRandomBoardHandlers } = require('./modes/board/random');
+const { createCameraService } = require('./cameras');
+const { createPlayerObsService } = require('./player-obs');
 
 function createApplication({ rootDir, env = process.env }) {
   const app = express();
@@ -42,21 +44,25 @@ function createApplication({ rootDir, env = process.env }) {
   const { rooms, code, getRoom, isHost } = createRoomStore();
   const boardState = createBoardState({ getRoomGame });
   const classic = createClassicMode({ io, rooms, code, hostKeyOk, rootDir });
-  const publicState = room => room.gameType === 'classic' ? classic.publicState(room) : boardState(room);
+  const publicState = (room, options) => room.gameType === 'classic' ? classic.publicState(room) : boardState(room, options);
   const getBoardRoom = value => { const room = getRoom(value); return room?.gameType === 'classic' ? undefined : room; };
-  const { emitState, emitPlayerPresence } = createStatePublisher({ io, publicState, getRoomGame });
+  let playerObs,cameras;
+  const { emitState, emitPlayerPresence } = createStatePublisher({ io, publicState, getRoomGame,
+    onState:(room,state)=>playerObs?.changed(room,state), onPresence:(room,p)=>playerObs?.presence(room,p) });
+  playerObs = createPlayerObsService({io,getRoom,publicState,enabled:env.PLAYER_OBS_ENABLED === 'true',onViewerRevoked:socket=>cameras?.detachViewer(socket)});
+  cameras = createCameraService({ io, getRoom, isHost, emitState, enabled: env.VDO_NINJA_ENABLED === 'true',authorizePersonal:(socket,room,token)=>playerObs.cameraAccess(socket,room,token) });
   const { resetQuestionState, resetEligibleBuzzReactions, advanceTurn, finishTile } = createBoardHelpers();
   const { startFirstTurnCountdown, startFinalCountdown, startNumericCountdown, startAudienceCountdown,
     pauseRoom, resumeRoom } = createBoardTimers({ rooms, emitState });
   const randomSpecialCells = createSpecialCells({ getRoomGame });
   const voice = createDiscordIntegration({ rootDir, rooms, io, getRoom: getBoardRoom, isHost, emitState, env });
 
-  registerHttpRoutes(app, { rootDir, gamesIndex, games, hostKeyOk, rooms, storage });
+  registerHttpRoutes(app, { rootDir, gamesIndex, games, hostKeyOk, rooms, storage, playerObsEnabled:env.PLAYER_OBS_ENABLED === 'true',hostConfigured:!!HOST_KEY });
   io.on("connection", socket => {
     socket.data.seasonAdminToken = crypto.randomUUID();
     registerRoomHandlers(socket, {
       io, rooms, HOST_KEY_ERROR, DEFAULT_GAME_ID, getGameById, hostKeyOk, publicState, emitState,
-      emitPlayerPresence, code, getRoom: getBoardRoom, isHost, onDisconnect: classic.disconnect
+      emitPlayerPresence, code, getRoom: getBoardRoom, isHost, onDisconnect: classic.disconnect, cameras, playerObs
     });
     registerThemeHandlers(socket, { io, getRoomGame, getRoom, isHost });
     registerNetworkHandlers(socket, { io, getRoom });
@@ -66,7 +72,7 @@ function createApplication({ rootDir, env = process.env }) {
     });
     registerMediaHandlers(socket, { io, getRoom: getBoardRoom, isHost });
     registerFirstTurnHandlers(socket, {
-      io, getRoomGame, emitState, getRoom: getBoardRoom, isHost, startFirstTurnCountdown, randomSpecialCells
+      io, getRoomGame, emitState, getRoom: getBoardRoom, isHost, startFirstTurnCountdown, randomSpecialCells, playerObs
     });
     registerChooseTileHandler(socket, { rooms, getRoomGame, emitState, getRoom: getBoardRoom, isHost, resetQuestionState, rootDir });
     registerNumericHandlers(socket, { emitState, getRoom: getBoardRoom, isHost, advanceTurn, startNumericCountdown });
@@ -79,11 +85,13 @@ function createApplication({ rootDir, env = process.env }) {
     registerFinalHandlers(socket, { getRoomGame, emitState, getRoom: getBoardRoom, isHost, resetQuestionState, startFinalCountdown });
     registerSeasonHandlers(socket, { HOST_KEY_ERROR, getRoomGame, hostKeyOk, emitState, getRoom: getBoardRoom, isHost, storage });
     voice.registerHandlers(socket);
+    cameras.register(socket);
+    playerObs.register(socket);
     classic.register(socket);
     registerRandomBoardHandlers(socket,{rootDir,hostKeyOk,games,rooms});
   });
   const stopPresenceMonitor = startPresenceMonitor({ rooms, io, emitState });
-  return { app, server, io, rooms, voice, stopPresenceMonitor, PORT, HOST_KEY };
+  return { app, server, io, rooms, voice, stopPresenceMonitor, PORT, HOST_KEY, emitState };
 }
 
 function startApplication(options) {

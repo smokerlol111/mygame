@@ -1,0 +1,64 @@
+{
+  "clientDate": "2026-12-14",
+  "timezone": "Europe/Kiev",
+  "startedAt": "2026-12-14T18:23:28.171Z",
+  "head": "458fe9fc2ed7e546c6ed23c2c5f0722d58c44398",
+  "workingTree": " M .gitignore\n M CHANGELOG.md\n M README.md\n M docs/OBS_LAYOUT.md\n M docs/PLAYER_LAYOUT.md\n M output/player-layout/player-1920.png\n M output/player-layout/player-390.png\n M output/player-layout/player-answering-other-1920.png\n M output/player-layout/player-answering-other-390.png\n M output/player-layout/player-answering-self-1920.png\n M output/player-layout/player-answering-self-390.png\n M output/player-layout/player-board-1920.png\n M output/player-layout/player-board-390.png\n M output/player-layout/player-board-waiting-1920.png\n M output/player-layout/player-board-waiting-390.png\n M output/player-layout/player-false-start-1920.png\n M output/player-layout/player-false-start-390.png\n M output/player-layout/player-paragraph-1366.png\n M output/player-layout/player-reactions-1920.png\n M output/player-layout/player-reactions-390.png\n M output/player-layout/player-text-only-1920.png\n M output/player-layout/player-text-only-390.png\n M public/common.js\n M public/host.html\n M public/play.html\n M public/player-layout.css\n M public/player-layout.js\n M public/screen.html\n M public/themes/theme.js\n M scripts/archive-completed-games.js\n M server/app.js\n M server/modes/board/first-turn.js\n M server/modes/board/state.js\n M server/rooms/handlers.js\n M server/rooms/store.js\n M server/routes.js\n M server/seasons/handlers.js\n M server/transport/publish-state.js\n M storage.js\n M tests/ai_repro/README.md\n M tests/ai_repro/archived_games_regression.js\n M tests/ai_repro/board_random_regression.js\n M tests/ai_repro/board_random_ui.js\n M tests/ai_repro/classic_random_pool_regression.js\n M tests/ai_repro/full_local_suite.js\n M tests/ai_repro/game_safety_regression.js\n M tests/ai_repro/halloween_theme.js\n M tests/ai_repro/lib/edge.js\n M tests/ai_repro/lib/player-theme-layout.js\n M tests/ai_repro/media_live_regression.js\n M tests/ai_repro/numeric_turn_regression.js\n M tests/ai_repro/player_layout.js\n M tests/ai_repro/season_grand_final.js\n M tests/ai_repro/season_wild_card.js\n M tests/ai_repro/server_modules_regression.js\n M tests/ai_repro/server_registration_regression.js\n?? archive/audits/full-local-2026-12-14/\n?? docs/CHANGE_AUDIT_2026-12-14.md\n?? docs/PLAYER_OBS.md\n?? docs/VDO_NINJA.md\n?? output/change-audit/\n?? output/player-obs/\n?? output/vdo-ninja/\n?? public/camera-publish.css\n?? public/camera-publish.html\n?? public/camera-publish.js\n?? public/cameras.css\n?? public/cameras.js\n?? public/player-obs.css\n?? public/player-obs.js\n?? scripts/start-vdo-ninja-dev.js\n?? server/cameras/\n?? server/modes/board/final-visibility.js\n?? server/player-obs/\n?? server/storage/\n?? tests/ai_repro/change_audit_regression.js\n?? tests/ai_repro/change_audit_stress.js\n?? tests/ai_repro/final_score_reveal_browser.js\n?? tests/ai_repro/final_state_privacy_regression.js\n?? tests/ai_repro/lib/player-obs-fixture.js\n?? tests/ai_repro/player_obs_browser.js\n?? tests/ai_repro/player_obs_load.js\n?? tests/ai_repro/player_obs_regression.js\n?? tests/ai_repro/storage_durability_regression.js\n?? tests/ai_repro/vdo_cameras_browser.js\n?? tests/ai_repro/vdo_cameras_regression.js\n?? tests/ai_repro/vdo_player_capture.js\n",
+  "node": "v24.19.0",
+  "scope": "Isolated local servers, throwaway JSON storage, jsdom and headless Edge; no live server/Funnel, production database, real Discord, phones or OBS compositor.",
+  "excluded": [
+    "tailscale_media_preflight.js (uses the existing server/Funnel)",
+    "host_review_risks.js without --fixed (expects repaired defects)",
+    "PostgreSQL integration (no isolated PostgreSQL configured)"
+  ],
+  "results": [
+    {
+      "id": "final_score_reveal_browser",
+      "command": [
+        "node",
+        "tests/ai_repro/final_score_reveal_browser.js"
+      ],
+      "lane": "browser",
+      "diagnostic": false,
+      "startedAt": "2026-12-14T18:23:28.208Z",
+      "durationMs": 2819,
+      "exitCode": 0,
+      "timedOut": false,
+      "launchError": null,
+      "status": "PASS",
+      "log": "final_score_reveal_browser.log",
+      "artifacts": "final_score_reveal_browser",
+      "tail": [
+        "PASS: actual Calculate result hides scores immediately; 0..4 official place reveals restore only announced scores in PLAYER, legacy HOST OBS and all four personal OBS, both themes; season name-only ranking resets visibility; HOST and scoring unchanged."
+      ]
+    },
+    {
+      "id": "player_obs_browser",
+      "command": [
+        "node",
+        "tests/ai_repro/player_obs_browser.js"
+      ],
+      "lane": "browser",
+      "diagnostic": false,
+      "startedAt": "2026-12-14T18:23:31.027Z",
+      "durationMs": 16681,
+      "exitCode": 0,
+      "timedOut": false,
+      "launchError": null,
+      "status": "PASS",
+      "log": "player_obs_browser.log",
+      "artifacts": "player_obs_browser",
+      "tail": [
+        "PASS POBS browser: audience lobby QR + public link in HOST/4 personal OBS, link-only PLAYER copy/fallback without media calls, both themes and real audience join/start; PLAYER draft/auto-submit/privacy, 4 stubbed cameras x 5 OBS, stable camera/media nodes, independent mixer/opt-out, revocation, one metadata request, cleanup. Real WebRTC/OBS Studio remain manual."
+      ]
+    }
+  ],
+  "protectedFilesChanged": [],
+  "completedAt": "2026-12-14T18:23:47.771Z",
+  "summary": {
+    "acceptancePassed": 2,
+    "acceptanceFailed": 0,
+    "diagnosticsWithFindings": 0,
+    "protectedFilesUnchanged": true
+  }
+}

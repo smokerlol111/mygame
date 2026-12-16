@@ -107,9 +107,12 @@ function runtime(t, key) {
 
 function socketHandlers(value) {
   const handlers = new Map();
+  const disconnectHandlers=[];
   const socket = {
     id: 'isolated-registration', data: {}, join() {}, leave() {},
+    use(handler) { assert.equal(typeof handler,'function'); },
     on(event, handler) {
+      if(event==='disconnect'){disconnectHandlers.push(handler);if(!handlers.has(event))handlers.set(event,handler);return;}
       assert.equal(handlers.has(event), false, event + ': duplicate registration');
       handlers.set(event, handler);
     },
@@ -117,6 +120,7 @@ function socketHandlers(value) {
   const registrations = value.io.sockets.listeners('connection');
   assert.equal(registrations.length, 1);
   registrations[0](socket);
+  assert.equal(disconnectHandlers.length,3,'room, cameras and personal OBS each register one cleanup handler');
   return {
     handlers,
     call(event, payload) {
@@ -137,7 +141,9 @@ test('all 87 existing, 18 classic and 2 board-generation commands are registered
     'classicSubmitAnswer', 'classicJudgeAnswer', 'classicReveal', 'classicNextQuestion',
     'classicMediaControl', 'classicCloseRoom', 'classicSaveDraft', 'classicContinue', 'classicRevealNextPlace', 'classicRandomPool'];
   assert.equal(expectedEvents.length, 87);
-  assert.deepEqual([...handlers.keys()].sort(), [...expectedEvents, ...classicEvents, 'boardRandomOptions','boardRandomPreview'].sort());
+  const cameraEvents=['cameraCapabilities','cameraSubscribe','cameraPrepare','cameraPublisherConnect','cameraStop','cameraControl','cameraReceiverStatus','cameraUnsubscribe'];
+  const obsEvents=['playerObsConfigure','playerObsStreaming','playerObsSettings','playerObsRotate','playerObsDraft','playerObsUnsubscribe'];
+  assert.deepEqual([...handlers.keys()].sort(), [...expectedEvents, ...classicEvents, ...cameraEvents, ...obsEvents, 'boardRandomOptions','boardRandomPreview'].sort());
   assert.deepEqual(['SIGTERM', 'SIGINT'].map(signal => process.listenerCount(signal)), signals,
     'construction must not install process shutdown hooks');
 });

@@ -1,0 +1,136 @@
+﻿{
+    "source":  "87ea23b371047a79104084ee940ca1f1c1c52f36",
+    "branch":  "dev_idiot",
+    "base":  "261bf02f1ca90e0b0cbfcf6a82dbd99f8ceaa75b",
+    "files":  [
+                  {
+                      "file":  "public/classic-media/school-2026-12-17/.gitkeep",
+                      "bytes":  0,
+                      "gitBlob":  "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+                      "sourceMatches":  true
+                  },
+                  {
+                      "file":  "public/classic-media/school-2026-12-17/school_q08_shark_skin.jpg",
+                      "bytes":  141615,
+                      "gitBlob":  "99bcadbfbb6b1032cfa4377f60e76d55c5621817",
+                      "sourceMatches":  true,
+                      "width":  1379,
+                      "height":  1014,
+                      "decoded":  true
+                  },
+                  {
+                      "file":  "public/classic-media/school-2026-12-17/school_q09_polar_bear.jpg",
+                      "bytes":  83637,
+                      "gitBlob":  "0b9b4d6502e3af123808167478ae67fc1e03ec2a",
+                      "sourceMatches":  true,
+                      "width":  1200,
+                      "height":  797,
+                      "decoded":  true
+                  },
+                  {
+                      "file":  "public/classic-media/school-2026-12-17/school_q12_jack_compass.jpg",
+                      "bytes":  92182,
+                      "gitBlob":  "20e0cccdb213afbe1166ce883e47d7d833b32584",
+                      "sourceMatches":  true,
+                      "width":  1620,
+                      "height":  1220,
+                      "decoded":  true
+                  },
+                  {
+                      "file":  "public/classic-media/school-2026-12-17/school_q14_hogwarts.jpg",
+                      "bytes":  172549,
+                      "gitBlob":  "3b17c2e8df4fa349014fde337980e32cc9f1a823",
+                      "sourceMatches":  true,
+                      "width":  1374,
+                      "height":  1024,
+                      "decoded":  true
+                  },
+                  {
+                      "file":  "public/classic-media/school-2026-12-17/school_q16_capibarista.jpg",
+                      "bytes":  558276,
+                      "gitBlob":  "b9b6770c83bc133cc20528382d5bca1650405fd8",
+                      "sourceMatches":  true,
+                      "width":  1672,
+                      "height":  941,
+                      "decoded":  true
+                  },
+                  {
+                      "file":  "public/classic-media/school-2026-12-17/school_q17_levelosyped.jpg",
+                      "bytes":  615201,
+                      "gitBlob":  "a16cf1e9ac8b3d14b9b6d6741bfa379e1e6577b0",
+                      "sourceMatches":  true,
+                      "width":  1672,
+                      "height":  941,
+                      "decoded":  true
+                  },
+                  {
+                      "file":  "public/classic-media/school-2026-12-17/school_q18_ballpoint_pen.jpg",
+                      "bytes":  218637,
+                      "gitBlob":  "86e62d564769f9b31f9e1e61635b1b71b2209e9c",
+                      "sourceMatches":  true,
+                      "width":  1920,
+                      "height":  1375,
+                      "decoded":  true
+                  },
+                  {
+                      "file":  "public/classic-media/school-2026-12-17/school_q19_apple.jpg",
+                      "bytes":  467413,
+                      "gitBlob":  "73573dd3e4110ac4e73ef8655391fa496e4fffaf",
+                      "sourceMatches":  true,
+                      "width":  1671,
+                      "height":  941,
+                      "decoded":  true
+                  },
+                  {
+                      "file":  "public/classic-media/school-2026-12-17/school_q20_dice.jpg",
+                      "bytes":  432136,
+                      "gitBlob":  "d34114cec3483dd87817d242fd962a2e1a70b77d",
+                      "sourceMatches":  true,
+                      "width":  1672,
+                      "height":  941,
+                      "decoded":  true
+                  },
+                  {
+                      "file":  "public/classic-media/school-2026-12-17/school_q21_cassette.jpg",
+                      "bytes":  796818,
+                      "gitBlob":  "64beefdc87f229cdc94833a387b55728e5513ee2",
+                      "sourceMatches":  true,
+                      "width":  1672,
+                      "height":  941,
+                      "decoded":  true
+                  },
+                  {
+                      "file":  "public/classic-media/school-2026-12-17/school_q27_clock.jpg",
+                      "bytes":  530046,
+                      "gitBlob":  "2fc496f9b5f0b3cfc1ed472b2acc7f4d9b0fc460",
+                      "sourceMatches":  true,
+                      "width":  1671,
+                      "height":  941,
+                      "decoded":  true
+                  },
+                  {
+                      "file":  "public/classic-media/school-2026-12-17/school_q29_parking.jpg",
+                      "bytes":  364781,
+                      "gitBlob":  "a522972711a60ba1afff96491544bb89649d192b",
+                      "sourceMatches":  true,
+                      "width":  1600,
+                      "height":  900,
+                      "decoded":  true
+                  },
+                  {
+                      "file":  "public/classic-media/school-2026-12-17/school_r1_q04_didukh.jpg",
+                      "bytes":  26694,
+                      "gitBlob":  "ee4a12f1082d544cb0008d58c94f77f5d5d7b03d",
+                      "sourceMatches":  true,
+                      "width":  335,
+                      "height":  597,
+                      "decoded":  true
+                  }
+              ],
+    "totalBytes":  4499985,
+    "checks":  {
+                   "allSourceBlobsMatch":  true,
+                   "gameDefinitionPresentInNewMainCommits":  false,
+                   "all13ImagesDecoded":  true
+               }
+}

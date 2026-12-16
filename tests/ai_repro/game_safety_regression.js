@@ -79,7 +79,9 @@ async function storageRaces() {
   let fixture = JSON.stringify({ seasons: [{ id: 's', name: 'Кубок', status: 'active', championshipRule: 'grand_final' }], games: [] });
   const sandbox = {
     module: { exports: {} }, __dirname: REPO_ROOT, console: { log() {} }, process: { env: { DATA_DIR: '/isolated' } },
+    structuredClone,
     require(id) {
+      if(id==='./server/storage/json-file')return {createJSONStore:()=>({read:()=>JSON.parse(fixture),write:value=>{fixture=JSON.stringify(value);},ensureBackup(){}})};
       if (id === 'fs') return { mkdirSync() {}, existsSync: () => true, readFileSync: () => fixture, writeFileSync: (_, value) => { fixture = value; } };
       return require(id);
     },

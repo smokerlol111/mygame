@@ -1,0 +1,1 @@
+PASS: unannounced score/rank/answers absent from PLAYER, OBS and audience payloads, late joins/reconnect/paused state; full HOST state; season placeholders and private/public history; restart and in-flight save protection.

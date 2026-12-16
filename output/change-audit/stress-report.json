@@ -1,0 +1,170 @@
+{
+  "date": "2026-12-14",
+  "scope": "Isolated localhost sockets. 4 draft senders, 5 OBS metadata receivers and 4 stub publishers per room. No browser rendering/WebRTC/GPU/Render billing in this test.",
+  "rows": [
+    {
+      "rooms": 1,
+      "audiencePerRoom": 0,
+      "totalSocketsAtLoad": 14,
+      "elapsedMs": 32583,
+      "steadyMs": 30000,
+      "draftCommands": 456,
+      "rateRejections": 0,
+      "privateMessages": 640,
+      "publicMessages": 53,
+      "privacyLeaks": 0,
+      "audienceAnswers": 0,
+      "draftAckMs": {
+        "median": 0.9643999999989319,
+        "p95": 1.8911000000007334,
+        "max": 2.681500000000142
+      },
+      "buzzMs": {
+        "samples": 20,
+        "median": 92.609800000002,
+        "p95": 106.59230000000025,
+        "max": 106.59230000000025
+      },
+      "steadyServer": {
+        "cpuMs": 766,
+        "rssBytes": 72384512,
+        "heapBytes": 14783616,
+        "eventLoop": {
+          "meanMs": 15.58144873629783,
+          "p95Ms": 16.564223,
+          "maxMs": 25.853951
+        },
+        "websocketPayloadBytes": 6916992
+      },
+      "cleanup": {
+        "rooms": 0,
+        "sockets": 0,
+        "rssBytes": 73113600,
+        "heapBytes": 14836168
+      }
+    },
+    {
+      "rooms": 1,
+      "audiencePerRoom": 100,
+      "totalSocketsAtLoad": 114,
+      "elapsedMs": 33217,
+      "steadyMs": 30000,
+      "draftCommands": 456,
+      "rateRejections": 0,
+      "privateMessages": 652,
+      "publicMessages": 56,
+      "privacyLeaks": 0,
+      "audienceAnswers": 100,
+      "draftAckMs": {
+        "median": 1.0313999999998487,
+        "p95": 2.133800000003248,
+        "max": 5.021399999997811
+      },
+      "buzzMs": {
+        "samples": 20,
+        "median": 96.4881000000023,
+        "p95": 105.3585999999923,
+        "max": 105.3585999999923
+      },
+      "steadyServer": {
+        "cpuMs": 1126,
+        "rssBytes": 81477632,
+        "heapBytes": 19126032,
+        "eventLoop": {
+          "meanMs": 15.681329496881496,
+          "p95Ms": 17.055743,
+          "maxMs": 30.572543
+        },
+        "websocketPayloadBytes": 6916908
+      },
+      "cleanup": {
+        "rooms": 0,
+        "sockets": 0,
+        "rssBytes": 82997248,
+        "heapBytes": 21159760
+      }
+    },
+    {
+      "rooms": 1,
+      "audiencePerRoom": 300,
+      "totalSocketsAtLoad": 314,
+      "elapsedMs": 36381,
+      "steadyMs": 30000,
+      "draftCommands": 456,
+      "rateRejections": 0,
+      "privateMessages": 652,
+      "publicMessages": 56,
+      "privacyLeaks": 0,
+      "audienceAnswers": 300,
+      "draftAckMs": {
+        "median": 0.9857000000047265,
+        "p95": 3.1607999999978347,
+        "max": 12.364100000006147
+      },
+      "buzzMs": {
+        "samples": 20,
+        "median": 98.48709999999846,
+        "p95": 105.65550000000803,
+        "max": 105.65550000000803
+      },
+      "steadyServer": {
+        "cpuMs": 1312,
+        "rssBytes": 84271104,
+        "heapBytes": 25161040,
+        "eventLoop": {
+          "meanMs": 15.594925487603305,
+          "p95Ms": 17.154047,
+          "maxMs": 29.982719
+        },
+        "websocketPayloadBytes": 6916950
+      },
+      "cleanup": {
+        "rooms": 0,
+        "sockets": 0,
+        "rssBytes": 97443840,
+        "heapBytes": 25784816
+      }
+    },
+    {
+      "rooms": 2,
+      "audiencePerRoom": 150,
+      "totalSocketsAtLoad": 328,
+      "elapsedMs": 36365,
+      "steadyMs": 30000,
+      "draftCommands": 912,
+      "rateRejections": 0,
+      "privateMessages": 1304,
+      "publicMessages": 112,
+      "privacyLeaks": 0,
+      "audienceAnswers": 300,
+      "draftAckMs": {
+        "median": 1.2559000000037486,
+        "p95": 2.5848000000114553,
+        "max": 14.514199999990524
+      },
+      "buzzMs": {
+        "samples": 40,
+        "median": 93.68979999999283,
+        "p95": 106.83739999998943,
+        "max": 106.97390000001178
+      },
+      "steadyServer": {
+        "cpuMs": 1828,
+        "rssBytes": 90513408,
+        "heapBytes": 27167264,
+        "eventLoop": {
+          "meanMs": 15.806189215932912,
+          "p95Ms": 16.908287,
+          "maxMs": 38.797311
+        },
+        "websocketPayloadBytes": 13833837
+      },
+      "cleanup": {
+        "rooms": 0,
+        "sockets": 0,
+        "rssBytes": 99086336,
+        "heapBytes": 27954672
+      }
+    }
+  ]
+}

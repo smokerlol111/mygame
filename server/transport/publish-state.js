@@ -1,7 +1,12 @@
 // Transport only: the selected game supplies its public-state builder.
-function createStatePublisher({ io, publicState, getRoomGame }) {
+function createStatePublisher({ io, publicState, getRoomGame, onState = () => {}, onPresence = () => {} }) {
   function emitState(room) {
-    io.to(room.code).emit("state", publicState(room));
+    const state = publicState(room);
+    let viewers = io.to(room.code).except('player-obs-viewers');
+    if (room.hostSocket) viewers = viewers.except(room.hostSocket);
+    viewers.emit("state", state);
+    if (room.hostSocket) io.to(room.hostSocket).emit('state', publicState(room, { forHost: true }));
+    onState(room, state);
     // Hidden service information is sent only to the authenticated HOST socket.
     // Players and the OBS screen never receive the special-cell map.
     if (room.hostSocket)
@@ -14,6 +19,7 @@ function createStatePublisher({ io, publicState, getRoomGame }) {
   }
   function emitPlayerPresence(room, player) {
     if (!room || !player) return;
+    onPresence(room, player);
     // The themed camera row needs presence updates without rebuilding active media.
     const theme = room.uiTheme === undefined ? getRoomGame(room).uiTheme : room.uiTheme;
     const target = theme === "halloween" ? room.code : room.hostSocket;

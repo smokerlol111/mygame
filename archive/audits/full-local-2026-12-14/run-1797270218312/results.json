@@ -1,0 +1,206 @@
+{
+  "clientDate": "2026-12-14",
+  "timezone": "Europe/Kiev",
+  "startedAt": "2026-12-14T17:43:38.523Z",
+  "head": "458fe9fc2ed7e546c6ed23c2c5f0722d58c44398",
+  "workingTree": " M .gitignore\n M CHANGELOG.md\n M README.md\n M docs/OBS_LAYOUT.md\n M docs/PLAYER_LAYOUT.md\n M output/player-layout/player-1920.png\n M output/player-layout/player-390.png\n M output/player-layout/player-answering-other-1920.png\n M output/player-layout/player-answering-other-390.png\n M output/player-layout/player-answering-self-1920.png\n M output/player-layout/player-answering-self-390.png\n M output/player-layout/player-board-1920.png\n M output/player-layout/player-board-390.png\n M output/player-layout/player-board-waiting-1920.png\n M output/player-layout/player-board-waiting-390.png\n M output/player-layout/player-false-start-1920.png\n M output/player-layout/player-false-start-390.png\n M output/player-layout/player-paragraph-1366.png\n M output/player-layout/player-reactions-1920.png\n M output/player-layout/player-reactions-390.png\n M output/player-layout/player-text-only-1920.png\n M output/player-layout/player-text-only-390.png\n M public/common.js\n M public/host.html\n M public/play.html\n M public/player-layout.css\n M public/player-layout.js\n M public/screen.html\n M public/themes/theme.js\n M scripts/archive-completed-games.js\n M server/app.js\n M server/modes/board/first-turn.js\n M server/rooms/handlers.js\n M server/rooms/store.js\n M server/routes.js\n M server/transport/publish-state.js\n M tests/ai_repro/README.md\n M tests/ai_repro/archived_games_regression.js\n M tests/ai_repro/board_random_regression.js\n M tests/ai_repro/board_random_ui.js\n M tests/ai_repro/classic_random_pool_regression.js\n M tests/ai_repro/full_local_suite.js\n M tests/ai_repro/halloween_theme.js\n M tests/ai_repro/lib/edge.js\n M tests/ai_repro/lib/player-theme-layout.js\n M tests/ai_repro/media_live_regression.js\n M tests/ai_repro/numeric_turn_regression.js\n M tests/ai_repro/player_layout.js\n M tests/ai_repro/server_modules_regression.js\n M tests/ai_repro/server_registration_regression.js\n?? archive/audits/full-local-2026-12-14/\n?? docs/PLAYER_OBS.md\n?? docs/VDO_NINJA.md\n?? output/change-audit/\n?? output/player-obs/\n?? output/vdo-ninja/\n?? public/camera-publish.css\n?? public/camera-publish.html\n?? public/camera-publish.js\n?? public/cameras.css\n?? public/cameras.js\n?? public/player-obs.css\n?? public/player-obs.js\n?? scripts/start-vdo-ninja-dev.js\n?? server/cameras/\n?? server/player-obs/\n?? tests/ai_repro/change_audit_regression.js\n?? tests/ai_repro/change_audit_stress.js\n?? tests/ai_repro/final_score_reveal_browser.js\n?? tests/ai_repro/lib/player-obs-fixture.js\n?? tests/ai_repro/player_obs_browser.js\n?? tests/ai_repro/player_obs_load.js\n?? tests/ai_repro/player_obs_regression.js\n?? tests/ai_repro/vdo_cameras_browser.js\n?? tests/ai_repro/vdo_cameras_regression.js\n?? tests/ai_repro/vdo_player_capture.js\n",
+  "node": "v24.19.0",
+  "scope": "Isolated local servers, throwaway JSON storage, jsdom and headless Edge; no live server/Funnel, production database, real Discord, phones or OBS compositor.",
+  "excluded": [
+    "tailscale_media_preflight.js (uses the existing server/Funnel)",
+    "host_review_risks.js without --fixed (expects repaired defects)",
+    "PostgreSQL integration (no isolated PostgreSQL configured)"
+  ],
+  "results": [
+    {
+      "id": "question-topic-index",
+      "command": [
+        "node",
+        "scripts/build-question-topic-index.js",
+        "--verify"
+      ],
+      "lane": "core",
+      "diagnostic": false,
+      "startedAt": "2026-12-14T17:43:38.600Z",
+      "durationMs": 184,
+      "exitCode": 0,
+      "timedOut": false,
+      "launchError": null,
+      "status": "PASS",
+      "log": "question-topic-index.log",
+      "artifacts": "question-topic-index",
+      "tail": [
+        "PASS: approved-entry categories and thematic index verified; immutable bank prefix preserved"
+      ]
+    },
+    {
+      "id": "server-registration",
+      "command": [
+        "node",
+        "--test",
+        "tests/ai_repro/server_registration_regression.js"
+      ],
+      "lane": "core",
+      "diagnostic": false,
+      "startedAt": "2026-12-14T17:43:38.612Z",
+      "durationMs": 1445,
+      "exitCode": 0,
+      "timedOut": false,
+      "launchError": null,
+      "status": "PASS",
+      "log": "server-registration.log",
+      "artifacts": "server-registration",
+      "tail": [
+        "✔ separate server instances keep independent rooms, HOST access and Discord status (42.4206ms)",
+        "ℹ tests 2",
+        "ℹ suites 0",
+        "ℹ pass 2",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 1322.7617"
+      ]
+    },
+    {
+      "id": "classic_random_pool_regression",
+      "command": [
+        "node",
+        "tests/ai_repro/classic_random_pool_regression.js"
+      ],
+      "lane": "core",
+      "diagnostic": false,
+      "startedAt": "2026-12-14T17:43:38.785Z",
+      "durationMs": 2663,
+      "exitCode": 0,
+      "timedOut": false,
+      "launchError": null,
+      "status": "PASS",
+      "log": "classic_random_pool_regression.log",
+      "artifacts": "classic_random_pool_regression",
+      "tail": [
+        "PASS: 271 compatible original questions, exact duplicate filtering, unapproved/special/media exclusions, random unique counts/order, HOST-only access, archived games hidden, random room and private answers, unchanged source data"
+      ]
+    },
+    {
+      "id": "server_modules_regression",
+      "command": [
+        "node",
+        "tests/ai_repro/server_modules_regression.js"
+      ],
+      "lane": "core",
+      "diagnostic": false,
+      "startedAt": "2026-12-14T17:43:41.450Z",
+      "durationMs": 2021,
+      "exitCode": 0,
+      "timedOut": false,
+      "launchError": null,
+      "status": "PASS",
+      "log": "server_modules_regression.log",
+      "artifacts": "server_modules_regression",
+      "tail": [
+        "PASS: page/static routes, no-cache headers, catalog, HOST access and public answer/special-cell secrecy",
+        "PASS: HOST authorization, default/unknown/explicit game selection, live health room count and seasons API"
+      ]
+    },
+    {
+      "id": "static-preflight",
+      "command": [
+        "node",
+        "tests/ai_repro/full_local_suite.js",
+        "--static"
+      ],
+      "lane": "core",
+      "diagnostic": false,
+      "startedAt": "2026-12-14T17:43:38.583Z",
+      "durationMs": 15285,
+      "exitCode": 0,
+      "timedOut": false,
+      "launchError": null,
+      "status": "PASS",
+      "log": "static-preflight.log",
+      "artifacts": "static-preflight",
+      "tail": [
+        "PASS: syntax of 121 JavaScript files and 6 inline scripts; 12 game JSON files parse; git diff --check"
+      ]
+    },
+    {
+      "id": "archived_games_regression",
+      "command": [
+        "node",
+        "tests/ai_repro/archived_games_regression.js"
+      ],
+      "lane": "core",
+      "diagnostic": false,
+      "startedAt": "2026-12-14T17:43:53.870Z",
+      "durationMs": 6880,
+      "exitCode": 0,
+      "timedOut": false,
+      "launchError": null,
+      "status": "PASS",
+      "log": "archived_games_regression.log",
+      "artifacts": "archived_games_regression",
+      "tail": [
+        "Verify: 152 ZIP entries",
+        "PASS: immutable game copies, question bank, every ZIP entry and ZIP SHA-256",
+        "PASS: nine original game packs, 516 records, all triplet/cat prompts and answers, immutable bank prefix with appendable approved entries and 152 verified ZIP entries",
+        "PASS: current HOST catalog, season controls remain available, all nine archived IDs blocked, bank/ZIP private and server healthy",
+        "PASS: adding a future enabled game works alongside nine archived packs; archived IDs never start the fallback game"
+      ]
+    },
+    {
+      "id": "numeric_turn_regression",
+      "command": [
+        "node",
+        "tests/ai_repro/numeric_turn_regression.js"
+      ],
+      "lane": "core",
+      "diagnostic": false,
+      "startedAt": "2026-12-14T17:43:43.472Z",
+      "durationMs": 35515,
+      "exitCode": 0,
+      "timedOut": false,
+      "launchError": null,
+      "status": "PASS",
+      "log": "numeric_turn_regression.log",
+      "artifacts": "numeric_turn_regression",
+      "tail": [
+        "PASS: turn rotation with/without a winner, wraparound, one/zero players and repeated-finish guards",
+        "Waiting for the real 30-second numeric timer with no submissions...",
+        "PASS: isolated server, real timer, nobody answers -> next player chooses, tile used, scores unchanged",
+        "PASS: isolated server, B chooses -> A wins +300 -> C chooses next"
+      ]
+    },
+    {
+      "id": "board_random_regression",
+      "command": [
+        "node",
+        "tests/ai_repro/board_random_regression.js"
+      ],
+      "lane": "core",
+      "diagnostic": false,
+      "startedAt": "2026-12-14T17:43:40.058Z",
+      "durationMs": 64101,
+      "exitCode": 0,
+      "timedOut": false,
+      "launchError": null,
+      "status": "PASS",
+      "log": "board_random_regression.log",
+      "artifacts": "board_random_regression",
+      "tail": [
+        "PASS: all 540 topic references, 8 themes, 100 unique 50-cell boards, source prompts/answers, difficulty rows, all supported formats and scaled reveal/triplet values",
+        "PASS random-board-8e86a454-6d36-4514-b5de-5d6834900aab: round 1, 25 cumulative cells",
+        "PASS random-board-8e86a454-6d36-4514-b5de-5d6834900aab: round 2, 50 cumulative cells",
+        "PASS: HOST authorization, generated-game HTTP privacy, empty archived menu, bounded previews, active-room retention and replay, room cleanup and all 50 cells/start/6 audience questions/final"
+      ]
+    }
+  ],
+  "protectedFilesChanged": [],
+  "completedAt": "2026-12-14T17:44:44.250Z",
+  "summary": {
+    "acceptancePassed": 8,
+    "acceptanceFailed": 0,
+    "diagnosticsWithFindings": 0,
+    "protectedFilesUnchanged": true
+  }
+}

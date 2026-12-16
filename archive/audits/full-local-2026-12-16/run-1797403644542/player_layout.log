@@ -1,0 +1,30 @@
+AssertionError [ERR_ASSERTION]: 1920/null/text/result: revealing the answer cannot move text/media/action/scores
++ actual - expected
+
+  {
+    action: {
+      bottom: 1000.15625,
++     height: 97.1875,
+-     height: 89.09375,
+      left: 23.671875,
+      right: 1884.0625,
++     top: 902.96875,
+-     top: 911.0625,
+      width: 1860.390625,
+      x: 23.671875,
++     y: 902.96875
+-     y: 911.0625
+    },
+    media: {
+      bottom: 894.875,
+      height: 576.734375,
+      left: 23.671875,
+
+    at main (C:\Users\user\smokerlol-local\tests\ai_repro\player_layout.js:224:48) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: [Object],
+  expected: [Object],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}

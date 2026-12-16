@@ -19,12 +19,12 @@ function filesIn(directory) {
 }
 
 function staticChecks() {
-  const files = ['server.js', 'start.js', 'storage.js', 'public/common.js', 'voice-bot/bot.js']
+  const files = [...new Set(['server.js', 'start.js', 'storage.js', 'public/common.js', 'voice-bot/bot.js']
     .map(file => path.join(ROOT, file))
     .concat(filesIn(path.join(ROOT, 'server')), filesIn(path.join(ROOT, 'tests/ai_repro')),
       filesIn(path.join(ROOT, 'scripts')),
-      filesIn(path.join(ROOT, 'public/themes')), filesIn(path.join(ROOT, 'public/classic')), [path.join(ROOT,'public/board-random.js')])
-    .filter(file => file.endsWith('.js'));
+      filesIn(path.join(ROOT, 'public')))
+    .filter(file => file.endsWith('.js')))];
   for (const file of files) {
     const check = spawnSync(process.execPath, ['--check', file], { encoding: 'utf8', windowsHide: true });
     if (check.status !== 0) throw new Error(path.relative(ROOT, file) + '\n' + check.stderr);
@@ -75,6 +75,7 @@ const jobs = [
   script('board_random_regression'),
   script('board_random_ui','board_random_ui',[],'browser'),
   script('classic_ui_regression', 'classic_ui_regression', [], 'browser'),
+  script('classic_layout_browser', 'classic_layout_browser', [], 'browser'),
   { id: 'server-lifecycle', lane: 'core', args: ['--test', 'tests/ai_repro/server_lifecycle_regression.js'] },
   { id: 'discord-voice', lane: 'core', args: ['--test', 'tests/ai_repro/discord_voice_regression.js'] },
   script('server_modules_regression'), script('game_safety_regression'), script('numeric_turn_regression'),
@@ -83,6 +84,15 @@ const jobs = [
   { ...script('all_games_smoke'), timeoutMs: 900000 },
   script('audience_rejoin_security'), script('season_grand_final'), script('season_wild_card'),
   script('player_join_regression'), script('host_reload_repro'), script('host_review_risks', 'host_review_risks', ['--fixed']),
+  script('number_auto_submit_regression'),script('vdo_cameras_regression'),script('player_obs_regression'),script('change_audit_regression'),
+  { id:'storage-durability',lane:'core',args:['--test','tests/ai_repro/storage_durability_regression.js'] },
+  script('final_state_privacy_regression'), script('manual_buzz_regression'),
+  script('player_layout','player_layout',[],'browser'),script('obs_standard_layout','obs_standard_layout',[],'browser'),
+  script('player_video_button_regression','player_video_button_regression',[],'browser'),
+  script('vdo_cameras_browser','vdo_cameras_browser',[],'browser'),script('vdo_player_capture','vdo_player_capture',[],'browser'),
+  script('final_score_reveal_browser','final_score_reveal_browser',[],'browser'),script('player_obs_browser','player_obs_browser',[],'browser'),
+  script('obs_media_lifecycle_browser','obs_media_lifecycle_browser',[],'browser'),
+  script('obs_presentation_browser','obs_presentation_browser',[],'browser'),
   script('host_live_updates', 'host_live_updates', ['--browser', '--liveness'], 'browser'),
   script('halloween_theme', 'halloween_theme', ['--screenshots', '--traffic'], 'browser'),
   script('player_join_theme', 'player_join_theme', ['--browser'], 'browser'),

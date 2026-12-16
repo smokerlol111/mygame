@@ -1,0 +1,1 @@
+PASS: actual Calculate result hides scores immediately; 0..4 official place reveals restore only announced scores in PLAYER, legacy HOST OBS and all four personal OBS, both themes; season name-only ranking resets visibility; HOST and scoring unchanged.

@@ -1,0 +1,15 @@
+READY screen 0
+READY screen 1
+READY screen 2
+READY screen 3
+READY screen 4
+STAGE duel
+STAGE image
+STAGE audio
+STAGE Audio Reveal
+STAGE video STOP
+{
+  "screens": 5,
+  "findings": []
+}
+PASS: HOST + four personal OBS: readable duel, image/question identity, audio timeline and native HOST play/pause/seek without media reload

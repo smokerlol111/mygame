@@ -1,0 +1,155 @@
+{
+  "scope": "Native decode and silent short playback in isolated headless Edge, not a full watch/listen or physical OBS.",
+  "checks": [
+    {
+      "src": "/media/cinema_r1_malyovani_emotsii_300_hotaru_ice.jpg",
+      "kind": "image",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "src": "/media/cinema_r1_malyovani_emotsii_400_bad.mp3",
+      "kind": "audio",
+      "duration": 18.2,
+      "time": 0.110149
+    },
+    {
+      "src": "/media/sami_r1_c2_200_night_at_museum.jpg",
+      "kind": "image",
+      "width": 2172,
+      "height": 724
+    },
+    {
+      "src": "/media/sami_r1_c2_300_jordan.jpg",
+      "kind": "image",
+      "width": 1916,
+      "height": 1069
+    },
+    {
+      "src": "/media/sami_r1_c2_400_jack_sparrow_stop.mp4",
+      "kind": "video",
+      "duration": 10.067007,
+      "time": 0.110154,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "src": "/media/sami_r1_c3_300_alfred_tea_stop.mp4",
+      "kind": "video",
+      "duration": 21.666984,
+      "time": 0.110236,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "src": "/media/sami_r1_c3_500_armageddon_reveal.mp3",
+      "kind": "audio",
+      "duration": 16.2,
+      "time": 0.110211
+    },
+    {
+      "src": "/media/sami_r1_c4_100_saw_hello_zepp.mp3",
+      "kind": "audio",
+      "duration": 12.4,
+      "time": 0.118312
+    },
+    {
+      "src": "/media/sami_r1_c4_400_dictator_stop.mp4",
+      "kind": "video",
+      "duration": 15.04,
+      "time": 0.115433,
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "src": "/media/sami_r1_c5_100_snatch.jpg",
+      "kind": "image",
+      "width": 1628,
+      "height": 400
+    },
+    {
+      "src": "/media/sami_r1_c5_400_pulp_fiction_trophy.jpg",
+      "kind": "image",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "src": "/media/sami_r1_c5_500_shutter_island_stop.mp4",
+      "kind": "video",
+      "duration": 23.314989,
+      "time": 0.110112,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "src": "/media/sami_naprosylysia_r2_c1_200_fallout.jpg",
+      "kind": "image",
+      "width": 1872,
+      "height": 1842
+    },
+    {
+      "src": "/media/sami_naprosylysia_r2_c1_400_prison_break.mp4",
+      "kind": "video",
+      "duration": 45.32,
+      "time": 0.11123,
+      "width": 854,
+      "height": 480
+    },
+    {
+      "src": "/media/sami_naprosylysia_r2_c2_400_suits.mp3",
+      "kind": "audio",
+      "duration": 30,
+      "time": 0.109678
+    },
+    {
+      "src": "/media/sami_naprosylysia_r2_c2_800_joel_ellie.jpg",
+      "kind": "image",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "src": "/media/sami_naprosylysia_r2_c3_200_dexter.jpg",
+      "kind": "image",
+      "width": 600,
+      "height": 800
+    },
+    {
+      "src": "/media/sami_naprosylysia_r2_c3_800_wednesday.jpg",
+      "kind": "image",
+      "width": 1279,
+      "height": 720
+    },
+    {
+      "src": "/media/sami_naprosylysia_r2_c3_1000_sandman.mp4",
+      "kind": "video",
+      "duration": 61.966667,
+      "time": 0.111413,
+      "width": 1120,
+      "height": 480
+    },
+    {
+      "src": "/media/sami_naprosylysia_r2_c4_200_smelly_cat.mp3",
+      "kind": "audio",
+      "duration": 14.024853,
+      "time": 0.109633
+    },
+    {
+      "src": "/media/sami_naprosylysia_r2_c4_400_charlie.jpg",
+      "kind": "image",
+      "width": 800,
+      "height": 440
+    },
+    {
+      "src": "/media/sami_naprosylysia_r2_c5_400_abby.jpg",
+      "kind": "image",
+      "width": 1279,
+      "height": 720
+    },
+    {
+      "src": "/media/sami_naprosylysia_r2_c5_800_cheap_thrills.mp3",
+      "kind": "audio",
+      "duration": 20.7,
+      "time": 0.109638
+    }
+  ]
+}

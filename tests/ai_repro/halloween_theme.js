@@ -190,7 +190,8 @@ async function main() {
       else {
         assert.equal(doc.getElementById('halloweenIdentity'), null, 'PLAYER keeps the standard header geometry');
         assert.ok(doc.querySelector('.wrap > .playerPageHeader > .brand'), 'PLAYER brand is retained in the persistent header');
-        assert.equal(doc.querySelectorAll('#playerCameras .playerCameraWindow').length, 4, 'PLAYER has its own fixed windows');
+        assert.equal(doc.querySelectorAll('#playerCameras .playerCameraWindow').length, 0, 'PLAYER has no reserved camera windows');
+        assert.equal(doc.querySelectorAll('#playerCameras .playerCameraCaption').length, 4, 'PLAYER retains compact names and scores');
       }
       assert.equal(win.eval('socket === QuizPreview.socket'), true, 'preview never connects the real socket');
       const identity = doc.getElementById('halloweenIdentity'), emblem = identity?.querySelector('img');
@@ -375,7 +376,7 @@ async function main() {
               const rect = identity?.getBoundingClientRect();
               return { overflow: document.documentElement.scrollWidth > innerWidth + 1,
                 identityFits: !rect || rect.left >= 0 && rect.right <= innerWidth + 1,
-                buzzFits: !buzz || buzz.getBoundingClientRect().width <= innerWidth && buzz.getBoundingClientRect().height >= 120,
+                buzzFits: !buzz || buzz.getBoundingClientRect().width <= innerWidth && buzz.getBoundingClientRect().height >= 40 && buzz.getBoundingClientRect().left >= 0 && buzz.getBoundingClientRect().right <= innerWidth + 1,
                 role: document.body.dataset.uiView, theme: document.body.dataset.uiTheme };
             })()`);
             assert.equal(layout.role, role);

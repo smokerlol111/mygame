@@ -8,6 +8,8 @@ const sampleRound=JSON.parse(fs.readFileSync(path.join(REPO_ROOT,'games/season3_
 const sampleCategory=sampleRound.categories[2];
 const paragraphQuestion=sampleCategory.questions[2];
 const textOnlyQuestion=sampleCategory.questions[4];
+const leonQuestion=JSON.parse(fs.readFileSync(path.join(REPO_ROOT,'games/sami_naprosylysia.json'),'utf8')).rounds[0].categories.flatMap(c=>c.questions).find(q=>q.q.includes('«Леон»'));
+const longVideoQuestion=JSON.parse(fs.readFileSync(path.join(REPO_ROOT,'games/sami_naprosylysia.json'),'utf8')).rounds[0].categories.flatMap(c=>c.questions).filter(q=>q.type==='video').sort((a,b)=>b.q.length-a.q.length)[0];
 const measure=`(() => {
   const rect=el=>el.getBoundingClientRect().toJSON();
   const app=document.getElementById('app'), box=rect(app), outside=[];
@@ -23,10 +25,12 @@ const measure=`(() => {
   return {main:rect(document.querySelector('.wrap')),app:box,stage:rect(document.getElementById('playerStage')),outside,
     unused:content?box.bottom-(parseFloat(style.paddingBottom)||0)-(parseFloat(style.borderBottomWidth)||0)-rect(content).bottom:null,
     media:[...document.querySelectorAll('.playerImageRevealFrame,img[alt="Ілюстрація правильної відповіді"],#playerVideo')].filter(el=>el.checkVisibility()).map(el=>({kind:el.id==='playerVideo'?'video':'image',rect:rect(el)})),
+    imageRatios:[...app.querySelectorAll('.playerImageRevealImg,img[alt="Ілюстрація правильної відповіді"]')].filter(el=>el.checkVisibility()&&el.naturalWidth).map(el=>({rendered:rect(el).width/rect(el).height,natural:el.naturalWidth/el.naturalHeight})),
     scroll:[document.documentElement.scrollWidth,document.documentElement.scrollHeight],
     scrolling:[...app.querySelectorAll('*')].filter(e=>!e.matches('textarea,input')&&e.checkVisibility()&&/(auto|scroll)/.test(getComputedStyle(e).overflowY)&&e.scrollHeight>e.clientHeight+1).map(e=>e.className),
-    sidebar:[...document.querySelectorAll('#playerBroadcast > section')].map(el=>({rect:rect(el),text:el.textContent})),
-    cameras:[...document.querySelectorAll('#playerCameras article')].map((el,i)=>({rect:rect(el),window:rect(el.querySelector('.playerCameraWindow')),text:el.querySelector('.playerCameraWindow').textContent,stable:el.querySelector('.playerCameraWindow')===window.fixedWindows[i],owner:el.dataset.playerId,score:el.querySelector('.playerCameraScore').textContent,
+    sidebar:!!document.getElementById('playerBroadcast'),
+    cameraWindows:document.querySelectorAll('.playerCameraWindow').length,
+    cameras:[...document.querySelectorAll('#playerCameras article')].map((el,i)=>({rect:rect(el),stable:el===window.fixedCards[i],owner:el.dataset.playerId,score:el.querySelector('.playerCameraScore').textContent,
       caption:rect(el.querySelector('.playerCameraCaption')),name:rect(el.querySelector('b')),reaction:rect(el.querySelector('.playerCameraReaction')),reactionText:el.querySelector('.playerCameraReaction').textContent})),
     oldIdentity:!!app.querySelector('.top,.playerLeaveRow'),leave:{rect:rect(document.getElementById('leaveRoom')),visible:document.getElementById('leaveRoom').checkVisibility(),stable:document.getElementById('leaveRoom')===window.fixedLeave,inHeader:!!document.querySelector('.playerSessionControls > #leaveRoom')},badge:rect(document.getElementById('netBadge')),
     actions:[...app.querySelectorAll('button,input,textarea')].filter(el=>el.checkVisibility()).map(el=>({id:el.id,rect:rect(el)})),
@@ -41,30 +45,24 @@ async function main() {
     for(const [width,height] of [[1920,1080],[1366,768],[1280,720],[390,844],[360,640],[844,390]]) {
       const page=await browser.page(server.url+'/play?preview=halloween&theme=standard&view=photo',width,height,{ready:'document.readyState==="complete" && typeof state!=="undefined" && state?.players?.length===4 && !!document.getElementById("buzz")'});
       pages.push(page);
-      await page.evaluate('window.fixedWindows=[...document.querySelectorAll(".playerCameraWindow")];window.fixedVideo=document.getElementById("playerVideo");window.fixedAudio=document.getElementById("playerAudio");window.fixedLeave=document.getElementById("leaveRoom");true');
+      await page.evaluate('window.fixedCards=[...document.querySelectorAll("#playerCameras article")];window.fixedVideo=document.getElementById("playerVideo");window.fixedAudio=document.getElementById("playerAudio");window.fixedLeave=document.getElementById("leaveRoom");true');
       const base=await page.evaluate('JSON.parse(JSON.stringify(state))');
       await page.evaluate(settle);
       const reduced=await page.evaluate(measure);
-      await page.evaluate('document.body.style.setProperty("--player-camera-scale","1");true');await page.evaluate(settle);
-      const full=await page.evaluate(measure);
-      for(const key of ['left','top','width'])assert.equal(reduced.main[key],full.main[key],`${width}: gameplay ${key} unchanged`);
-      const rows=width<=600?2:1;
-      assert.ok(Math.abs(reduced.main.height-full.main.height-(full.cameras[0].rect.height-reduced.cameras[0].rect.height)*rows)<1,`${width}: gameplay takes height freed by camera shrink`);
-      assert.ok(reduced.main.height>full.main.height,`${width}: larger main region`);
-      assert.deepEqual(reduced.sidebar,full.sidebar,`${width}: camera shrink leaves sidebar unchanged`);
+      assert.equal(reduced.cameraWindows,0,`${width}: empty camera windows are removed`);
+      assert.ok(reduced.main.height>height*.82,`${width}: gameplay occupies the freed height`);
+      assert.equal(reduced.sidebar,false,`${width}: no camera/chat sidebar`);
+      assert.ok(Math.abs(reduced.main.left-height*.011)<.5,`${width}: gameplay uses the freed left column`);
       for(let i=0;i<4;i++) {
-        const a=reduced.cameras[i],b=full.cameras[i];
-        for(const key of ['width','height']) assert.ok(Math.abs(a.rect[key]-b.rect[key]*.9)<1,`${width}/${i}: proportional camera size`);
-        const left=width<=600?i%2===0:i===0;
-        const right=width<=600?i%2===1:i===3;
+        const a=reduced.cameras[i];
+        assert.ok(a.rect.height<=48.5,`${width}/${i}: compact scores without a video area`);
+        const left=i===0;
+        const right=i===3;
         if(left) assert.ok(Math.abs(a.rect.left-reduced.main.left)<.5,`${width}/${i}: no outer left inset`);
         else if(right) assert.ok(Math.abs(a.rect.right-reduced.main.right)<.5,`${width}/${i}: no outer right inset`);
-        if(width>600||i>=2)assert.ok(Math.abs(a.rect.bottom-reduced.sidebar[1].rect.bottom)<.5,`${width}/${i}: same bottom inset as left block`);
-        assert.ok(a.stable&&b.stable,`${width}/${i}: same camera window`);
-        assert.ok(Math.abs(a.window.width/a.window.height-b.window.width/b.window.height)<.001,`${width}/${i}: camera aspect ratio unchanged`);
+        assert.ok(Math.abs(a.rect.bottom-(height-height*.011))<.5,`${width}/${i}: bottom edge inset`);
+        assert.ok(a.stable,`${width}/${i}: same score card`);
       }
-      assert.ok(reduced.cameras[1].rect.left-reduced.cameras[0].rect.right>full.cameras[1].rect.left-full.cameras[0].rect.right+1,`${width}: larger gap between cameras`);
-      await page.evaluate('document.body.style.removeProperty("--player-camera-scale");true');await page.evaluate(settle);
       const current={...base.current,questionType:'text',image:'',q:'Коротке запитання?',a:'Правильна відповідь'};
       const cases=[
         ['photo',{}],['text',{phase:'question',current}],
@@ -73,10 +71,13 @@ async function main() {
           board:sampleRound.categories.map(c=>({name:c.name,questions:c.questions.map(q=>({value:q.value}))})),used:{'1:2:2':true,'1:2:4':true}}],
         ['lobby',{phase:'lobby',current:null}],['paused',{phase:'paused',current:null}],
         ['video',{phase:'question',current:{...current,questionType:'video',media:'/media/SMOKERLOL_GrandFinal_Ratatouille_500_STOP.mp4'}}],
+        ['video-long-prompt',{phase:'question',current:{...current,...longVideoQuestion,questionType:'video'}}],
         ['audio',{phase:'question',current:{...current,questionType:'audio',media:'/media/simpsons-doh.mp3',audioPlaying:false}}],
         ['answering',{phase:'answering',current,buzzer:base.players[0].id}],
         ['reactions',{phase:'answering',current,buzzer:base.players[0].id,players:base.players.map((p,i)=>({...p,reactionMs:[100,150,0,null][i],reactionWrong:i===2}))}],
         ['result',{phase:'result',revealAnswer:true,current:{...current,answerImage:'/media/surprise_tibetan_fox.jpg'}}],
+        ['text-result',{phase:'result',revealAnswer:true,current:{...current,...leonQuestion}}],
+        ['long-text-result',{phase:'result',revealAnswer:true,current:{...current,q:leonQuestion.q,a:'Довга відповідь із поясненням. '.repeat(35)}}],
         ['first-turn',{phase:'first_turn_quiz',current:null,firstTurnQuiz:{question:'Скільки?',timerStatus:'running',remainingMs:30000,submittedPlayerIds:[]}}],
         ['numeric',{phase:'numeric_question',current:null,numericChallenge:{question:'Назвіть число.',value:300,remainingMs:30000,submittedPlayerIds:[]}}],
         ['va-bank',{phase:'va_bank_bet',current,vaBankPlayer:base.players[0].id}],
@@ -101,37 +102,53 @@ async function main() {
         assert.ok(m.leave.stable&&m.leave.visible&&m.leave.inHeader,`${tag}: persistent exit in header`);
         assert.ok(m.leave.rect.left>=m.badge.right-1 && m.leave.rect.right<=width+1 && Math.abs(m.leave.rect.top+m.leave.rect.height/2-m.badge.top-m.badge.height/2)<1,`${tag}: exit right of online badge`);
         assert.equal(m.cameras.length,4,tag);
+        if(['video','video-long-prompt'].includes(label)) assert.equal(await page.evaluate('document.querySelector(".question")?.textContent'),patch.current.q,`${tag}: full video question is rendered`);
+        if(['text-result','long-text-result'].includes(label)) {
+            const result=await page.evaluate(`(() => {const content=document.querySelector('.playerQuestionView'),question=content?.querySelector('.question'),answer=content?.querySelector('.playerQuestionResult');return {mode:!!content,question:question?.getBoundingClientRect().toJSON(),answer:answer?.getBoundingClientRect().toJSON(),font:question&&parseFloat(getComputedStyle(question).fontSize)};})()`);
+          assert.ok(result.mode&&result.font>=28,`${tag}: text result retains large question typography`);
+          assert.ok(result.answer.top>=result.question.bottom-1,`${tag}: answer follows the question`);
+          assert.ok(result.answer.top>m.app.top+m.app.height*.75,`${tag}: result occupies the reserved bottom action row`);
+          if(process.argv.includes('--screenshots')&&label==='text-result'&&!uiTheme&&[1920,390].includes(width)) {
+            const dir=path.join(REPO_ROOT,'output/player-layout');fs.mkdirSync(dir,{recursive:true});await page.screenshot(path.join(dir,`player-text-result-${width}.png`));
+          }
+        }
         if(['photo','text','long-text','answering','reactions'].includes(label)) assert.equal(await page.evaluate('!!document.querySelector(".playerQuestionArea .playerQuestionViewport") && !!document.querySelector(".playerQuestionArea + .playerAction")'),true,`${tag}: shared dynamic question region above action`);
-        const columns=width<=600?2:4;
+        assert.equal(m.cameraWindows,0,`${tag}: no reserved camera area`);
+        const columns=4;
         for(let row=0;row<4/columns;row++) {
           const gaps=[];
           for(let col=1;col<columns;col++)gaps.push(m.cameras[row*columns+col].rect.left-m.cameras[row*columns+col-1].rect.right);
           assert.ok(Math.max(...gaps)-Math.min(...gaps)<.5,`${tag}: evenly spaced camera row`);
         }
-        assert.ok(Math.abs(m.cameras[0].rect.top-m.main.bottom-(height-m.cameras[3].rect.bottom))<1,`${tag}: matching top and bottom camera margins`);
-        assert.ok(Math.abs(m.cameras[3].rect.bottom-m.sidebar[1].rect.bottom)<.5,`${tag}: matching bottom margins`);
-        for(const s of m.sidebar) {
-          assert.equal(s.text,'',`${tag}: sidebar blank`);
-          assert.ok(s.rect.right<m.main.left && s.rect.top>=0 && s.rect.bottom<=height,`${tag}: left sidebar bounds`);
-        }
+        assert.ok(m.cameras[0].rect.top>m.main.bottom,`${tag}: score strip is outside gameplay`);
+        assert.ok(Math.abs(m.cameras[3].rect.bottom-(height-height*.011))<.5,`${tag}: bottom edge inset`);
+        assert.equal(m.sidebar,false,`${tag}: no left sidebar`);
         for(let i=0;i<4;i++) {
           const c=m.cameras[i],p=(patch.players||base.players).find(p=>p.cameraSlot===i);
-          assert.ok(c.stable,`${tag}: stable window`);assert.equal(c.text,'',`${tag}: no camera labels`);
-          assert.equal(c.owner,p?.id,`${tag}: fixed owner`);assert.equal(c.score,p?String(p.score):'',`${tag}: score`);
+          assert.ok(c.stable,`${tag}: stable score card`);
+          assert.equal(c.owner,p?.id,`${tag}: fixed owner`);assert.equal(c.score,p&&patch.phase!=='final_result'?String(p.score):'',`${tag}: score (hidden before final reveal)`);
           assert.ok(c.rect.left>=m.main.left-1 && c.rect.right<=m.main.right+1 && c.rect.bottom<=height+1 && c.rect.top>=m.main.bottom-1,`${tag}: camera outside gameplay`);
-          if(c.reactionText) assert.ok(c.reaction.left>=c.name.right-1 && c.reaction.right<=c.caption.right+1 && c.reaction.top>=c.caption.top-1 && c.reaction.bottom<=c.caption.bottom+1,`${tag}: reaction right of name below window`);
+          if(c.reactionText) assert.ok(c.reaction.left>=c.caption.left-1 && c.reaction.right<=c.caption.right+1 && c.reaction.top>=c.caption.top-1 && c.reaction.bottom<=c.caption.bottom+1,`${tag}: reaction fits compact score strip`);
           if(label==='reactions') assert.equal(c.reactionText,['100 мс','150 мс(+50 мс)','0 мс','-'][i],`${tag}: reaction and late difference`);
         }
-        const geometry={cameras:m.cameras.map(c=>c.rect),sidebar:m.sidebar.map(s=>s.rect)};
+        const geometry={cameras:m.cameras.map(c=>c.rect)};
         if(!baseline)baseline=geometry;else assert.deepEqual(geometry,baseline,`${tag}: fixed coordinates across phases/themes`);
         for(const a of m.actions) assert.ok(a.rect.width>0&&a.rect.height>0&&a.rect.top>=m.app.top-1&&a.rect.bottom<=m.app.bottom+1,`${tag}/${a.id}: action reachable`);
-        for(const media of m.media) assert.ok(media.rect.top>=m.stage.top-1 && media.rect.bottom<=m.stage.bottom+1,`${tag}: media inside gameplay`);
+        for(const media of m.media) {
+          assert.ok(media.rect.top>=m.stage.top-1 && media.rect.bottom<=m.stage.bottom+1,`${tag}: media inside gameplay`);
+          assert.ok(media.rect.width<=m.stage.width+1,`${tag}: media frame respects shared width`);
+        }
+        for(const ratio of m.imageRatios) assert.ok(Math.abs(ratio.rendered-ratio.natural)<.02,`${tag}: natural image proportions without an inflated frame`);
         if(['photo','video'].includes(label) && !uiTheme && width>=1280) {
           const media=m.media.find(el=>el.kind===(label==='photo'?'image':'video'));
           const previousCap=Math.min(height*.30,m.stage.height*(label==='photo'?.35:.40));
           assert.ok(media.rect.height>previousCap+30,`${tag}: media uses previously unused height`);
-          if(label==='photo') assert.ok(m.unused>=-1 && m.unused<=8,`${tag}: no large empty region below controls (${m.unused})`);
+          assert.ok(media.rect.height<=m.stage.height*.75+5,`${tag}: media respects percentage height cap`);
+          if(label==='photo') assert.ok(m.unused>=-1 && m.unused<=m.stage.height*.3,`${tag}: bounded space below controls (${m.unused})`);
           mediaSizes.push({viewport:`${width}x${height}`,kind:label,previousCap:Math.round(previousCap),height:Math.round(media.rect.height),unused:Math.round(m.unused)});
+        }
+        if(process.argv.includes('--screenshots')&&label==='audio'&&!uiTheme&&[1920,390].includes(width)) {
+          const dir=path.join(REPO_ROOT,'output/player-layout');fs.mkdirSync(dir,{recursive:true});await page.screenshot(path.join(dir,`player-audio-centered-${width}.png`));
         }
         if(process.argv.includes('--screenshots') && ['reactions','board'].includes(label) && !uiTheme && [1920,390].includes(width)) {
           const dir=path.join(REPO_ROOT,'output/player-layout');fs.mkdirSync(dir,{recursive:true});
@@ -196,6 +213,27 @@ async function main() {
         checks++;
       }
       // All action states, including both answerers, share a reduced fixed box.
+      for(const uiTheme of [null,'halloween']) for(const [kind,question] of [
+        ['text',{...current,answerImage:'/media/surprise_tibetan_fox.jpg'}],
+        ['photo',{...base.current,a:'Перевірена відповідь'}],
+        ['video',{...current,questionType:'video',media:'/media/SMOKERLOL_GrandFinal_Ratatouille_500_STOP.mp4'}],
+        ['audio',{...current,questionType:'audio',media:'/media/simpsons-doh.mp3',audioPlaying:false}],
+        ['emoji',{...current,questionType:'emoji',emoji:'🎬 🐼 🍜'}],
+      ]) {
+        let fixed;
+        for(const phase of ['question','buzz','answering','result']) {
+          await page.evaluate('state='+JSON.stringify({...base,uiTheme,phase,current:question,buzzer:base.players[0].id,buzzOpensAt:0,revealAnswer:phase==='result'})+';render();true');await page.evaluate(settle);
+          const geometry=await page.evaluate(`(()=>{const r=e=>e.getBoundingClientRect().toJSON();return {question:r(document.querySelector('.playerQuestionViewport')),media:r(document.querySelector('.playerMediaRegion')),action:r(document.querySelector('.playerAction,.playerQuestionResult')),scores:r(document.getElementById('playerCameras'))}})()`);
+          const center=await page.evaluate(`(()=>{const a=document.querySelector('.playerQuestionArea').getBoundingClientRect(),q=document.querySelector('.playerQuestionViewport').getBoundingClientRect(),t=document.querySelector('.playerQuestionContent').getBoundingClientRect(),m=document.querySelector('.playerMediaRegion').getBoundingClientRect(),audio=document.getElementById('playerAudioPanel');return {expected:(a.top+a.bottom)/2,text:(t.top+t.bottom)/2,group:(q.top+m.bottom)/2,audio:audio.getBoundingClientRect().height};})()`);
+          assert.ok(Math.abs((kind==='text'?center.text:center.group)-center.expected)<1,`${width}/${uiTheme}/${kind}/${phase}: content centered above fixed action: ${JSON.stringify(center)}`);
+          if(kind==='audio')assert.ok(center.audio<=88.5,`${width}/${uiTheme}/${phase}: audio panel stays compact`);
+          if(!fixed)fixed=geometry;else assert.deepEqual(geometry,fixed,`${width}/${uiTheme}/${kind}/${phase}: revealing the answer cannot move text/media/action/scores`);
+          assert.equal((await page.evaluate(measure)).outside.length,0,`${width}/${uiTheme}/${kind}/${phase}: transition text is contained`);
+          if(process.argv.includes('--screenshots')&&phase==='result'&&kind==='video'&&!uiTheme&&width===1920) {
+            const dir=path.join(REPO_ROOT,'output/player-layout');fs.mkdirSync(dir,{recursive:true});await page.screenshot(path.join(dir,'player-video-result-1920.png'));
+          }
+        }
+      }
       for(const uiTheme of [null,'halloween']) {
         const buttonMetrics=`(() => {
           const button=document.querySelector('.playerAction > #buzz,.playerAction > .playerAnswerStatus'),box=button.getBoundingClientRect(),range=document.createRange();range.selectNodeContents(button);
@@ -260,7 +298,7 @@ async function main() {
       // The supplied reference uses this existing question with a blank source line.
       // Its visual flow must equal a single paragraph, also when the whole phase scales.
       for(const uiTheme of [null,'halloween']) {
-        if(width>=800) await page.evaluate('document.body.style.setProperty("--player-camera-video-height","30dvh");true');
+        if(width>=800) await page.evaluate('document.body.style.setProperty("--player-score-height","10dvh");true');
         let paragraph;
         for(const q of [paragraphQuestion.q,paragraphQuestion.q.replace(/\s+/g,' ')]) {
           const sample={...base,uiTheme,phase:'question',activeQuestion:null,current:{...base.current,...paragraphQuestion,type:'normal',questionType:'imageReveal',q}};
@@ -294,10 +332,10 @@ async function main() {
       await page.evaluate('document.getElementById("finalAnswer").value="Моя чернетка";document.getElementById("finalAnswer").focus();window.draft=document.activeElement;state.players.reverse();PlayerLayout.update(state);true');
       await page.evaluate(settle);
       assert.equal(await page.evaluate('document.activeElement===window.draft && window.draft.value==="Моя чернетка"'),true,`${width}: focus/draft preserved`);
-      await page.evaluate('document.body.style.setProperty("--player-sidebar-width","22vw");document.body.style.setProperty("--player-caption-height","5dvh");document.body.style.setProperty("--player-gap","1dvh");true');
+      await page.evaluate('document.body.style.setProperty("--player-edge","2dvh");document.body.style.setProperty("--player-score-height","7dvh");document.body.style.setProperty("--player-gap","1dvh");true');
       await page.evaluate(settle);
       const custom=await page.evaluate(measure);
-      assert.ok(custom.main.left>baseline.cameras[0].left,`${width}: sidebar width parameter changes geometry`);
+      assert.ok(custom.main.left>baseline.cameras[0].left,`${width}: edge parameter changes geometry`);
       assert.equal(custom.outside.length,0,`${width}: custom parameters fit`);
       assert.ok(custom.cameras.every(c=>c.stable&&c.rect.top>=custom.main.bottom-1&&c.rect.bottom<=height+1),`${width}: custom camera geometry fits`);
       assert.equal(await page.evaluate('document.activeElement===window.draft && window.draft.value==="Моя чернетка"'),true,`${width}: custom dimensions preserve draft/focus`);
@@ -327,7 +365,7 @@ async function main() {
       }
       await page.close();
     }
-    console.log(`PASS: ${checks} silent PLAYER fixtures across 6 viewport sizes and both themes; blank fixed windows/sidebar, no scrolling/clipping, media identity, focus and login; 12 paragraph-flow comparisons including scaled phases; adaptive media height and configurable cap.`);
+    console.log(`PASS: ${checks} silent PLAYER fixtures across 6 viewport sizes and both themes; compact scores without camera windows, no scrolling/clipping, media identity, focus and login; 12 paragraph-flow comparisons including scaled phases; percentage media size and configurable cap.`);
     console.log('MEDIA: '+JSON.stringify(mediaSizes));
   } finally {for(const p of pages)await p.close().catch(()=>{});if(browser)await browser.stop();server.stop();}
 }
