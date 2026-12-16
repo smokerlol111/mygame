@@ -74,7 +74,7 @@ async function main(){
        if(stage){
         if(stage===1)await native(host,"(async()=>{const e=document.querySelector('audio.quizAudio');e.currentTime=0.2;await new Promise(r=>e.addEventListener('seeked',r,{once:true}));await e.play();return true;})()");
         await command('revealAudioStep');for(const page of [host,player,obs])await until(page,`state.current.revealStage === ${stage}`,'next audio fragment');
-        for(const page of [host,obs]){const v=await read(page);assert.ok(v.paused&&v.time<0.15,'new audio fragment starts paused from zero');}
+        for(const page of [host,obs]){const v=await read(page);assert.ok(v.paused&&v.time<0.15,'new audio fragment starts paused from zero: '+JSON.stringify({game:game.id,stage,role:page===host?'HOST':'OBS',...v}));}
         assert.ok(await player.evaluate("document.querySelector('#playerAudio').paused && document.querySelector('#playerAudio').currentTime<0.15"),'PLAYER fragment resets paused too');
        }
        const last=stage===q.revealValues.length-1;

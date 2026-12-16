@@ -1315,7 +1315,7 @@ function setNetBadge(ok){
         if (state.phase === "paused") {
           h = `<div class="center"><div class="huge">⏸</div><h1>ТЕХНІЧНА ПАУЗА</h1><p class="muted">Гра зупинена. Таймери та дії гравців заблоковано.</p><p>Попередній етап: <b>${GameUI.esc(state.pausedPhase || "—")}</b></p></div>`;
         } else if (state.phase === "lobby") {
-          h = `<h2>Лобі</h2><div class="roomCode">${state.code}</div><p>Гравці відкривають <b>${GameUI.esc(GameUI.publicUrl("/play?room=" + state.code))}</b></p><p>OBS: <b>${GameUI.esc(GameUI.publicUrl("/screen/" + state.code))}</b></p>${hostPlayersHTML(state.players)}<div class="row"><button class="btn" id="start">🎯 Почати розіграш першого ходу</button><button class="btn secondary" id="skipFirst">Пропустити розіграш</button><button class="btn secondary" id="newRoom">Нова кімната</button></div>`;
+          h = `<h2>Лобі</h2><div class="roomCode">${state.code}</div><p>Гравці відкривають <b>${GameUI.esc(GameUI.publicUrl("/play?room=" + state.code))}</b></p><p>OBS: <b id="hostObsLink" style="overflow-wrap:anywhere">${GameUI.esc(GameUI.publicUrl(QuizCameras.hostOBSPath() || "/screen/" + state.code))}</b></p>${hostPlayersHTML(state.players)}<div class="row"><button class="btn" id="start">🎯 Почати розіграш першого ходу</button><button class="btn secondary" id="skipFirst">Пропустити розіграш</button><button class="btn secondary" id="newRoom">Нова кімната</button></div>`;
         } else if (state.phase === "first_turn_quiz") {
           const q = state.firstTurnQuiz || {},
             submitted = q.submittedPlayerIds || [],

@@ -47,6 +47,10 @@ window.QuizTheme = (() => {
     const textEmpty = length('--obs-text-empty-height');
     const mediaMax = length('--obs-media-max-height');
     const mediaEmpty = length('--obs-media-empty-height');
+    // A text-only question gets a larger type size while keeping a compact card.
+    // Set this before measuring, including when media disappears on the next question.
+    const hasMedia = !!media.querySelector('img,video,audio,.emojiQuestion');
+    layout.classList.toggle('obsTextOnly', !hasMedia);
     const content = fitContent(question);
     const style = getComputedStyle(question);
     const horizontal = (parseFloat(style.paddingLeft) || 0) + (parseFloat(style.paddingRight) || 0);
@@ -68,21 +72,44 @@ window.QuizTheme = (() => {
       media.append(mediaContent);
     }
     mediaContent.style.width = `${media.clientWidth}px`;
-    const hasMedia = !!mediaContent.querySelector('img,video,audio,.emojiQuestion');
-    const naturalHeight = mediaContent.scrollHeight;
+    // Native video dimensions may arrive after the initial layout. Fit the
+    // actual frame directly, rather than measuring a clipped flex descendant.
+    const video = mediaContent.querySelector('video');
+    const videoFrame = video?.closest('.media-question') || video?.parentElement;
+    const frameStyle = videoFrame ? getComputedStyle(videoFrame) : null;
+    const insets = axis => frameStyle ? (axis === 'width'
+      ? ['paddingLeft','paddingRight','borderLeftWidth','borderRightWidth']
+      : ['paddingTop','paddingBottom','borderTopWidth','borderBottomWidth'])
+      .reduce((sum,key)=>sum+(parseFloat(frameStyle[key])||0),0) : 0;
+    const ratio = video?.videoWidth && video.videoHeight ? video.videoWidth / video.videoHeight : 16 / 9;
+    const naturalHeight = video ? Math.max(0,media.clientWidth-insets('width')) / ratio + insets('height') : mediaContent.scrollHeight;
     const mediaHeight = Math.max(0, Math.min(hasMedia ? naturalHeight : mediaEmpty,
       mediaMax, available - gap - textHeight));
     media.style.height = `${mediaHeight}px`;
     // Scale the original media block uniformly: portrait and landscape keep their proportions.
-    const scale = naturalHeight ? Math.min(1, mediaHeight / naturalHeight,
-      media.clientWidth / Math.max(1, mediaContent.scrollWidth)) : 1;
+    const fitsMedia = scale => {
+      mediaContent.style.width = `${media.clientWidth / scale}px`;
+      return mediaContent.scrollHeight * scale <= mediaHeight + .5 && mediaContent.scrollWidth * scale <= media.clientWidth + .5;
+    };
+    let scale = 1;
+    if (video) {
+      const frameHeight = Math.max(0, mediaHeight - insets('height') - 1);
+      const frameWidth = Math.min(Math.max(0,media.clientWidth-insets('width')), frameHeight * ratio);
+      video.style.setProperty('--obs-video-fit-width', `${frameWidth}px`);
+      video.style.setProperty('--obs-video-fit-height', `${frameHeight}px`);
+    } else if (naturalHeight && !fitsMedia(1)) {
+      let low=0, high=1;
+      for(let i=0;i<14;i++){const mid=(low+high)/2;if(fitsMedia(mid))low=mid;else high=mid;}
+      scale=Math.max(low,1/16384);fitsMedia(scale);
+    }
     mediaContent.style.transform = `scale(${scale})`;
-    mediaContent.style.left = `${Math.max(0, (media.clientWidth - media.clientWidth * scale) / 2)}px`;
-    mediaContent.style.top = `${Math.max(0, (mediaHeight - naturalHeight * scale) / 2)}px`;
+    mediaContent.style.left = '0px';
+    mediaContent.style.top = `${Math.max(0, (mediaHeight - mediaContent.scrollHeight * scale) / 2)}px`;
     observeFitPanel(group);
     observeFitPanel(media);
   }
   function removeStandardQuestionLayout(app) {
+    app?.querySelector('.obsGameLayout')?.classList.remove('obsTextOnly');
     for (const group of app?.querySelectorAll('.obsQuestionContent') || []) {
       group.querySelector('.obsLayoutMeasure')?.remove();
       for (const panel of group.children) panel.style.removeProperty('height');
@@ -124,7 +151,14 @@ window.QuizTheme = (() => {
   }
   function fitOBS(app, force = false) {
     if (!app) return;
+    if (app.classList.contains('obsPaused')) return;
     const layout = app.querySelector('.obsGameLayout');
+    // Timer/numeric screens use a fitted wrapper; board/layout screens own their geometry.
+    const rootContent = app.querySelector(':scope > .obsFitContent');
+    if (rootContent && (layout || rootContent.querySelector(':scope > .grid'))) {
+      rootContent.replaceWith(...rootContent.childNodes);
+      app.classList.remove('obsFitViewport');
+    }
     for (const panel of fitPanels) if (!app.contains(panel)) {
       fitResizeObserver?.unobserve(panel);
       fitPanels.delete(panel);
@@ -161,8 +195,10 @@ window.QuizTheme = (() => {
     parameters.observe(document.documentElement, {attributes:true, attributeFilter:['style']});
     app.addEventListener('load', () => schedule(true), true);
     app.addEventListener('loadedmetadata', () => schedule(true), true);
+    app.addEventListener('resize', event => { if(event.target instanceof HTMLVideoElement) schedule(true); }, true);
     window.addEventListener('resize', () => schedule(true));
     document.fonts?.ready.then(() => schedule(true));
+    document.fonts?.addEventListener('loadingdone', () => schedule(true));
   }
   function setText(element, value) {
     if (element.textContent !== value) element.textContent = value;

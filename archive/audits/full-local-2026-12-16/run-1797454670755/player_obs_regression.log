@@ -1,0 +1,2 @@
+PASS POBS: four isolated read-only identities, no player/socket/BUZZ effects, private drafts <=4/s, privacy clearing, stale context rejection, accepted first/numeric/final/stakes, token revocation, game metadata secrecy, media 304, cleanup.
+PASS POBS-01: flag off injects no assets or personal subscriptions; keyless game endpoint remains safe.

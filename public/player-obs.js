@@ -22,7 +22,7 @@ window.PlayerOBS=(()=>{
     statusBox.querySelector('.playerObsDraftValue').textContent=draft!==null?`Чернетка ${privateState.draftType?.endsWith('Bet')?'ставки':'відповіді'}: ${draft}`:privateState.typing?'Вводиш відповідь…':'';
     statusBox.querySelector('.playerObsAccepted').textContent=privateState.submitted?`${privateState.acceptedType?.endsWith('Bet')?'Ставку прийнято.':'Відповідь надіслано.'}${privateState.acceptedValue!==null?' Твоє значення: '+privateState.acceptedValue:''}`:'';
     statusBox.querySelector('.playerObsBet').textContent=privateState.bet!==null?`Твоя ставка: ${privateState.bet}`:'';
-    for(const card of document.querySelectorAll('[data-player-id]')){
+    for(const card of document.querySelectorAll('.obs-player-camera[data-player-id],.halloween-camera[data-player-id]')){
       const self=card.dataset.playerId===identity;
       card.classList.toggle('playerObsSelf',self&&privateState.settings.highlightSelf);
       const caption=card.querySelector('.camera-caption b');
@@ -83,7 +83,7 @@ window.PlayerOBS=(()=>{
       body.append(node('p','Відповіді та ставки побачать глядачі стріму лише після твого дозволу. Рекомендуємо затримку трансляції проти стрімснайпінгу.','muted'),node('strong','Звук персонального OBS'));
       const mute=node('label'),box=node('input');box.type='checkbox';box.dataset.sound='muted';box.onchange=saveSound;mute.append(box,document.createTextNode(' Вимкнути весь звук OBS'));body.append(mute);
       for(const [key,label]of Object.entries(groups)){const row=node('label',label,'playerObsSound'),slider=node('input'),out=node('output');slider.type='range';slider.min='0';slider.max='100';slider.dataset.sound=key;slider.oninput=()=>{out.textContent=slider.value+'%';clearTimeout(soundTimer);soundTimer=setTimeout(saveSound,200);};row.append(slider,out);body.append(row);}
-      document.querySelector('.playerPageHeader').append(panel);
+      const header=document.querySelector('.playerPageHeader');header.insertBefore(panel,header.querySelector('.playerSessionControls'));
     }
     const fields={firstTurnAnswer:'firstTurn',numericAnswer:'numeric',finalAnswer:'finalAnswer',bet:'finalBet',vbBet:'vaBankBet'};
     function queueInput(input){

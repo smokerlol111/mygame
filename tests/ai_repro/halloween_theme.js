@@ -190,7 +190,8 @@ async function main() {
       else {
         assert.equal(doc.getElementById('halloweenIdentity'), null, 'PLAYER keeps the standard header geometry');
         assert.ok(doc.querySelector('.wrap > .playerPageHeader > .brand'), 'PLAYER brand is retained in the persistent header');
-        assert.equal(doc.querySelectorAll('#playerCameras .playerCameraWindow').length, 4, 'PLAYER has its own fixed windows');
+        assert.equal(doc.querySelectorAll('#playerCameras .playerCameraWindow').length, 0, 'PLAYER has no reserved camera windows');
+        assert.equal(doc.querySelectorAll('#playerCameras .playerCameraCaption').length, 4, 'PLAYER retains compact names and scores');
       }
       assert.equal(win.eval('socket === QuizPreview.socket'), true, 'preview never connects the real socket');
       const identity = doc.getElementById('halloweenIdentity'), emblem = identity?.querySelector('img');

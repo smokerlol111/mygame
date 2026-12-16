@@ -122,6 +122,15 @@ async function main(){
     assert.ok(players[0].socket.connected,'stopping capture does not stop game session');
     const hostPage=await load('/host',{sgHostKey:'camera-regression',sgHostToken:'camera-host-private',sgRoomCode:code});
     await wait(()=>hostPage.window.document.querySelector('#quizCameraControls .cameraHostRows'),'actual HOST camera controls');
+    await wait(()=>hostPage.window.eval('!!data'),'HOST game metadata loaded before lobby render');
+    assert.equal(hostPage.window.QuizCameras.hostOBSPath(),initial.obsPath,'HOST exposes its current private OBS path to its own lobby');
+    const savedPhase=hostPage.window.eval('state.phase');
+    hostPage.window.eval('state.phase="lobby";render()');
+    assert.equal(hostPage.window.document.getElementById('hostObsLink').textContent,server.url+initial.obsPath,'lobby OBS address includes camera authorization');
+    hostPage.window.document.getElementById('hostObsLink').textContent=server.url+'/screen/'+code;
+    hostPage.window.eval('socket').listeners('cameraState').forEach(listener=>listener(latest));
+    assert.equal(hostPage.window.document.getElementById('hostObsLink').textContent,server.url+initial.obsPath,'asynchronous camera state upgrades the lobby address without rebuilding the game');
+    hostPage.window.eval(`state.phase=${JSON.stringify(savedPhase)};render()`);
     assert.equal(hostPage.window.document.querySelectorAll('.vdoCameraFrame').length,0,'HOST preview off by default');
     const preview=hostPage.window.document.querySelector('.cameraPreviewToggle input');preview.checked=true;preview.dispatchEvent(new hostPage.window.Event('change'));
     await wait(()=>hostPage.window.document.querySelectorAll('.vdoCameraFrame').length===3,'HOST optional preview');
@@ -129,6 +138,7 @@ async function main(){
     assert.equal(hostPage.window.document.querySelectorAll('.vdoCameraFrame').length,0,'preview cleanup');
     const playerPage=await load('/play?room='+code,{sgCode:code,sgPlayerId:players[2].playerId,sgPlayerKey:players[2].playerKey,sgPlayerName:'Camera 2'});
     await wait(()=>playerPage.window.document.getElementById('quizCameraControls'),'actual PLAYER camera controls');
+    assert.equal(playerPage.window.QuizCameras.hostOBSPath(),'','PLAYER does not receive the HOST OBS credential');
     assert.equal(playerPage.window.document.querySelectorAll('.vdoCameraFrame').length,0,'PLAYER never receives viewer streams');
     const video=playerPage.window.document.getElementById('playerVideo');let mediaCalls=0;
     video.play=()=>{mediaCalls++;return Promise.resolve()};video.pause=()=>{mediaCalls++};

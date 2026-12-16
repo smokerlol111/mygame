@@ -1,0 +1,295 @@
+{
+  "clientDate": "2026-12-16",
+  "timezone": "Europe/Kiev",
+  "startedAt": "2026-12-16T06:50:28.911Z",
+  "head": "2d43b31dbec3592ee8cb2eda240d9ec91db4e306",
+  "workingTree": " M CHANGELOG.md\n M README.md\n M docs/OBS_LAYOUT.md\n M docs/PLAYER_LAYOUT.md\n M docs/VDO_NINJA.md\n M output/player-layout/player-1920.png\n M output/player-layout/player-390.png\n M output/player-layout/player-answering-other-1920.png\n M output/player-layout/player-answering-other-390.png\n M output/player-layout/player-answering-self-1920.png\n M output/player-layout/player-answering-self-390.png\n M output/player-layout/player-board-1920.png\n M output/player-layout/player-board-390.png\n M output/player-layout/player-board-waiting-1920.png\n M output/player-layout/player-board-waiting-390.png\n M output/player-layout/player-false-start-1920.png\n M output/player-layout/player-false-start-390.png\n M output/player-layout/player-paragraph-1366.png\n M output/player-layout/player-reactions-1920.png\n M output/player-layout/player-reactions-390.png\n M output/player-layout/player-text-only-1920.png\n M output/player-layout/player-text-only-390.png\n M output/player-obs/personal-halloween-1920.png\n M output/player-obs/personal-standard-1920.png\n M output/player-video-button/video-ready-1920.png\n M output/player-video-button/video-ready-390.png\n M output/vdo-ninja/player-inline-1920.png\n M output/vdo-ninja/player-inline-390.png\n M output/vdo-ninja/player-inline-844.png\n M public/cameras.js\n M public/host.html\n M public/obs-layout.css\n M public/play.html\n M public/player-layout.css\n M public/player-layout.js\n M public/player-obs.css\n M public/player-obs.js\n M public/screen.html\n M public/themes/theme.js\n M tests/ai_repro/README.md\n M tests/ai_repro/full_local_suite.js\n M tests/ai_repro/halloween_theme.js\n M tests/ai_repro/media_live_regression.js\n M tests/ai_repro/obs_standard_layout.js\n M tests/ai_repro/player_join_regression.js\n M tests/ai_repro/player_layout.js\n M tests/ai_repro/player_video_button_regression.js\n M tests/ai_repro/vdo_cameras_regression.js\n M tests/ai_repro/vdo_player_capture.js\n?? archive/audits/full-local-2026-12-15/\n?? archive/audits/full-local-2026-12-16/\n?? output/obs-media-audit/\n?? output/player-layout/player-text-result-1920.png\n?? output/player-layout/player-text-result-390.png\n?? output/vdo-ninja/player-inline-1872.png\n?? output/vdo-ninja/player-status-camera-open-1872.png\n?? public/obs-media.css\n?? public/obs-media.js\n?? tests/ai_repro/obs_media_lifecycle_browser.js\n",
+  "node": "v24.19.0",
+  "scope": "Isolated local servers, throwaway JSON storage, jsdom and headless Edge; no live server/Funnel, production database, real Discord, phones or OBS compositor.",
+  "excluded": [
+    "tailscale_media_preflight.js (uses the existing server/Funnel)",
+    "host_review_risks.js without --fixed (expects repaired defects)",
+    "PostgreSQL integration (no isolated PostgreSQL configured)"
+  ],
+  "results": [
+    {
+      "id": "static-preflight",
+      "command": [
+        "node",
+        "tests/ai_repro/full_local_suite.js",
+        "--static"
+      ],
+      "lane": "core",
+      "diagnostic": false,
+      "startedAt": "2026-12-16T06:50:28.943Z",
+      "durationMs": 8002,
+      "exitCode": 0,
+      "timedOut": false,
+      "launchError": null,
+      "status": "PASS",
+      "log": "static-preflight.log",
+      "artifacts": "static-preflight",
+      "tail": [
+        "PASS: syntax of 128 JavaScript files and 6 inline scripts; 13 game JSON files parse; git diff --check"
+      ]
+    },
+    {
+      "id": "player_layout",
+      "command": [
+        "node",
+        "tests/ai_repro/player_layout.js"
+      ],
+      "lane": "browser",
+      "diagnostic": false,
+      "startedAt": "2026-12-16T06:50:28.952Z",
+      "durationMs": 32574,
+      "exitCode": 0,
+      "timedOut": false,
+      "launchError": null,
+      "status": "PASS",
+      "log": "player_layout.log",
+      "artifacts": "player_layout",
+      "tail": [
+        "PASS: 288 silent PLAYER fixtures across 6 viewport sizes and both themes; compact scores without camera windows, no scrolling/clipping, media identity, focus and login; 12 paragraph-flow comparisons including scaled phases; percentage media size and configurable cap.",
+        "MEDIA: [{\"viewport\":\"1920x1080\",\"kind\":\"photo\",\"previousCap\":324,\"height\":526,\"unused\":0},{\"viewport\":\"1920x1080\",\"kind\":\"video\",\"previousCap\":324,\"height\":563,\"unused\":0},{\"viewport\":\"1366x768\",\"kind\":\"photo\",\"previousCap\":230,\"height\":355,\"unused\":0},{\"viewport\":\"1366x768\",\"kind\":\"video\",\"previousCap\":230,\"height\":392,\"unused\":0},{\"viewport\":\"1280x720\",\"kind\":\"photo\",\"previousCap\":216,\"height\":329,\"unused\":0},{\"viewport\":\"1280x720\",\"kind\":\"video\",\"previousCap\":216,\"height\":366,\"unused\":0}]"
+      ]
+    },
+    {
+      "id": "obs_standard_layout",
+      "command": [
+        "node",
+        "tests/ai_repro/obs_standard_layout.js"
+      ],
+      "lane": "browser",
+      "diagnostic": false,
+      "startedAt": "2026-12-16T06:51:01.527Z",
+      "durationMs": 6824,
+      "exitCode": 0,
+      "timedOut": false,
+      "launchError": null,
+      "status": "PASS",
+      "log": "obs_standard_layout.log",
+      "artifacts": "obs_standard_layout",
+      "tail": [
+        "PASS: 138 standard OBS geometry/content fixtures; 3 sizes, custom dimensions, fixed slots and theme switching. Audio muted."
+      ]
+    },
+    {
+      "id": "player_video_button_regression",
+      "command": [
+        "node",
+        "tests/ai_repro/player_video_button_regression.js"
+      ],
+      "lane": "browser",
+      "diagnostic": false,
+      "startedAt": "2026-12-16T06:51:08.352Z",
+      "durationMs": 12365,
+      "exitCode": 0,
+      "timedOut": false,
+      "launchError": null,
+      "status": "PASS",
+      "log": "player_video_button_regression.log",
+      "artifacts": "player_video_button_regression",
+      "tail": [
+        "PASS: 84 KT Rolster video states: readable button/status, contained text, working BUZZ, persistent video across 7 sizes and 2 themes"
+      ]
+    },
+    {
+      "id": "vdo_player_capture",
+      "command": [
+        "node",
+        "tests/ai_repro/vdo_player_capture.js"
+      ],
+      "lane": "browser",
+      "diagnostic": false,
+      "startedAt": "2026-12-16T06:51:20.718Z",
+      "durationMs": 8517,
+      "exitCode": 0,
+      "timedOut": false,
+      "launchError": null,
+      "status": "PASS",
+      "log": "vdo_player_capture.log",
+      "artifacts": "vdo_player_capture",
+      "tail": [
+        "PASS: inline PLAYER at 390x844 / 844x390 / 1920x1080 / 1872x855: gesture, camera-only permissions, stable capture, open camera panel with unclipped self/other status, input selection, Wake Lock cleanup; no devices or live VDO."
+      ]
+    },
+    {
+      "id": "final_score_reveal_browser",
+      "command": [
+        "node",
+        "tests/ai_repro/final_score_reveal_browser.js"
+      ],
+      "lane": "browser",
+      "diagnostic": false,
+      "startedAt": "2026-12-16T06:51:29.236Z",
+      "durationMs": 2658,
+      "exitCode": 0,
+      "timedOut": false,
+      "launchError": null,
+      "status": "PASS",
+      "log": "final_score_reveal_browser.log",
+      "artifacts": "final_score_reveal_browser",
+      "tail": [
+        "PASS: actual Calculate result hides scores immediately; 0..4 official place reveals restore only announced scores in PLAYER, legacy HOST OBS and all four personal OBS, both themes; season name-only ranking resets visibility; HOST and scoring unchanged."
+      ]
+    },
+    {
+      "id": "player_obs_browser",
+      "command": [
+        "node",
+        "tests/ai_repro/player_obs_browser.js"
+      ],
+      "lane": "browser",
+      "diagnostic": false,
+      "startedAt": "2026-12-16T06:51:31.894Z",
+      "durationMs": 12554,
+      "exitCode": 0,
+      "timedOut": false,
+      "launchError": null,
+      "status": "PASS",
+      "log": "player_obs_browser.log",
+      "artifacts": "player_obs_browser",
+      "tail": [
+        "PASS POBS browser: audience lobby QR + public link in HOST/4 personal OBS, link-only PLAYER copy/fallback without media calls, both themes and real audience join/start; PLAYER draft/auto-submit/privacy, 4 stubbed cameras x 5 OBS, stable camera/media nodes, independent mixer/opt-out, revocation, one metadata request, cleanup. Real WebRTC/OBS Studio remain manual."
+      ]
+    },
+    {
+      "id": "obs_media_lifecycle_browser",
+      "command": [
+        "node",
+        "tests/ai_repro/obs_media_lifecycle_browser.js"
+      ],
+      "lane": "browser",
+      "diagnostic": false,
+      "startedAt": "2026-12-16T06:51:44.449Z",
+      "durationMs": 14361,
+      "exitCode": 0,
+      "timedOut": false,
+      "launchError": null,
+      "status": "PASS",
+      "log": "obs_media_lifecycle_browser.log",
+      "artifacts": "obs_media_lifecycle_browser",
+      "tail": [
+        "STAGE image",
+        "STAGE audio",
+        "STAGE Audio Reveal",
+        "STAGE video STOP",
+        "{",
+        "  \"screens\": 5,",
+        "  \"findings\": []",
+        "}",
+        "PASS: HOST + four personal OBS: readable duel, image/question identity, audio timeline and native HOST play/pause/seek without media reload"
+      ]
+    },
+    {
+      "id": "grand_final_standard_browser",
+      "command": [
+        "node",
+        "tests/ai_repro/grand_final_standard_browser.js",
+        "--screenshots"
+      ],
+      "lane": "browser",
+      "diagnostic": false,
+      "startedAt": "2026-12-16T06:51:58.811Z",
+      "durationMs": 14676,
+      "exitCode": 0,
+      "timedOut": false,
+      "launchError": null,
+      "status": "PASS",
+      "log": "grand_final_standard_browser.log",
+      "artifacts": "grand_final_standard_browser",
+      "tail": [
+        "PASS: 198 actual Edge HOST/PLAYER/OBS renders, 54 decoded question images, standard colors/layout unchanged by Halloween CSS; live default room, start and two-way theme change",
+        "PASS: all 29 Grand Final image/audio/video paths decode in Edge and each audio/video advances during muted playback; every configured STOP is inside its file",
+        "PASS: all 6 actual HOST video players pause at their configured STOP during native Edge playback (seek to 0.3 s before the mark; tolerance 0.08 s)"
+      ]
+    },
+    {
+      "id": "media_live_regression",
+      "command": [
+        "node",
+        "tests/ai_repro/media_live_regression.js"
+      ],
+      "lane": "browser",
+      "diagnostic": false,
+      "startedAt": "2026-12-16T06:52:13.488Z",
+      "durationMs": 77860,
+      "exitCode": 0,
+      "timedOut": false,
+      "launchError": null,
+      "status": "PASS",
+      "log": "media_live_regression.log",
+      "artifacts": "media_live_regression",
+      "tail": [
+        "PASS season2-grand-final 0:3:1 audio: native decode, controls, 50 service updates, reconnect, answer and board",
+        "PASS season2-grand-final 0:3:4 video: native decode, controls, 50 service updates, reconnect, answer and board",
+        "PASS season2-grand-final 1:0:0 audio: native decode, controls, 50 service updates, reconnect, answer and board",
+        "PASS season2-grand-final 1:0:3 video: native decode, controls, 50 service updates, reconnect, answer and board",
+        "PASS season2-grand-final 1:2:1 audio: native decode, controls, 50 service updates, reconnect, answer and board",
+        "PASS season2-grand-final 1:2:4 video: native decode, controls, 50 service updates, reconnect, answer and board",
+        "PASS season2-grand-final 1:3:1 audio: native decode, controls, 50 service updates, reconnect, answer and board",
+        "PASS season2-grand-final 1:3:3 video: native decode, controls, 50 service updates, reconnect, answer and board",
+        "PASS: all 23 media questions"
+      ]
+    },
+    {
+      "id": "obs_content_fit",
+      "command": [
+        "node",
+        "tests/ai_repro/obs_content_fit.js"
+      ],
+      "lane": "browser",
+      "diagnostic": false,
+      "startedAt": "2026-12-16T06:53:31.349Z",
+      "durationMs": 5078,
+      "exitCode": 0,
+      "timedOut": false,
+      "launchError": null,
+      "status": "PASS",
+      "log": "obs_content_fit.log",
+      "artifacts": "obs_content_fit",
+      "tail": [
+        "PASS 1024x576 numeric: all text fits, no scrolling, fixed camera windows",
+        "PASS 1024x576 numeric-result-0: all text fits, no scrolling, fixed camera windows",
+        "PASS 1024x576 numeric-result-1: all text fits, no scrolling, fixed camera windows",
+        "PASS 1024x576 numeric-result-2: all text fits, no scrolling, fixed camera windows",
+        "PASS 1024x576 numeric-result-3: all text fits, no scrolling, fixed camera windows",
+        "PASS 1024x576 numeric-result-4: all text fits, no scrolling, fixed camera windows",
+        "PASS 1024x576 numeric-no-answers: all text fits, no scrolling, fixed camera windows",
+        "PASS 1024x576 audience: all text fits, no scrolling, fixed camera windows",
+        "PASS real numeric question: 4 submissions, HOST reveals, server tie winner and award match OBS"
+      ]
+    },
+    {
+      "id": "obs_camera_stability",
+      "command": [
+        "node",
+        "tests/ai_repro/obs_camera_stability.js"
+      ],
+      "lane": "browser",
+      "diagnostic": false,
+      "startedAt": "2026-12-16T06:53:36.427Z",
+      "durationMs": 5076,
+      "exitCode": 0,
+      "timedOut": false,
+      "launchError": null,
+      "status": "PASS",
+      "log": "obs_camera_stability.log",
+      "artifacts": "obs_camera_stability",
+      "tail": [
+        "PASS: 8 live transitions, player and screen reconnect, room close; fixed windows",
+        "PASS: 1920x1080: 44 layouts with unchanged window coordinates/owners, standard host area stable; theme change removes frames",
+        "PASS: 1280x720: 44 layouts with unchanged window coordinates/owners, standard host area stable; theme change removes frames"
+      ]
+    }
+  ],
+  "protectedFilesChanged": [],
+  "completedAt": "2026-12-16T06:53:41.554Z",
+  "summary": {
+    "acceptancePassed": 12,
+    "acceptanceFailed": 0,
+    "diagnosticsWithFindings": 0,
+    "protectedFilesUnchanged": true
+  }
+}

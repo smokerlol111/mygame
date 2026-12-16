@@ -202,8 +202,8 @@ async function loadPlayer(url, savedSession = {}) {
 
     const prompt = 'Текст запитання <img src=x onerror="alert(1)"> & друга частина\nНовий рядок';
     const activeQuestion = { q: prompt };
-    for (const phase of ['question', 'buzz', 'answering', 'duel_question', 'cat_question', 'va_bank_question', 'triplet_question', 'triplet_result', 'result', 'video_result', 'final_ready', 'final_question', 'final_review']) {
-      renderReaction(phase, null, { activeQuestion });
+    for (const questionType of ['text','video']) for (const phase of ['question', 'buzz', 'answering', 'duel_question', 'cat_question', 'va_bank_question', 'triplet_question', 'triplet_result', 'result', 'video_result', 'final_ready', 'final_question', 'final_review']) {
+      renderReaction(phase, null, { activeQuestion: {...activeQuestion,questionType} });
       assert.equal(page.doc.querySelectorAll('.question').length, 1, phase);
       assert.equal(page.doc.querySelector('.question').textContent, prompt, phase);
       assert.equal(page.doc.querySelector('.question img'), null, 'prompt is escaped');

@@ -1,0 +1,11 @@
+.obsAudioTrack { width:100%; min-width:180px; box-sizing:border-box; padding:14px 18px; border:1px solid #73549c; border-radius:12px; background:linear-gradient(135deg,#2b1c48,#130d24); color:#f6efff; }
+.obsAudioLabels { display:flex; justify-content:space-between; gap:18px; align-items:center; margin-bottom:10px; font-size:clamp(14px,1.2vw,22px); }
+.obsAudioTrack small { display:block; color:#c7b7db; font-size:.75em; }
+.obsAudioTime { white-space:nowrap; color:#ffda75; font-variant-numeric:tabular-nums; }
+.obsAudioRail { height:8px; overflow:hidden; border-radius:999px; background:#625078; }
+.obsAudioFill { height:100%; width:0; background:linear-gradient(90deg,#a855f7,#e3a6ff); border-radius:inherit; }
+body.screen .media-question audio.quizAudio { display:none !important; }
+body.screen #app.obsPaused { position:relative; }
+body.screen #app.obsPaused > :not(.obsPauseOverlay) { visibility:hidden; }
+.obsPauseOverlay { position:absolute; inset:0; display:grid; place-items:center; z-index:10; background:#130d24; border:1px solid #63527d; border-radius:14px; }
+.obsPauseOverlay > .panel { margin:0 !important; }

@@ -1,0 +1,162 @@
+{
+  "clientDate": "2026-12-16",
+  "timezone": "Europe/Kiev",
+  "startedAt": "2026-12-16T14:06:12.528Z",
+  "head": "2d43b31dbec3592ee8cb2eda240d9ec91db4e306",
+  "workingTree": " M CHANGELOG.md\n M README.md\n M docs/OBS_LAYOUT.md\n M docs/PLAYER_LAYOUT.md\n M docs/VDO_NINJA.md\n M output/obs-layout/standard-1920.png\n M output/player-layout/player-1920.png\n M output/player-layout/player-390.png\n M output/player-layout/player-answering-other-1920.png\n M output/player-layout/player-answering-other-390.png\n M output/player-layout/player-answering-self-1920.png\n M output/player-layout/player-answering-self-390.png\n M output/player-layout/player-board-1920.png\n M output/player-layout/player-board-390.png\n M output/player-layout/player-board-waiting-1920.png\n M output/player-layout/player-board-waiting-390.png\n M output/player-layout/player-false-start-1920.png\n M output/player-layout/player-false-start-390.png\n M output/player-layout/player-paragraph-1366.png\n M output/player-layout/player-reactions-1920.png\n M output/player-layout/player-reactions-390.png\n M output/player-layout/player-text-only-1920.png\n M output/player-layout/player-text-only-390.png\n M output/player-obs/personal-halloween-1920.png\n M output/player-obs/personal-standard-1920.png\n M output/player-video-button/video-ready-1920.png\n M output/player-video-button/video-ready-390.png\n M output/vdo-ninja/obs-stub-1920.png\n M output/vdo-ninja/player-controls-1920.png\n M output/vdo-ninja/player-controls-390.png\n M output/vdo-ninja/player-inline-1920.png\n M output/vdo-ninja/player-inline-390.png\n M output/vdo-ninja/player-inline-844.png\n M public/cameras.css\n M public/cameras.js\n M public/host.html\n M public/obs-layout.css\n M public/play.html\n M public/player-layout.css\n M public/player-layout.js\n M public/player-obs.css\n M public/player-obs.js\n M public/screen.html\n M public/themes/theme.js\n M tests/ai_repro/README.md\n M tests/ai_repro/full_local_suite.js\n M tests/ai_repro/halloween_theme.js\n M tests/ai_repro/media_live_regression.js\n M tests/ai_repro/obs_standard_layout.js\n M tests/ai_repro/player_join_regression.js\n M tests/ai_repro/player_layout.js\n M tests/ai_repro/player_video_button_regression.js\n M tests/ai_repro/vdo_cameras_browser.js\n M tests/ai_repro/vdo_cameras_regression.js\n M tests/ai_repro/vdo_player_capture.js\n?? archive/audits/full-local-2026-12-15/\n?? archive/audits/full-local-2026-12-16/\n?? docs/OBS_MEDIA_AND_LAYOUT_FIXES.md\n?? output/obs-media-audit/\n?? output/obs-presentation/\n?? output/player-layout/player-text-result-1920.png\n?? output/player-layout/player-text-result-390.png\n?? output/player-layout/player-video-result-1920.png\n?? output/vdo-ninja/player-controls-844.png\n?? output/vdo-ninja/player-controls-945.png\n?? output/vdo-ninja/player-inline-1872.png\n?? output/vdo-ninja/player-status-camera-open-1872.png\n?? public/obs-media.css\n?? public/obs-media.js\n?? tests/ai_repro/obs_media_lifecycle_browser.js\n?? tests/ai_repro/obs_presentation_browser.js\n",
+  "node": "v24.19.0",
+  "scope": "Isolated local servers, throwaway JSON storage, jsdom and headless Edge; no live server/Funnel, production database, real Discord, phones or OBS compositor.",
+  "excluded": [
+    "tailscale_media_preflight.js (uses the existing server/Funnel)",
+    "host_review_risks.js without --fixed (expects repaired defects)",
+    "PostgreSQL integration (no isolated PostgreSQL configured)"
+  ],
+  "results": [
+    {
+      "id": "discord-voice",
+      "command": [
+        "node",
+        "--test",
+        "tests/ai_repro/discord_voice_regression.js"
+      ],
+      "lane": "core",
+      "diagnostic": false,
+      "startedAt": "2026-12-16T14:06:12.570Z",
+      "durationMs": 320,
+      "exitCode": 0,
+      "timedOut": false,
+      "launchError": null,
+      "status": "PASS",
+      "log": "discord-voice.log",
+      "artifacts": "discord-voice",
+      "tail": [
+        "✔ server accepts fresh heartbeat snapshots, deduplicates browser updates, and still clears stale IPC (3.8751ms)",
+        "ℹ tests 16",
+        "ℹ suites 0",
+        "ℹ pass 16",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 252.2574"
+      ]
+    },
+    {
+      "id": "obs_standard_layout",
+      "command": [
+        "node",
+        "tests/ai_repro/obs_standard_layout.js"
+      ],
+      "lane": "browser",
+      "diagnostic": false,
+      "startedAt": "2026-12-16T14:06:12.575Z",
+      "durationMs": 7639,
+      "exitCode": 0,
+      "timedOut": false,
+      "launchError": null,
+      "status": "PASS",
+      "log": "obs_standard_layout.log",
+      "artifacts": "obs_standard_layout",
+      "tail": [
+        "PASS: 138 standard OBS geometry/content fixtures; 3 sizes, custom dimensions, fixed slots and theme switching. Audio muted."
+      ]
+    },
+    {
+      "id": "static-preflight",
+      "command": [
+        "node",
+        "tests/ai_repro/full_local_suite.js",
+        "--static"
+      ],
+      "lane": "core",
+      "diagnostic": false,
+      "startedAt": "2026-12-16T14:06:12.561Z",
+      "durationMs": 9346,
+      "exitCode": 0,
+      "timedOut": false,
+      "launchError": null,
+      "status": "PASS",
+      "log": "static-preflight.log",
+      "artifacts": "static-preflight",
+      "tail": [
+        "PASS: syntax of 129 JavaScript files and 6 inline scripts; 13 game JSON files parse; git diff --check"
+      ]
+    },
+    {
+      "id": "vdo_cameras_browser",
+      "command": [
+        "node",
+        "tests/ai_repro/vdo_cameras_browser.js"
+      ],
+      "lane": "browser",
+      "diagnostic": false,
+      "startedAt": "2026-12-16T14:06:20.216Z",
+      "durationMs": 13990,
+      "exitCode": 0,
+      "timedOut": false,
+      "launchError": null,
+      "status": "PASS",
+      "log": "vdo_cameras_browser.log",
+      "artifacts": "vdo_cameras_browser",
+      "tail": [
+        "PASS: silent Edge stub receivers: 4 persistent iframe/parent identities through 19 phases, themes, CSS slot swap and quiz reconnect; stable Camera/Stream toggles and Leave across repeated same-point clicks at 4 sizes in both themes; 12 open-menu cases keep BUZZ/number inputs visible; closed-room cleanup"
+      ]
+    },
+    {
+      "id": "obs_media_lifecycle_browser",
+      "command": [
+        "node",
+        "tests/ai_repro/obs_media_lifecycle_browser.js"
+      ],
+      "lane": "browser",
+      "diagnostic": false,
+      "startedAt": "2026-12-16T14:06:34.207Z",
+      "durationMs": 20552,
+      "exitCode": 0,
+      "timedOut": false,
+      "launchError": null,
+      "status": "PASS",
+      "log": "obs_media_lifecycle_browser.log",
+      "artifacts": "obs_media_lifecycle_browser",
+      "tail": [
+        "STAGE image",
+        "STAGE audio",
+        "STAGE Audio Reveal",
+        "STAGE video STOP",
+        "{",
+        "  \"screens\": 5,",
+        "  \"findings\": []",
+        "}",
+        "PASS: HOST + four personal OBS: readable duel, image/question identity, audio timeline and native HOST play/pause/seek without media reload"
+      ]
+    },
+    {
+      "id": "obs_presentation_browser",
+      "command": [
+        "node",
+        "tests/ai_repro/obs_presentation_browser.js"
+      ],
+      "lane": "browser",
+      "diagnostic": false,
+      "startedAt": "2026-12-16T14:06:54.759Z",
+      "durationMs": 6869,
+      "exitCode": 0,
+      "timedOut": false,
+      "launchError": null,
+      "status": "PASS",
+      "log": "obs_presentation_browser.log",
+      "artifacts": "obs_presentation_browser",
+      "tail": [
+        "PASS: 24 centered text/audio/photo/triplet scenes in HOST + personal OBS at 3 sizes; larger text-only type, fixed cameras, voice start/stop while answering, both themes, stable media. Muted, no live Discord/WebRTC/OBS."
+      ]
+    }
+  ],
+  "protectedFilesChanged": [],
+  "completedAt": "2026-12-16T14:07:01.674Z",
+  "summary": {
+    "acceptancePassed": 6,
+    "acceptanceFailed": 0,
+    "diagnosticsWithFindings": 0,
+    "protectedFilesUnchanged": true
+  }
+}

@@ -1,0 +1,1 @@
+PASS POBS browser: audience lobby QR + public link in HOST/4 personal OBS, link-only PLAYER copy/fallback without media calls, both themes and real audience join/start; PLAYER draft/auto-submit/privacy, 4 stubbed cameras x 5 OBS, stable camera/media nodes, independent mixer/opt-out, revocation, one metadata request, cleanup. Real WebRTC/OBS Studio remain manual.

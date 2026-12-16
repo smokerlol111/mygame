@@ -15,7 +15,7 @@ async function main(){
     const host=await connect(),{code}=await ok(host,'createRoom',{hostKey:'inline-camera',hostToken:'inline-host',gameId:'general-knowledge'});
     await ok(host,'cameraSubscribe',{code,role:'host'});
     browser=await startEdge({muteAudio:true,hostResolverRules:'MAP vdo.ninja ~NOTFOUND'});
-    for(const [width,height]of[[390,844],[844,390],[1920,1080]]){
+    for(const [width,height]of[[390,844],[844,390],[1920,1080],[1872,855]]){
       const joined=await ok(await connect(),'joinPlayer',{code,name:'Inline '+width});
       page=await browser.page(server.url+'/play?room='+code,width,height,{session:{sgCode:code,sgPlayerId:joined.playerId,sgPlayerKey:joined.playerKey,sgPlayerName:joined.name},ready:'document.readyState==="complete" && !!document.getElementById("quizCameraControls")'});
       await page.evaluate(`window.wakeCalls=0;window.wakeReleases=0;window.wakeLocks=[];window.testVisibility='visible';window.gameMediaCalls=0;
@@ -51,6 +51,16 @@ async function main(){
         const metrics=await page.evaluate(`(()=>{const dock=document.getElementById('quizCameraCapture').getBoundingClientRect(),el=document.querySelector('#buzz,#firstTurnAnswer,#numericAnswer'),input=el.getBoundingClientRect(),range=document.createRange();range.selectNodeContents(el);return {same:savedCapture.isConnected&&savedCapture.parentElement===savedCaptureParent,count:document.querySelectorAll('.cameraCaptureFrame').length,noOverlap:dock.bottom<=input.top+1,visible:input.height>0&&input.width>0&&input.bottom<=innerHeight&&input.left>=0&&input.right<=innerWidth,readable:el.id!=='buzz'||range.getBoundingClientRect().height>=10,scroll:document.documentElement.scrollWidth<=innerWidth+1};})()`);
         assert.ok(metrics.same&&metrics.count===1&&metrics.noOverlap&&metrics.visible&&metrics.readable&&metrics.scroll,`${width}/${phase}/${type}: ${JSON.stringify(metrics)}`);
       }
+      for(const mine of [true,false]) {
+        await page.evaluate(`state.phase='answering';state.current={type:'normal',questionType:'text',q:'Питання зі скриншота. '.repeat(8)};state.buzzer=${mine?'playerId':JSON.stringify('other-answerer')};if(!${mine})state.players=[...state.players.filter(p=>p.id!=='other-answerer'),{id:'other-answerer',name:'Інший гравець',connected:true,score:0,cameraSlot:3}];render();document.getElementById('quizCameraControls').open=true;true`);
+        await page.evaluate('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))');
+        const status=await page.evaluate(`(()=>{const el=document.querySelector('.playerAnswerStatus'),caption=el.querySelector('span'),r=el.getBoundingClientRect(),c=caption.getBoundingClientRect();return {same:savedCapture.isConnected&&savedCapture.parentElement===savedCaptureParent,visible:r.top>=0&&r.bottom<=innerHeight,captionInside:c.top>=r.top&&c.bottom<=r.bottom,clipped:caption.scrollHeight>caption.clientHeight+1,selection:getComputedStyle(el).userSelect};})()`);
+        assert.ok(status.same&&status.visible&&status.captionInside&&!status.clipped,`${width}/camera-panel-open/${mine?'self':'other'}: ${JSON.stringify(status)}`);
+        assert.equal(status.selection,'none','status text is not selectable');
+        if(width===1872&&mine)await page.screenshot(path.join(REPO_ROOT,'output/vdo-ninja/player-status-camera-open-1872.png'));
+      }
+      await page.evaluate("document.getElementById('quizCameraControls').open=false;state.phase='final_question';render();true");
+      assert.equal(await page.evaluate("getComputedStyle(document.getElementById('finalAnswer')).userSelect"),'text','real input remains selectable');
       await page.evaluate('document.querySelector("#quizCameraCapture button").click();document.querySelector("#quizCameraCapture button").click();true',{userGesture:true});
       assert.equal(await page.evaluate('savedCapture.isConnected && savedCapture.parentElement===savedCaptureParent'),true,'expand/collapse preserves wrapper and capture');
       await page.evaluate(`testVisibility='hidden';document.dispatchEvent(new Event('visibilitychange'));true`);await wait('wakeReleases===1');
@@ -75,7 +85,7 @@ async function main(){
       assert.deepEqual(page.errors,[]);await page.close();page=null;
     }
     await ok(host,'closeRoom',{code});
-    console.log('PASS: inline PLAYER at 390x844 / 844x390 / 1920x1080: gesture, camera-only nested permissions, stable DOM, game input visibility, Wake Lock acquire/release/visibility/late-result cleanup; no devices or live VDO.');
+    console.log('PASS: inline PLAYER at 390x844 / 844x390 / 1920x1080 / 1872x855: gesture, camera-only permissions, stable capture, open camera panel with unclipped self/other status, input selection, Wake Lock cleanup; no devices or live VDO.');
   }finally{await page?.close();browser?.stop();sockets.forEach(s=>s.disconnect());server.stop();}
 }
 main().catch(error=>{console.error(error);process.exitCode=1;});

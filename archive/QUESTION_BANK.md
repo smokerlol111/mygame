@@ -16773,6 +16773,1576 @@
 ```
 <!-- APPROVED_QUESTION_END -->
 
+### «Самі напросилися» — 16.12.2026
+
+#### Кіно, серіали та анімація
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "sami-naprosylysia:R1:C1:Q1",
+  "themeId": "cinema",
+  "category": "Мальовані емоції",
+  "kind": "main",
+  "difficulty": 1,
+  "approvedAt": "2026-12-15",
+  "status": "затверджено, ще не використано",
+  "source": "games/sami_naprosylysia.json#/rounds/0/categories/0/questions/0",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 100,
+    "q": "У мультфільмі «Кунг-фу Панда» батько По розкриває йому таємницю своєї особливої локшини. Що він розповідає про секретний інгредієнт?",
+    "a": "Секретного інгредієнта не існує."
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "sami-naprosylysia:R1:C1:Q2",
+  "themeId": "cinema",
+  "category": "Мальовані емоції",
+  "kind": "main",
+  "difficulty": 2,
+  "approvedAt": "2026-12-15",
+  "status": "затверджено, ще не використано",
+  "source": "games/sami_naprosylysia.json#/rounds/0/categories/0/questions/1",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 200,
+    "q": "Який мультфільм ми зашифрували за допомогою емоджі?",
+    "a": "Нікчемний Я (Despicable Me, 2010).",
+    "type": "emoji",
+    "emoji": "👿 👧👧👧 🔫 🌑 🩰"
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "sami-naprosylysia:R1:C1:Q3",
+  "themeId": "cinema",
+  "category": "Мальовані емоції",
+  "kind": "main",
+  "difficulty": 3,
+  "approvedAt": "2026-12-15",
+  "status": "затверджено, ще не використано",
+  "source": "games/sami_naprosylysia.json#/rounds/0/categories/0/questions/2",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 300,
+    "q": "Після першої зустрічі з Джіном шестирічна Хотару повертається до лісу, щоб віддячити йому за допомогу. Її подарунок має одну особливість: якщо довго шукати отримувача, від подарунка може нічого не залишитися. Що вона принесла?",
+    "a": "Фруктовий лід (морозиво на паличці).",
+    "type": "imageReveal",
+    "image": "/media/cinema_r1_malyovani_emotsii_300_hotaru_ice.jpg",
+    "revealValues": [
+      300
+    ]
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "sami-naprosylysia:R1:C1:Q4",
+  "themeId": "cinema",
+  "category": "Мальовані емоції",
+  "kind": "main",
+  "difficulty": 4,
+  "approvedAt": "2026-12-15",
+  "status": "затверджено, ще не використано",
+  "source": "games/sami_naprosylysia.json#/rounds/0/categories/0/questions/3",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 400,
+    "q": "Ця пісня Майкла Джексона звучить наприкінці мультфільму, в якому головний герой пройшов шлях від суперлиходія до захисника міста. Назвіть цей мультфільм.",
+    "a": "Мегамозок (Megamind, 2010).",
+    "type": "audio",
+    "media": "/media/cinema_r1_malyovani_emotsii_400_bad.mp3"
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "sami-naprosylysia:R1:C1:Q5",
+  "themeId": "cinema",
+  "category": "Мальовані емоції",
+  "kind": "main",
+  "difficulty": 5,
+  "approvedAt": "2026-12-15",
+  "status": "затверджено, ще не використано",
+  "source": "games/sami_naprosylysia.json#/rounds/0/categories/0/questions/4",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 500,
+    "q": "У мультфільмі «Корпорація монстрів» для оголошення надзвичайної ситуації використовують код 2319. Якщо перетворити ці числа на відповідні літери англійського алфавіту, отримаємо ініціали англійської назви предмета, через який у мультфільмі здійнялася паніка. Назвіть цей предмет.",
+    "a": "Біла шкарпетка."
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "sami-naprosylysia:R1:C2:Q1",
+  "themeId": "cinema",
+  "category": "Майстер-клас з обману",
+  "kind": "main",
+  "difficulty": 1,
+  "approvedAt": "2026-12-15",
+  "status": "затверджено, ще не використано",
+  "source": "games/sami_naprosylysia.json#/rounds/0/categories/1/questions/0",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 100,
+    "q": "У фільмі «Спіймай мене, якщо зможеш» герой Леонардо Ді Капріо знаходить спосіб безкоштовно подорожувати літаками, хоча не має жодного досвіду керування ними. За кого він себе видавав?",
+    "a": "За пілота авіакомпанії (Pan Am)."
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "sami-naprosylysia:R1:C2:Q2",
+  "themeId": "cinema",
+  "category": "Майстер-клас з обману",
+  "kind": "main",
+  "difficulty": 2,
+  "approvedAt": "2026-12-15",
+  "status": "затверджено, ще не використано",
+  "source": "games/sami_naprosylysia.json#/rounds/0/categories/1/questions/1",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 200,
+    "q": "Який фільм об'єднує ці три зображення?",
+    "a": "Ніч у музеї (Night at the Museum, 2006).",
+    "type": "imageReveal",
+    "image": "/media/sami_r1_c2_200_night_at_museum.jpg",
+    "revealValues": [
+      200
+    ]
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "sami-naprosylysia:R1:C2:Q3",
+  "themeId": "cinema",
+  "category": "Майстер-клас з обману",
+  "kind": "main",
+  "difficulty": 3,
+  "approvedAt": "2026-12-15",
+  "status": "затверджено, ще не використано",
+  "source": "games/sami_naprosylysia.json#/rounds/0/categories/1/questions/2",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 300,
+    "q": "Щоб переконати грабіжників, що вдома відбувається вечірка, Кевін використав манекени, іграшковий потяг та картонну фігуру всесвітньо відомого спортсмена. Хто став несподіваним гостем цієї вечірки?",
+    "a": "Майкл Джордан.",
+    "answerImage": "/media/sami_r1_c2_300_jordan.jpg"
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "sami-naprosylysia:R1:C2:Q4",
+  "themeId": "cinema",
+  "category": "Майстер-клас з обману",
+  "kind": "main",
+  "difficulty": 4,
+  "approvedAt": "2026-12-15",
+  "status": "затверджено, ще не використано",
+  "source": "games/sami_naprosylysia.json#/rounds/0/categories/1/questions/3",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 400,
+    "q": "Що станеться з човном Джека Горобця після того, як він ступить на причал?",
+    "a": "Човен остаточно затоне.",
+    "type": "video",
+    "media": "/media/sami_r1_c2_400_jack_sparrow_stop.mp4",
+    "stopAt": 3
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "sami-naprosylysia:R1:C2:Q5",
+  "themeId": "cinema",
+  "category": "Майстер-клас з обману",
+  "kind": "main",
+  "difficulty": 5,
+  "approvedAt": "2026-12-15",
+  "status": "затверджено, ще не використано",
+  "source": "games/sami_naprosylysia.json#/rounds/0/categories/1/questions/4",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 500,
+    "q": "У фільмі «День бабака» головний герой може безліч разів проживати той самий день. Щоранку його тіло повертається до початкового стану. Проте він знаходить спосіб використати цей цикл для накопичення результатів своєї праці. Що саме він може накопичувати, попри постійне обнулення дня?",
+    "a": "Знання, досвід та навички. Допустимі: знання, навички, уміння, досвід."
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "sami-naprosylysia:R1:C3:Q1",
+  "themeId": "cinema",
+  "category": "Герої теж люди",
+  "kind": "main",
+  "difficulty": 1,
+  "approvedAt": "2026-12-15",
+  "status": "затверджено, ще не використано",
+  "source": "games/sami_naprosylysia.json#/rounds/0/categories/2/questions/0",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 100,
+    "q": "Якого кіногероя ми зашифрували за допомогою емоджі?",
+    "a": "Роккі Бальбоа (Rocky Balboa).",
+    "type": "emoji",
+    "emoji": "🥊 🥚 🏃‍♂️ 🪜 🏆"
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "sami-naprosylysia:R1:C3:Q2",
+  "themeId": "cinema",
+  "category": "Герої теж люди",
+  "kind": "main",
+  "difficulty": 2,
+  "approvedAt": "2026-12-15",
+  "status": "затверджено, ще не використано",
+  "source": "games/sami_naprosylysia.json#/rounds/0/categories/2/questions/1",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 200,
+    "q": "У фільмі «Леон» професійний кілер веде самотнє життя. Однак у нього є найкращий друг, якого він називає схожим на себе, адже той також не має коріння. Кого або що Леон називає своїм найкращим другом?",
+    "a": "Кімнатна рослина в горщику (аглаонема)."
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "sami-naprosylysia:R1:C3:Q3",
+  "themeId": "cinema",
+  "category": "Герої теж люди",
+  "kind": "main",
+  "difficulty": 3,
+  "approvedAt": "2026-12-15",
+  "status": "затверджено, ще не використано",
+  "source": "games/sami_naprosylysia.json#/rounds/0/categories/2/questions/2",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 300,
+    "q": "Попри багатовіковий досвід Диво-жінки, Альфред знаходить заняття, у якому вважає себе значно компетентнішим за неї. Він навіть перериває Діану, щоб продемонструвати правильну техніку. Чого саме Альфред навчає Диво-жінку?",
+    "a": "Правильно заварювати чай.",
+    "type": "video",
+    "media": "/media/sami_r1_c3_300_alfred_tea_stop.mp4",
+    "stopAt": 7
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "sami-naprosylysia:R1:C3:Q4",
+  "themeId": "cinema",
+  "category": "Герої теж люди",
+  "kind": "main",
+  "difficulty": 4,
+  "approvedAt": "2026-12-15",
+  "status": "затверджено, ще не використано",
+  "source": "games/sami_naprosylysia.json#/rounds/0/categories/2/questions/3",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 400,
+    "q": "У фільмі «Форрест Гамп» головний герой одного дня вирішує просто побігти. За цей час він неодноразово перетинає Сполучені Штати, відрощує величезну бороду та збирає цілу армію послідовників. Скільки повних місяців тривав його знаменитий забіг?",
+    "a": "38",
+    "type": "numericClosest",
+    "numericAnswer": 38,
+    "unit": "місяців",
+    "seconds": 30
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "sami-naprosylysia:R1:C3:Q5",
+  "themeId": "cinema",
+  "category": "Герої теж люди",
+  "kind": "main",
+  "difficulty": 5,
+  "approvedAt": "2026-12-15",
+  "status": "затверджено, ще не використано",
+  "source": "games/sami_naprosylysia.json#/rounds/0/categories/2/questions/4",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 500,
+    "q": "З якого фільму ця музична композиція?",
+    "a": "Армагеддон (Armageddon, 1998).",
+    "type": "audio",
+    "media": "/media/sami_r1_c3_500_armageddon_reveal.mp3"
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "sami-naprosylysia:R1:C4:Q1",
+  "themeId": "cinema",
+  "category": "Гра всередині фільму",
+  "kind": "main",
+  "difficulty": 1,
+  "approvedAt": "2026-12-15",
+  "status": "затверджено, ще не використано",
+  "source": "games/sami_naprosylysia.json#/rounds/0/categories/3/questions/0",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 100,
+    "q": "У якому фільмі ця композиція супроводжує фінальне розкриття задуму організатора смертельної гри?",
+    "a": "Пила (Saw, 2004).",
+    "type": "audio",
+    "media": "/media/sami_r1_c4_100_saw_hello_zepp.mp3"
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "sami-naprosylysia:R1:C4:Q2",
+  "themeId": "cinema",
+  "category": "Гра всередині фільму",
+  "kind": "main",
+  "difficulty": 2,
+  "approvedAt": "2026-12-15",
+  "status": "затверджено, ще не використано",
+  "source": "games/sami_naprosylysia.json#/rounds/0/categories/3/questions/1",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 200,
+    "q": "Який фільм ми зашифрували за допомогою емоджі?",
+    "a": "Реальна сталь (Real Steel, 2011).",
+    "type": "emoji",
+    "emoji": "🤖 🥊 👦 🔧 🏆"
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "sami-naprosylysia:R1:C4:Q3",
+  "themeId": "cinema",
+  "category": "Гра всередині фільму",
+  "kind": "main",
+  "difficulty": 3,
+  "approvedAt": "2026-12-15",
+  "status": "затверджено, ще не використано",
+  "source": "games/sami_naprosylysia.json#/rounds/0/categories/3/questions/2",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 300,
+    "q": "Друг головного героя категорично проти того, щоб той освідчувався Ніккі під час їхньої щотижневої зустрічі. Для нього ця традиція — справжня святиня, заради якої він із задоволенням прокидається щосереди. Що саме вони відвідують щотижня?",
+    "a": "Квіз у барі."
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "sami-naprosylysia:R1:C4:Q4",
+  "themeId": "cinema",
+  "category": "Гра всередині фільму",
+  "kind": "main",
+  "difficulty": 4,
+  "approvedAt": "2026-12-15",
+  "status": "затверджено, ще не використано",
+  "source": "games/sami_naprosylysia.json#/rounds/0/categories/3/questions/3",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 400,
+    "q": "Аладін організував власні Олімпійські ігри й особисто бере участь у забігу на 100 метрів. Яким способом Аладін забезпечить собі перемогу?",
+    "a": "Стрілятиме в інших учасників зі стартового пістолета.",
+    "type": "video",
+    "media": "/media/sami_r1_c4_400_dictator_stop.mp4",
+    "stopAt": 5
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "sami-naprosylysia:R1:C4:Q5",
+  "themeId": "cinema",
+  "category": "Гра всередині фільму",
+  "kind": "main",
+  "difficulty": 5,
+  "approvedAt": "2026-12-15",
+  "status": "затверджено, ще не використано",
+  "source": "games/sami_naprosylysia.json#/rounds/0/categories/3/questions/4",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 500,
+    "q": "ТРИПЛЕТ — Золотий квиток",
+    "a": "5; експериментальна жувальна гумка; покинути свою сім'ю.",
+    "type": "triplet",
+    "triplet": [
+      {
+        "value": 300,
+        "q": "Скільки золотих квитків Віллі Вонка заховав у шоколадках?",
+        "a": "5.",
+        "id": "sami-naprosylysia:R1:C4:Q5:triplet1",
+        "similarity": {
+          "result": "суттєвих збігів не знайдено",
+          "matches": []
+        }
+      },
+      {
+        "value": 400,
+        "q": "Що їсть Віолетта, попри попередження Вонки, через що перетворюється на величезну ягоду?",
+        "a": "Експериментальну жувальну гумку.",
+        "id": "sami-naprosylysia:R1:C4:Q5:triplet2",
+        "similarity": {
+          "result": "суттєвих збігів не знайдено",
+          "matches": []
+        }
+      },
+      {
+        "value": 500,
+        "q": "Яку умову Вонки Чарлі відмовляється виконувати, навіть отримавши право успадкувати фабрику?",
+        "a": "Покинути свою сім'ю.",
+        "id": "sami-naprosylysia:R1:C4:Q5:triplet3",
+        "similarity": {
+          "result": "суттєвих збігів не знайдено",
+          "matches": []
+        }
+      }
+    ]
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "sami-naprosylysia:R1:C5:Q1",
+  "themeId": "cinema",
+  "category": "Перемотай назад",
+  "kind": "main",
+  "difficulty": 1,
+  "approvedAt": "2026-12-15",
+  "status": "затверджено, ще не використано",
+  "source": "games/sami_naprosylysia.json#/rounds/0/categories/4/questions/0",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 100,
+    "q": "Який фільм об'єднує ці три зображення?",
+    "a": "Великий куш.",
+    "type": "imageReveal",
+    "image": "/media/sami_r1_c5_100_snatch.jpg",
+    "revealValues": [
+      100
+    ]
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "sami-naprosylysia:R1:C5:Q2",
+  "themeId": "cinema",
+  "category": "Перемотай назад",
+  "kind": "main",
+  "difficulty": 2,
+  "approvedAt": "2026-12-15",
+  "status": "затверджено, ще не використано",
+  "source": "games/sami_naprosylysia.json#/rounds/0/categories/4/questions/1",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 200,
+    "q": "Тренер у виконанні Коліна Фаррелла та його вихованці носять спортивні костюми з візерунком, який зазвичай асоціюється з класичним британським одягом. Який саме візерунок прикрашає їхні костюми?",
+    "a": "Клітинка (тартан)."
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "sami-naprosylysia:R1:C5:Q3",
+  "themeId": "cinema",
+  "category": "Перемотай назад",
+  "kind": "main",
+  "difficulty": 3,
+  "approvedAt": "2026-12-15",
+  "status": "затверджено, ще не використано",
+  "source": "games/sami_naprosylysia.json#/rounds/0/categories/4/questions/2",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 300,
+    "q": "Четверо друзів збирають 100 тисяч фунтів для участі в картярській грі. Однак через шахрайство суперника Едді не лише програє всі гроші, а й залишається винним величезну суму. Скільки тисяч фунтів він заборгував?",
+    "a": "500",
+    "type": "numericClosest",
+    "numericAnswer": 500,
+    "unit": "тисяч фунтів стерлінгів",
+    "seconds": 30
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "sami-naprosylysia:R1:C5:Q4",
+  "themeId": "cinema",
+  "category": "Перемотай назад",
+  "kind": "main",
+  "difficulty": 4,
+  "approvedAt": "2026-12-15",
+  "status": "затверджено, ще не використано",
+  "source": "games/sami_naprosylysia.json#/rounds/0/categories/4/questions/3",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 400,
+    "q": "Після відвідування ресторану Вінсент і Мія повертаються додому з кубком. За участь у якому конкурсі вони отримали цей трофей?",
+    "a": "Танцювальний конкурс (твіст).",
+    "type": "imageReveal",
+    "image": "/media/sami_r1_c5_400_pulp_fiction_trophy.jpg",
+    "revealValues": [
+      400
+    ]
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "sami-naprosylysia:R1:C5:Q5",
+  "themeId": "cinema",
+  "category": "Перемотай назад",
+  "kind": "main",
+  "difficulty": 5,
+  "approvedAt": "2026-12-15",
+  "status": "затверджено, ще не використано",
+  "source": "games/sami_naprosylysia.json#/rounds/0/categories/4/questions/4",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 500,
+    "q": "Під час допиту пацієнтки Бріджит Кернс Мартін Скорсезе навмисно порушує послідовність кадрів. Жінка виконує цілком звичайну дію, проте в одному з кадрів із її руки зникає предмет, який за мить знову з'являється на столі. Що саме зникає?",
+    "a": "Склянка з водою.",
+    "type": "video",
+    "media": "/media/sami_r1_c5_500_shutter_island_stop.mp4",
+    "stopAt": 16
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "sami-naprosylysia:R2:C1:Q1",
+  "themeId": "cinema",
+  "category": "Правила написані кров'ю",
+  "kind": "main",
+  "difficulty": 1,
+  "approvedAt": "2026-12-16",
+  "status": "затверджено, ще не використано",
+  "source": "games/sami_naprosylysia.json#/rounds/1/categories/0/questions/0",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 200,
+    "q": "Цей пристрій поєднує функції навігатора, радіоприймача, медичного монітора та лічильника радіації. У якому серіалі мешканці підземних сховищ використовують такий гаджет?",
+    "a": "Fallout. Назва пристрою — Pip-Boy.",
+    "type": "imageReveal",
+    "image": "/media/sami_naprosylysia_r2_c1_200_fallout.jpg",
+    "revealValues": [
+      200
+    ]
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "sami-naprosylysia:R2:C1:Q2",
+  "themeId": "cinema",
+  "category": "Правила написані кров'ю",
+  "kind": "main",
+  "difficulty": 2,
+  "approvedAt": "2026-12-16",
+  "status": "затверджено, ще не використано",
+  "source": "games/sami_naprosylysia.json#/rounds/1/categories/0/questions/1",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 400,
+    "q": "Майкл Скофілд потрапляє до в'язниці, маючи при собі надзвичайно важливу інформацію для майбутньої втечі. При цьому охорона не змогла її конфіскувати. Де саме Майкл приховав цю інформацію?",
+    "a": "у татуюваннях на своєму тілі.",
+    "type": "video",
+    "media": "/media/sami_naprosylysia_r2_c1_400_prison_break.mp4",
+    "stopAt": 16
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "sami-naprosylysia:R2:C1:Q3",
+  "themeId": "cinema",
+  "category": "Правила написані кров'ю",
+  "kind": "main",
+  "difficulty": 3,
+  "approvedAt": "2026-12-16",
+  "status": "затверджено, ще не використано",
+  "source": "games/sami_naprosylysia.json#/rounds/1/categories/0/questions/2",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 600,
+    "q": "Яке випробування із серіалу «Гра в кальмара» ми зашифрували за допомогою емоджі?",
+    "a": "Mingle (Карусель).",
+    "type": "emoji",
+    "emoji": "🎠 🎶 🔢 👥 🚪"
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "sami-naprosylysia:R2:C1:Q4",
+  "themeId": "cinema",
+  "category": "Правила написані кров'ю",
+  "kind": "main",
+  "difficulty": 4,
+  "approvedAt": "2026-12-16",
+  "status": "затверджено, ще не використано",
+  "source": "games/sami_naprosylysia.json#/rounds/1/categories/0/questions/3",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 800,
+    "q": "На початку серіалу «Пуститися берега» Волтер Вайт розрахував, скільки грошей йому необхідно заробити, щоб забезпечити свою родину після смерті. Яку саме суму він визначив?",
+    "a": "737000",
+    "type": "numericClosest",
+    "numericAnswer": 737000,
+    "unit": "доларів США",
+    "seconds": 30
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "sami-naprosylysia:R2:C1:Q5",
+  "themeId": "cinema",
+  "category": "Правила написані кров'ю",
+  "kind": "main",
+  "difficulty": 5,
+  "approvedAt": "2026-12-16",
+  "status": "затверджено, ще не використано",
+  "source": "games/sami_naprosylysia.json#/rounds/1/categories/0/questions/4",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 1000,
+    "q": "Напередодні Різдва члени родини Шелбі отримують святкові листівки від Луки Чангретти. Замість традиційного привітання на них зображено символ, який у кримінальному світі означає смертельну загрозу. Що саме було зображено на листівках?",
+    "a": "Чорна рука (відбиток чорної долоні)."
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "sami-naprosylysia:R2:C2:Q1",
+  "themeId": "cinema",
+  "category": "Удар нижче сюжету",
+  "kind": "main",
+  "difficulty": 1,
+  "approvedAt": "2026-12-16",
+  "status": "затверджено, ще не використано",
+  "source": "games/sami_naprosylysia.json#/rounds/1/categories/1/questions/0",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 200,
+    "q": "Який серіал ми зашифрували за допомогою емоджі?",
+    "a": "«Королівський гамбіт» (The Queen's Gambit).",
+    "type": "emoji",
+    "emoji": "👧 💊 ♟️ 👑 🏆"
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "sami-naprosylysia:R2:C2:Q2",
+  "themeId": "cinema",
+  "category": "Удар нижче сюжету",
+  "kind": "main",
+  "difficulty": 2,
+  "approvedAt": "2026-12-16",
+  "status": "затверджено, ще не використано",
+  "source": "games/sami_naprosylysia.json#/rounds/1/categories/1/questions/1",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 400,
+    "q": "Заставку якого серіалу ви щойно почули?",
+    "a": "«Форс-мажори» (Suits).",
+    "type": "audio",
+    "media": "/media/sami_naprosylysia_r2_c2_400_suits.mp3"
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "sami-naprosylysia:R2:C2:Q3",
+  "themeId": "cinema",
+  "category": "Удар нижче сюжету",
+  "kind": "main",
+  "difficulty": 3,
+  "approvedAt": "2026-12-16",
+  "status": "затверджено, ще не використано",
+  "source": "games/sami_naprosylysia.json#/rounds/1/categories/1/questions/2",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 600,
+    "q": "У третьому сезоні Джонні приносить ноутбук до ломбарду, скаржачись, що той перестав працювати. Коли продавець пояснює причину несправності, Джонні обурюється, адже під час купівлі йому сказали, що пристрій бездротовий. Що Джонні забув зробити?",
+    "a": "підключити ноутбук до зарядного пристрою."
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "sami-naprosylysia:R2:C2:Q4",
+  "themeId": "cinema",
+  "category": "Удар нижче сюжету",
+  "kind": "main",
+  "difficulty": 4,
+  "approvedAt": "2026-12-16",
+  "status": "затверджено, ще не використано",
+  "source": "games/sami_naprosylysia.json#/rounds/1/categories/1/questions/3",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 800,
+    "q": "Стосунки яких двох персонажів відомого серіалу об'єднують ці чотири зображення?",
+    "a": "Джоел та Еллі — «Останні з нас» (The Last of Us).",
+    "type": "imageReveal",
+    "image": "/media/sami_naprosylysia_r2_c2_800_joel_ellie.jpg",
+    "revealValues": [
+      800
+    ]
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "sami-naprosylysia:R2:C2:Q5",
+  "themeId": "cinema",
+  "category": "Удар нижче сюжету",
+  "kind": "main",
+  "difficulty": 5,
+  "approvedAt": "2026-12-16",
+  "status": "затверджено, ще не використано",
+  "source": "games/sami_naprosylysia.json#/rounds/1/categories/1/questions/4",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 1000,
+    "q": "У фіналі п'ятого сезону Люцифер контролює тіло Сема Вінчестера. Здавалося б, ніщо вже не може його зупинити. Проте звичайна дитяча іграшка, залишена багато років тому в автомобілі братів, пробуджує спогади Сема й допомагає йому повернути контроль над власним тілом. Що це була за іграшка?",
+    "a": "Пластиковий солдатик, застряглий у попільничці Chevrolet Impala."
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "sami-naprosylysia:R2:C3:Q1",
+  "themeId": "cinema",
+  "category": "Генії та психопати",
+  "kind": "main",
+  "difficulty": 1,
+  "approvedAt": "2026-12-16",
+  "status": "затверджено, ще не використано",
+  "source": "games/sami_naprosylysia.json#/rounds/1/categories/2/questions/0",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 200,
+    "q": "Який персонаж відомого серіалу зберігав у такій коробці свою незвичайну колекцію?",
+    "a": "Декстер Морган.",
+    "type": "imageReveal",
+    "image": "/media/sami_naprosylysia_r2_c3_200_dexter.jpg",
+    "revealValues": [
+      200
+    ]
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "sami-naprosylysia:R2:C3:Q2",
+  "themeId": "cinema",
+  "category": "Генії та психопати",
+  "kind": "main",
+  "difficulty": 2,
+  "approvedAt": "2026-12-16",
+  "status": "затверджено, ще не використано",
+  "source": "games/sami_naprosylysia.json#/rounds/1/categories/2/questions/1",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 400,
+    "q": "До початку співпраці з поліцією Патрік Джейн заробляв на життя, переконуючи людей, що володіє надприродними здібностями. Однак після особистої трагедії він відмовився від цієї діяльності. Ким він прикидався під час своєї попередньої кар'єри?",
+    "a": "Екстрасенсом (медіумом)."
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "sami-naprosylysia:R2:C3:Q3",
+  "themeId": "cinema",
+  "category": "Генії та психопати",
+  "kind": "main",
+  "difficulty": 3,
+  "approvedAt": "2026-12-16",
+  "status": "затверджено, ще не використано",
+  "source": "games/sami_naprosylysia.json#/rounds/1/categories/2/questions/2",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 600,
+    "q": "Під час випробування «Валет черв» двоє учасників вигадали таємний спосіб передачі інформації за допомогою печива. При цьому не потрібно було нічого писати, говорити чи навіть ламати печиво. Що саме вказувало на одну з чотирьох карткових мастей?",
+    "a": "колір упаковки печива."
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "sami-naprosylysia:R2:C3:Q4",
+  "themeId": "cinema",
+  "category": "Генії та психопати",
+  "kind": "main",
+  "difficulty": 4,
+  "approvedAt": "2026-12-16",
+  "status": "затверджено, ще не використано",
+  "source": "games/sami_naprosylysia.json#/rounds/1/categories/2/questions/3",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 800,
+    "q": "Якого персонажа відомого серіалу ми зашифрували за допомогою цих чотирьох зображень?",
+    "a": "Венздей Аддамс (Wednesday Addams).",
+    "type": "imageReveal",
+    "image": "/media/sami_naprosylysia_r2_c3_800_wednesday.jpg",
+    "revealValues": [
+      800
+    ]
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "sami-naprosylysia:R2:C3:Q5",
+  "themeId": "cinema",
+  "category": "Генії та психопати",
+  "kind": "main",
+  "difficulty": 5,
+  "approvedAt": "2026-12-16",
+  "status": "затверджено, ще не використано",
+  "source": "games/sami_naprosylysia.json#/rounds/1/categories/2/questions/4",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 1000,
+    "q": "Морфей та Люцифер беруть участь у незвичайному двобої. Кожна наступна сутність має перемогти попередню. Люцифер уособлює антижиття — кінець усього сущого. Чим відповість Морфей, щоб перемогти?",
+    "a": "Надія.",
+    "type": "video",
+    "media": "/media/sami_naprosylysia_r2_c3_1000_sandman.mp4",
+    "stopAt": 33
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "sami-naprosylysia:R2:C4:Q1",
+  "themeId": "cinema",
+  "category": "Ще одну серію — і спати",
+  "kind": "main",
+  "difficulty": 1,
+  "approvedAt": "2026-12-16",
+  "status": "затверджено, ще не використано",
+  "source": "games/sami_naprosylysia.json#/rounds/1/categories/3/questions/0",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 200,
+    "q": "Який персонаж відомого сіткома виконує цю пісню?",
+    "a": "Фібі Буффе (Phoebe Buffay).",
+    "type": "audio",
+    "media": "/media/sami_naprosylysia_r2_c4_200_smelly_cat.mp3"
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "sami-naprosylysia:R2:C4:Q2",
+  "themeId": "cinema",
+  "category": "Ще одну серію — і спати",
+  "kind": "main",
+  "difficulty": 2,
+  "approvedAt": "2026-12-16",
+  "status": "затверджено, ще не використано",
+  "source": "games/sami_naprosylysia.json#/rounds/1/categories/3/questions/1",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 400,
+    "q": "Що писав за цим фортепіано Чарлі Гарпер, заробляючи собі на безтурботне життя?",
+    "a": "Рекламні джингли (пісні для реклами).",
+    "type": "imageReveal",
+    "image": "/media/sami_naprosylysia_r2_c4_400_charlie.jpg",
+    "revealValues": [
+      400
+    ]
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "sami-naprosylysia:R2:C4:Q3",
+  "themeId": "cinema",
+  "category": "Ще одну серію — і спати",
+  "kind": "main",
+  "difficulty": 3,
+  "approvedAt": "2026-12-16",
+  "status": "затверджено, ще не використано",
+  "source": "games/sami_naprosylysia.json#/rounds/1/categories/3/questions/2",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 600,
+    "q": "Навіть після переведення до іншого офісу Джим продовжував розігрувати Двайта, надсилаючи йому факси з попередженнями про події, які ще не відбулися. Двайт настільки довіряв цим повідомленням, що одного разу навіть вибив чашку кави з рук колеги. Від чийого імені Джим надсилав ці факси?",
+    "a": "Від імені самого Двайта з майбутнього."
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "sami-naprosylysia:R2:C4:Q4",
+  "themeId": "cinema",
+  "category": "Ще одну серію — і спати",
+  "kind": "main",
+  "difficulty": 4,
+  "approvedAt": "2026-12-16",
+  "status": "затверджено, ще не використано",
+  "source": "games/sami_naprosylysia.json#/rounds/1/categories/3/questions/3",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 800,
+    "q": "Який культовий момент із серіалу «Друзі» ми зашифрували за допомогою емоджі?",
+    "a": "Моніка танцює з індичкою на голові, після чого Чендлер уперше зізнається їй у коханні. Достатньо: Моніка з індичкою на голові.",
+    "type": "emoji",
+    "emoji": "🦃 🕶️ 🎩 💃 ❤️"
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "sami-naprosylysia:R2:C4:Q5",
+  "themeId": "cinema",
+  "category": "Ще одну серію — і спати",
+  "kind": "main",
+  "difficulty": 5,
+  "approvedAt": "2026-12-16",
+  "status": "затверджено, ще не використано",
+  "source": "games/sami_naprosylysia.json#/rounds/1/categories/3/questions/4",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 1000,
+    "q": "В одному з епізодів серіалу «Як я зустрів вашу маму» глядачі могли помітити незвичайну закономірність. На календарях, етикетках та інших предметах послідовно з'являлися числа від 50 до 1. Цей прихований зворотний відлік завершився однією з найемоційніших сцен усього серіалу. До якої трагічної події сценаристи таким чином готували глядачів?",
+    "a": "Смерть батька Маршалла."
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "sami-naprosylysia:R2:C5:Q1",
+  "themeId": "cinema",
+  "category": "Пульт під її контролем",
+  "kind": "main",
+  "difficulty": 1,
+  "approvedAt": "2026-12-16",
+  "status": "затверджено, ще не використано",
+  "source": "games/sami_naprosylysia.json#/rounds/1/categories/4/questions/0",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 200,
+    "q": "Під час вступу Венздей Аддамс до академії Невермор її мати розповідає директорці про незвичайну алергію доньки. На що саме у Венздей алергія?",
+    "a": "На кольори."
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "sami-naprosylysia:R2:C5:Q2",
+  "themeId": "cinema",
+  "category": "Пульт під її контролем",
+  "kind": "main",
+  "difficulty": 2,
+  "approvedAt": "2026-12-16",
+  "status": "затверджено, ще не використано",
+  "source": "games/sami_naprosylysia.json#/rounds/1/categories/4/questions/1",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 400,
+    "q": "Якого персонажа відомого серіалу ми зашифрували за допомогою цих чотирьох зображень?",
+    "a": "Еббі Шуто (Abby Sciuto). Достатньо «Еббі».",
+    "type": "imageReveal",
+    "image": "/media/sami_naprosylysia_r2_c5_400_abby.jpg",
+    "revealValues": [
+      400
+    ]
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "sami-naprosylysia:R2:C5:Q3",
+  "themeId": "cinema",
+  "category": "Пульт під її контролем",
+  "kind": "main",
+  "difficulty": 3,
+  "approvedAt": "2026-12-16",
+  "status": "затверджено, ще не використано",
+  "source": "games/sami_naprosylysia.json#/rounds/1/categories/4/questions/2",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 600,
+    "q": "Скільки серій налічує оригінальна турецька версія серіалу «Величне століття: Роксолана» за всі чотири сезони?",
+    "a": "139",
+    "type": "numericClosest",
+    "numericAnswer": 139,
+    "unit": "серій",
+    "seconds": 30
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "sami-naprosylysia:R2:C5:Q5",
+  "themeId": "cinema",
+  "category": "Пульт під її контролем",
+  "kind": "main",
+  "difficulty": 5,
+  "approvedAt": "2026-12-16",
+  "status": "затверджено, ще не використано",
+  "source": "games/sami_naprosylysia.json#/rounds/1/categories/4/questions/4",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 1000,
+    "q": "Говард Воловіц розробив для Міжнародної космічної станції пристрій, несправність якого могла створити астронавтам дуже неприємну побутову проблему. Для пошуку рішення його друзям навіть довелося проводити експерименти з м'ясним рулетом. Що саме розробив Говард?",
+    "a": "Космічний туалет."
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "sami-naprosylysia:first-turn",
+  "themeId": "cinema",
+  "category": "Кіновиробництво",
+  "kind": "firstTurn",
+  "difficulty": null,
+  "approvedAt": "2026-12-16",
+  "status": "затверджено, ще не використано",
+  "source": "games/sami_naprosylysia.json#/firstTurnQuiz",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "title": "Розіграш першого ходу",
+    "question": "Режисер Річард Лінклейтер знімав фільм «Юність» протягом дванадцяти років, щоб глядачі побачили справжнє дорослішання головного героя без гриму та заміни акторів. Скільки знімальних днів загалом знадобилося для створення фільму за ці дванадцять років?",
+    "answer": 39,
+    "unit": "днів"
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "sami-naprosylysia:final",
+  "themeId": "cinema",
+  "category": "Історія кінематографа",
+  "kind": "final",
+  "difficulty": null,
+  "approvedAt": "2026-12-16",
+  "status": "затверджено, ще не використано",
+  "source": "games/sami_naprosylysia.json#/final",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "q": "Перед початком зйомок «Хрещеного батька» продюсер зіткнувся із серйозним спротивом організації, очолюваної справжнім представником злочинного світу.\n\nЩоб фільм дозволили спокійно знімати, продюсер погодився вилучити зі сценарію певне слово. І це при тому, що саме воно найкраще описує діяльність головних героїв.\n\nЯке слово вилучили зі сценарію?",
+    "a": "Мафія. Також зараховується Cosa Nostra (Коза Ностра)."
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "sami-naprosylysia:AUD1:Q1",
+  "themeId": "cinema",
+  "category": "Глядацькі питання — фільми",
+  "kind": "audience",
+  "difficulty": null,
+  "approvedAt": "2026-12-16",
+  "status": "затверджено, ще не використано",
+  "source": "games/sami_naprosylysia.json#/audienceRounds/0/questions/0",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "q": "Якої звичайної домашньої тварини боявся Імхотеп, доки повністю не відновив свої сили?",
+    "options": [
+      "Собаки",
+      "Папуги",
+      "Кішки",
+      "Кролика"
+    ],
+    "correct": 2
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "sami-naprosylysia:AUD1:Q2",
+  "themeId": "cinema",
+  "category": "Глядацькі питання — фільми",
+  "kind": "audience",
+  "difficulty": null,
+  "approvedAt": "2026-12-16",
+  "status": "затверджено, ще не використано",
+  "source": "games/sami_naprosylysia.json#/audienceRounds/0/questions/1",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "q": "Що Брюс зробив за допомогою божественних здібностей, щоб створити романтичну атмосферу для своєї коханої?",
+    "options": [
+      "Наблизив Місяць до Землі",
+      "Зупинив час",
+      "Викликав зорепад",
+      "Створив північне сяйво"
+    ],
+    "correct": 0
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "sami-naprosylysia:AUD1:Q3",
+  "themeId": "cinema",
+  "category": "Глядацькі питання — фільми",
+  "kind": "audience",
+  "difficulty": null,
+  "approvedAt": "2026-12-16",
+  "status": "затверджено, ще не використано",
+  "source": "games/sami_naprosylysia.json#/audienceRounds/0/questions/2",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "q": "Скільки років Алан Перріш, якого зіграв Робін Вільямс, провів усередині магічної настільної гри?",
+    "options": [
+      "16 років",
+      "26 років",
+      "36 років",
+      "46 років"
+    ],
+    "correct": 1
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "sami-naprosylysia:AUD2:Q1",
+  "themeId": "cinema",
+  "category": "Глядацькі питання — серіали",
+  "kind": "audience",
+  "difficulty": null,
+  "approvedAt": "2026-12-16",
+  "status": "затверджено, ще не використано",
+  "source": "games/sami_naprosylysia.json#/audienceRounds/1/questions/0",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "q": "Через який предмет у першій серії розпочалася багаторічна ворожнеча між Джей Ді та прибиральником?",
+    "options": [
+      "Ключ",
+      "Медичний халат",
+      "Монета",
+      "Стетоскоп"
+    ],
+    "correct": 2
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "sami-naprosylysia:AUD2:Q2",
+  "themeId": "cinema",
+  "category": "Глядацькі питання — серіали",
+  "kind": "audience",
+  "difficulty": null,
+  "approvedAt": "2026-12-16",
+  "status": "затверджено, ще не використано",
+  "source": "games/sami_naprosylysia.json#/audienceRounds/1/questions/1",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "q": "Через який проміжок часу мешканці таємничого бункера повинні були вводити код у комп'ютер, щоб запобігти катастрофі?",
+    "options": [
+      "60 хвилин",
+      "90 хвилин",
+      "120 хвилин",
+      "108 хвилин"
+    ],
+    "correct": 3
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "sami-naprosylysia:AUD2:Q3",
+  "themeId": "cinema",
+  "category": "Глядацькі питання — серіали",
+  "kind": "audience",
+  "difficulty": null,
+  "approvedAt": "2026-12-16",
+  "status": "затверджено, ще не використано",
+  "source": "games/sami_naprosylysia.json#/audienceRounds/1/questions/2",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "q": "Як назвала Ар'я Старк меч, який їй подарував Джон Сноу?",
+    "options": [
+      "Шип",
+      "Голка",
+      "Ікло",
+      "Кіготь"
+    ],
+    "correct": 1
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
+#### Музика
+
+<!-- APPROVED_QUESTION_START -->
+```json
+{
+  "id": "sami-naprosylysia:R2:C5:Q4",
+  "themeId": "music",
+  "category": "Музика в серіалах",
+  "kind": "main",
+  "difficulty": 4,
+  "approvedAt": "2026-12-16",
+  "status": "затверджено, ще не використано",
+  "source": "games/sami_naprosylysia.json#/rounds/1/categories/4/questions/3",
+  "similarity": {
+    "result": "суттєвих збігів не знайдено",
+    "matches": []
+  },
+  "payload": {
+    "value": 800,
+    "q": "У серіалі «Бріджертони» сучасні музичні хіти часто отримують класичне звучання. Яку відому композицію ви щойно почули?",
+    "a": "Cheap Thrills — Sia (достатньо назви композиції).",
+    "type": "audio",
+    "media": "/media/sami_naprosylysia_r2_c5_800_cheap_thrills.mp3"
+  }
+}
+```
+<!-- APPROVED_QUESTION_END -->
+
 <!-- QUESTION_TOPIC_INDEX_START -->
 ## Спільний тематичний покажчик
 
@@ -16780,11 +18350,11 @@
 
 Для архіву рівень 1–5 — початковий рядок у категорії; для нових основних питань — призначений редактором рівень. Стартові, фінальні, глядацькі й суто класичні питання можуть не мати рядка ціни. Збережено всі формати, включно з тими, які потребують перегляду; наявність у покажчику не означає автоматичний допуск у кожну випадкову гру.
 
-Разом: **674 посилань** — 647 основних записів і 27 вкладених питань.
+Разом: **735 посилань** — 705 основних записів і 30 вкладених питань.
 
 ### Кіно, серіали та анімація
 
-**198 записів.**
+**258 записів.**
 
 | Початковий ID | Категорія / роль | Рівень | Питання — орієнтир для пошуку |
 |---|---|---|---|
@@ -16986,10 +18556,70 @@
 | `season3-streamers-vs-reality:R2:C5:Q3` | Аніме: персонажі та артефакти | 4 | Власник цього голосу настільки дратував оточення, що від його неймовірної сили добровільно відмовлялися навіть найамбітніші персонажі. Яку легендарну … |
 | `season3-streamers-vs-reality:R2:C5:Q4` | Гаррі Поттер: сюжет екранізацій | 4 | У першій частині «Смертельних реліквій» шестеро добровольців набули зовнішності Гаррі Поттера, щоб заплутати смертежерів. Однак під час польоту вороги… |
 | `season3-streamers-vs-reality:final` | Кінопремії: історія Оскара | — | Протягом трьох років у період Другої світової війни переможцям однієї престижної премії вручали пофарбовані гіпсові нагороди. Після війни власникам за… |
+| `sami-naprosylysia:R1:C1:Q1` | Мальовані емоції | 1 | У мультфільмі «Кунг-фу Панда» батько По розкриває йому таємницю своєї особливої локшини. Що він розповідає про секретний інгредієнт? |
+| `sami-naprosylysia:R1:C1:Q2` | Мальовані емоції | 2 | Який мультфільм ми зашифрували за допомогою емоджі? |
+| `sami-naprosylysia:R1:C1:Q3` | Мальовані емоції | 3 | Після першої зустрічі з Джіном шестирічна Хотару повертається до лісу, щоб віддячити йому за допомогу. Її подарунок має одну особливість: якщо довго ш… |
+| `sami-naprosylysia:R1:C1:Q4` | Мальовані емоції | 4 | Ця пісня Майкла Джексона звучить наприкінці мультфільму, в якому головний герой пройшов шлях від суперлиходія до захисника міста. Назвіть цей мультфіл… |
+| `sami-naprosylysia:R1:C1:Q5` | Мальовані емоції | 5 | У мультфільмі «Корпорація монстрів» для оголошення надзвичайної ситуації використовують код 2319. Якщо перетворити ці числа на відповідні літери англі… |
+| `sami-naprosylysia:R1:C2:Q1` | Майстер-клас з обману | 1 | У фільмі «Спіймай мене, якщо зможеш» герой Леонардо Ді Капріо знаходить спосіб безкоштовно подорожувати літаками, хоча не має жодного досвіду керуванн… |
+| `sami-naprosylysia:R1:C2:Q2` | Майстер-клас з обману | 2 | Який фільм об'єднує ці три зображення? |
+| `sami-naprosylysia:R1:C2:Q3` | Майстер-клас з обману | 3 | Щоб переконати грабіжників, що вдома відбувається вечірка, Кевін використав манекени, іграшковий потяг та картонну фігуру всесвітньо відомого спортсме… |
+| `sami-naprosylysia:R1:C2:Q4` | Майстер-клас з обману | 4 | Що станеться з човном Джека Горобця після того, як він ступить на причал? |
+| `sami-naprosylysia:R1:C2:Q5` | Майстер-клас з обману | 5 | У фільмі «День бабака» головний герой може безліч разів проживати той самий день. Щоранку його тіло повертається до початкового стану. Проте він знахо… |
+| `sami-naprosylysia:R1:C3:Q1` | Герої теж люди | 1 | Якого кіногероя ми зашифрували за допомогою емоджі? |
+| `sami-naprosylysia:R1:C3:Q2` | Герої теж люди | 2 | У фільмі «Леон» професійний кілер веде самотнє життя. Однак у нього є найкращий друг, якого він називає схожим на себе, адже той також не має коріння.… |
+| `sami-naprosylysia:R1:C3:Q3` | Герої теж люди | 3 | Попри багатовіковий досвід Диво-жінки, Альфред знаходить заняття, у якому вважає себе значно компетентнішим за неї. Він навіть перериває Діану, щоб пр… |
+| `sami-naprosylysia:R1:C3:Q4` | Герої теж люди | 4 | У фільмі «Форрест Гамп» головний герой одного дня вирішує просто побігти. За цей час він неодноразово перетинає Сполучені Штати, відрощує величезну бо… |
+| `sami-naprosylysia:R1:C3:Q5` | Герої теж люди | 5 | З якого фільму ця музична композиція? |
+| `sami-naprosylysia:R1:C4:Q1` | Гра всередині фільму | 1 | У якому фільмі ця композиція супроводжує фінальне розкриття задуму організатора смертельної гри? |
+| `sami-naprosylysia:R1:C4:Q2` | Гра всередині фільму | 2 | Який фільм ми зашифрували за допомогою емоджі? |
+| `sami-naprosylysia:R1:C4:Q3` | Гра всередині фільму | 3 | Друг головного героя категорично проти того, щоб той освідчувався Ніккі під час їхньої щотижневої зустрічі. Для нього ця традиція — справжня святиня, … |
+| `sami-naprosylysia:R1:C4:Q4` | Гра всередині фільму | 4 | Аладін організував власні Олімпійські ігри й особисто бере участь у забігу на 100 метрів. Яким способом Аладін забезпечить собі перемогу? |
+| `sami-naprosylysia:R1:C4:Q5` | Гра всередині фільму | 5 | ТРИПЛЕТ — Золотий квиток |
+| `sami-naprosylysia:R1:C4:Q5:triplet1` | Гра всередині фільму · tripletPart | 5 | Скільки золотих квитків Віллі Вонка заховав у шоколадках? |
+| `sami-naprosylysia:R1:C4:Q5:triplet2` | Гра всередині фільму · tripletPart | 5 | Що їсть Віолетта, попри попередження Вонки, через що перетворюється на величезну ягоду? |
+| `sami-naprosylysia:R1:C4:Q5:triplet3` | Гра всередині фільму · tripletPart | 5 | Яку умову Вонки Чарлі відмовляється виконувати, навіть отримавши право успадкувати фабрику? |
+| `sami-naprosylysia:R1:C5:Q1` | Перемотай назад | 1 | Який фільм об'єднує ці три зображення? |
+| `sami-naprosylysia:R1:C5:Q2` | Перемотай назад | 2 | Тренер у виконанні Коліна Фаррелла та його вихованці носять спортивні костюми з візерунком, який зазвичай асоціюється з класичним британським одягом. … |
+| `sami-naprosylysia:R1:C5:Q3` | Перемотай назад | 3 | Четверо друзів збирають 100 тисяч фунтів для участі в картярській грі. Однак через шахрайство суперника Едді не лише програє всі гроші, а й залишаєтьс… |
+| `sami-naprosylysia:R1:C5:Q4` | Перемотай назад | 4 | Після відвідування ресторану Вінсент і Мія повертаються додому з кубком. За участь у якому конкурсі вони отримали цей трофей? |
+| `sami-naprosylysia:R1:C5:Q5` | Перемотай назад | 5 | Під час допиту пацієнтки Бріджит Кернс Мартін Скорсезе навмисно порушує послідовність кадрів. Жінка виконує цілком звичайну дію, проте в одному з кадр… |
+| `sami-naprosylysia:R2:C1:Q1` | Правила написані кров'ю | 1 | Цей пристрій поєднує функції навігатора, радіоприймача, медичного монітора та лічильника радіації. У якому серіалі мешканці підземних сховищ використо… |
+| `sami-naprosylysia:R2:C1:Q2` | Правила написані кров'ю | 2 | Майкл Скофілд потрапляє до в'язниці, маючи при собі надзвичайно важливу інформацію для майбутньої втечі. При цьому охорона не змогла її конфіскувати. … |
+| `sami-naprosylysia:R2:C1:Q3` | Правила написані кров'ю | 3 | Яке випробування із серіалу «Гра в кальмара» ми зашифрували за допомогою емоджі? |
+| `sami-naprosylysia:R2:C1:Q4` | Правила написані кров'ю | 4 | На початку серіалу «Пуститися берега» Волтер Вайт розрахував, скільки грошей йому необхідно заробити, щоб забезпечити свою родину після смерті. Яку са… |
+| `sami-naprosylysia:R2:C1:Q5` | Правила написані кров'ю | 5 | Напередодні Різдва члени родини Шелбі отримують святкові листівки від Луки Чангретти. Замість традиційного привітання на них зображено символ, який у … |
+| `sami-naprosylysia:R2:C2:Q1` | Удар нижче сюжету | 1 | Який серіал ми зашифрували за допомогою емоджі? |
+| `sami-naprosylysia:R2:C2:Q2` | Удар нижче сюжету | 2 | Заставку якого серіалу ви щойно почули? |
+| `sami-naprosylysia:R2:C2:Q3` | Удар нижче сюжету | 3 | У третьому сезоні Джонні приносить ноутбук до ломбарду, скаржачись, що той перестав працювати. Коли продавець пояснює причину несправності, Джонні обу… |
+| `sami-naprosylysia:R2:C2:Q4` | Удар нижче сюжету | 4 | Стосунки яких двох персонажів відомого серіалу об'єднують ці чотири зображення? |
+| `sami-naprosylysia:R2:C2:Q5` | Удар нижче сюжету | 5 | У фіналі п'ятого сезону Люцифер контролює тіло Сема Вінчестера. Здавалося б, ніщо вже не може його зупинити. Проте звичайна дитяча іграшка, залишена б… |
+| `sami-naprosylysia:R2:C3:Q1` | Генії та психопати | 1 | Який персонаж відомого серіалу зберігав у такій коробці свою незвичайну колекцію? |
+| `sami-naprosylysia:R2:C3:Q2` | Генії та психопати | 2 | До початку співпраці з поліцією Патрік Джейн заробляв на життя, переконуючи людей, що володіє надприродними здібностями. Однак після особистої трагеді… |
+| `sami-naprosylysia:R2:C3:Q3` | Генії та психопати | 3 | Під час випробування «Валет черв» двоє учасників вигадали таємний спосіб передачі інформації за допомогою печива. При цьому не потрібно було нічого пи… |
+| `sami-naprosylysia:R2:C3:Q4` | Генії та психопати | 4 | Якого персонажа відомого серіалу ми зашифрували за допомогою цих чотирьох зображень? |
+| `sami-naprosylysia:R2:C3:Q5` | Генії та психопати | 5 | Морфей та Люцифер беруть участь у незвичайному двобої. Кожна наступна сутність має перемогти попередню. Люцифер уособлює антижиття — кінець усього сущ… |
+| `sami-naprosylysia:R2:C4:Q1` | Ще одну серію — і спати | 1 | Який персонаж відомого сіткома виконує цю пісню? |
+| `sami-naprosylysia:R2:C4:Q2` | Ще одну серію — і спати | 2 | Що писав за цим фортепіано Чарлі Гарпер, заробляючи собі на безтурботне життя? |
+| `sami-naprosylysia:R2:C4:Q3` | Ще одну серію — і спати | 3 | Навіть після переведення до іншого офісу Джим продовжував розігрувати Двайта, надсилаючи йому факси з попередженнями про події, які ще не відбулися. Д… |
+| `sami-naprosylysia:R2:C4:Q4` | Ще одну серію — і спати | 4 | Який культовий момент із серіалу «Друзі» ми зашифрували за допомогою емоджі? |
+| `sami-naprosylysia:R2:C4:Q5` | Ще одну серію — і спати | 5 | В одному з епізодів серіалу «Як я зустрів вашу маму» глядачі могли помітити незвичайну закономірність. На календарях, етикетках та інших предметах пос… |
+| `sami-naprosylysia:R2:C5:Q1` | Пульт під її контролем | 1 | Під час вступу Венздей Аддамс до академії Невермор її мати розповідає директорці про незвичайну алергію доньки. На що саме у Венздей алергія? |
+| `sami-naprosylysia:R2:C5:Q2` | Пульт під її контролем | 2 | Якого персонажа відомого серіалу ми зашифрували за допомогою цих чотирьох зображень? |
+| `sami-naprosylysia:R2:C5:Q3` | Пульт під її контролем | 3 | Скільки серій налічує оригінальна турецька версія серіалу «Величне століття: Роксолана» за всі чотири сезони? |
+| `sami-naprosylysia:R2:C5:Q5` | Пульт під її контролем | 5 | Говард Воловіц розробив для Міжнародної космічної станції пристрій, несправність якого могла створити астронавтам дуже неприємну побутову проблему. Дл… |
+| `sami-naprosylysia:first-turn` | Кіновиробництво | — | Режисер Річард Лінклейтер знімав фільм «Юність» протягом дванадцяти років, щоб глядачі побачили справжнє дорослішання головного героя без гриму та зам… |
+| `sami-naprosylysia:final` | Історія кінематографа | — | Перед початком зйомок «Хрещеного батька» продюсер зіткнувся із серйозним спротивом організації, очолюваної справжнім представником злочинного світу. Щ… |
+| `sami-naprosylysia:AUD1:Q1` | Глядацькі питання — фільми | — | Якої звичайної домашньої тварини боявся Імхотеп, доки повністю не відновив свої сили? |
+| `sami-naprosylysia:AUD1:Q2` | Глядацькі питання — фільми | — | Що Брюс зробив за допомогою божественних здібностей, щоб створити романтичну атмосферу для своєї коханої? |
+| `sami-naprosylysia:AUD1:Q3` | Глядацькі питання — фільми | — | Скільки років Алан Перріш, якого зіграв Робін Вільямс, провів усередині магічної настільної гри? |
+| `sami-naprosylysia:AUD2:Q1` | Глядацькі питання — серіали | — | Через який предмет у першій серії розпочалася багаторічна ворожнеча між Джей Ді та прибиральником? |
+| `sami-naprosylysia:AUD2:Q2` | Глядацькі питання — серіали | — | Через який проміжок часу мешканці таємничого бункера повинні були вводити код у комп'ютер, щоб запобігти катастрофі? |
+| `sami-naprosylysia:AUD2:Q3` | Глядацькі питання — серіали | — | Як назвала Ар'я Старк меч, який їй подарував Джон Сноу? |
 
 ### Музика
 
-**29 записів.**
+**30 записів.**
 
 | Початковий ID | Категорія / роль | Рівень | Питання — орієнтир для пошуку |
 |---|---|---|---|
@@ -17022,6 +18652,7 @@
 | `league-of-legends-special:R1:C3:Q5` | Розлом FM | 5 | Яка відома композиція League of Legends звучить в оркестровому виконанні? |
 | `league-of-legends-special:AUD1:Q1` | Музика League of Legends | — | У 2018 році Riot представили віртуальний музичний гурт K/DA. Як називався його дебютний сингл? |
 | `league-of-legends-special:R2:C3:W2` | Кубок, сльози та нексус | 2 | У якому році ця композиція була офіційним гімном чемпіонату світу з League of Legends? |
+| `sami-naprosylysia:R2:C5:Q4` | Музика в серіалах | 4 | У серіалі «Бріджертони» сучасні музичні хіти часто отримують класичне звучання. Яку відому композицію ви щойно почули? |
 
 ### Ігри та технології
 

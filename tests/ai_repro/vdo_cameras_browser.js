@@ -8,7 +8,7 @@ const {startServer,REPO_ROOT}=require('./lib/server');
 const {startEdge}=require('./lib/edge');
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function main(){
-  const server=await startServer({HOST_KEY:'camera-browser',VDO_NINJA_ENABLED:'true'}),sockets=[],pages=[];
+  const server=await startServer({HOST_KEY:'camera-browser',VDO_NINJA_ENABLED:'true',PLAYER_OBS_ENABLED:'true'}),sockets=[],pages=[];
   let browser;
   const connect=async()=>{const s=io(server.url,{transports:['websocket'],reconnection:false});sockets.push(s);await new Promise((r,j)=>{s.once('connect',r);s.once('connect_error',j)});return s;};
   const ok=async(s,event,p)=>{const r=await s.timeout(5000).emitWithAck(event,p);assert.equal(r.ok,true,event);return r;};
@@ -23,6 +23,7 @@ async function main(){
       const invite=await ok(s,'cameraPrepare',{code}),ticket=new URLSearchParams(invite.invitePath.split('#')[1]).get('ticket');
       await ok(await connect(),'cameraPublisherConnect',{code,ticket});
     }
+    await ok(people[1].socket,'playerObsStreaming',{code,streaming:true});
     const configuration=await ok(host,'cameraSubscribe',{code,role:'host'});
     browser=await startEdge({muteAudio:true,hostResolverRules:'MAP vdo.ninja ~NOTFOUND'});
     const obs=await browser.page(server.url+configuration.obsPath,1920,1080,{ready:'document.readyState==="complete" && document.querySelectorAll(".vdoCameraFrame").length===4'});pages.push(obs);
@@ -53,8 +54,38 @@ async function main(){
     await obs.evaluate('socket.disconnect();true');assert.equal(await identity(),true,'quiz disconnect does not restart camera iframe');
     await obs.evaluate('socket.connect();true');await wait(obs,'socket.connected');await obs.evaluate(settle);assert.equal(await identity(),true,'quiz reconnect retains iframe');
     const dir=path.join(REPO_ROOT,'output/vdo-ninja');fs.mkdirSync(dir,{recursive:true});await obs.screenshot(path.join(dir,'obs-stub-1920.png'));
-    for(const [width,height]of[[1920,1080],[390,844]]){
+    for(const [width,height]of[[1920,1080],[945,933],[390,844],[844,390]]){
       const p=people[1],page=await browser.page(server.url+'/play?room='+code,width,height,{session:{sgCode:code,sgPlayerId:p.playerId,sgPlayerKey:p.playerKey,sgPlayerName:p.name},ready:'document.readyState==="complete" && !!document.getElementById("quizCameraControls")'});pages.push(page);
+      // Hit-test the same screen point twice: the second click must close the
+      // disclosure, never reach Leave (including in the lobby without a prompt).
+      await page.evaluate(`window.leaveAttempts=0;window.leavePrompts=0;const emit=socket.emit;socket.emit=function(event,...args){if(event==='leavePlayer'){leaveAttempts++;return this;}return emit.call(this,event,...args);};window.confirm=()=>{leavePrompts++;return false;};true`);
+      for(const theme of [null,'halloween']){
+        await ok(host,'setUiTheme',{code,uiTheme:theme});
+        await wait(page,`state.uiTheme===${JSON.stringify(theme)}`);
+        const toolbar=()=>page.evaluate(`(()=>{const c=document.querySelector('#quizCameraControls summary'),s=document.querySelector('#playerObsControls summary'),l=document.getElementById('leaveRoom'),a=c.getBoundingClientRect(),b=s.getBoundingClientRect(),d=l.getBoundingClientRect();return {order:a.right<=b.left&&b.right<=d.left,gaps:[b.left-a.right,d.left-b.right],dom:!!(c.compareDocumentPosition(s)&Node.DOCUMENT_POSITION_FOLLOWING)&&!!(s.compareDocumentPosition(l)&Node.DOCUMENT_POSITION_FOLLOWING),inside:d.right<=innerWidth};})()`);
+        for(const streaming of [false,true]){
+        assert.equal(await page.evaluate(`new Promise(resolve=>socket.emit('playerObsStreaming',{code,streaming:${streaming}},result=>resolve(result.ok)))`),true);
+        for(const id of ['quizCameraControls','playerObsControls']){
+          await wait(page,`!!document.getElementById('${id}')`);
+          await page.evaluate(`document.getElementById('${id}').open=false;true`);await page.evaluate(settle);
+          const before=await page.evaluate(`(()=>{const r=document.querySelector('#${id} summary').getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2,leave:document.getElementById('leaveRoom').getBoundingClientRect().toJSON(),summary:r.toJSON()};})()`);
+          const closedToolbar=await toolbar();
+          assert.ok(closedToolbar.order&&closedToolbar.dom&&closedToolbar.inside&&closedToolbar.gaps[0]>=3&&Math.abs(closedToolbar.gaps[0]-closedToolbar.gaps[1])<1,`${width}/${theme}/${streaming}: Camera, Stream, Leave with equal gaps: ${JSON.stringify(closedToolbar)}`);
+          const click=()=>page.evaluate(`document.elementFromPoint(${before.x},${before.y}).click();true`,{userGesture:true});
+          await click();await page.evaluate(settle);
+          const opened=await page.evaluate(`(()=>{const p=document.getElementById('${id}'),r=p.querySelector('summary').getBoundingClientRect(),body=p.querySelector('div').getBoundingClientRect(),header=document.querySelector('.playerPageHeader').getBoundingClientRect();return {open:p.open,leave:document.getElementById('leaveRoom').getBoundingClientRect().toJSON(),summary:r.toJSON(),target:document.elementFromPoint(${before.x},${before.y}).closest('summary')===p.querySelector('summary'),fullWidth:Math.abs(body.left-header.left)<1&&Math.abs(body.width-header.width)<1,below:body.top>=r.bottom};})()`);
+          assert.ok(opened.open&&opened.target,`${width}/${theme}/${id}: original click point stays on summary`);
+          assert.ok(opened.fullWidth&&opened.below,`${width}/${theme}/${id}: panel body uses full header width below toolbar`);
+          assert.deepEqual(opened.leave,before.leave,`${width}/${theme}/${id}: Leave must stay in place`);
+          assert.deepEqual(opened.summary,before.summary,`${width}/${theme}/${id}: summary must stay in place`);
+          assert.deepEqual(await toolbar(),closedToolbar,`${width}/${theme}/${streaming}/${id}: opening panel keeps toolbar order and equal gaps`);
+          if(!theme&&!streaming&&[1920,390].includes(width))await page.screenshot(path.join(dir,`toolbar-${id==='quizCameraControls'?'camera':'stream'}-open-${width}.png`));
+          await click();await page.evaluate(settle);
+          assert.equal(await page.evaluate(`!document.getElementById('${id}').open && joined && socket.connected && leaveAttempts===0 && leavePrompts===0`),true,`${width}/${theme}/${id}: repeated click closes panel and keeps player joined`);
+        }
+        }
+      }
+      await ok(host,'setUiTheme',{code,uiTheme:null});
       for(const phase of ['question','first_turn_quiz','numeric_question']){
         await page.evaluate(`state.phase=${JSON.stringify(phase)};state.current={type:'normal',questionType:'text',q:'Тестове питання'};state.firstTurnQuiz={question:'Скільки?',timerStatus:'running',remainingMs:30000,submittedPlayerIds:[]};state.numericChallenge={question:'Назвіть число',value:1000,remainingMs:30000,submittedPlayerIds:[]};render();document.getElementById('quizCameraControls').open=true;true`);
         await page.evaluate(settle);
@@ -73,7 +104,7 @@ async function main(){
     await publisher.close();pages.pop();
     assert.deepEqual(obs.errors,[]);
     await ok(host,'closeRoom',{code});await wait(obs,'document.querySelectorAll(".vdoCameraFrame").length===0');
-    console.log('PASS: silent Edge stub receivers: 4 persistent iframe/parent identities through 19 phases, themes, CSS slot swap and quiz reconnect; 6 desktop/mobile open-menu cases keep BUZZ/number inputs visible; closed-room cleanup');
+    console.log('PASS: silent Edge stub receivers: 4 persistent iframe/parent identities through 19 phases, themes, CSS slot swap and quiz reconnect; stable Camera/Stream toggles and Leave across repeated same-point clicks at 4 sizes in both themes; 12 open-menu cases keep BUZZ/number inputs visible; closed-room cleanup');
   }finally{for(const page of pages)await page.close();browser?.stop();sockets.forEach(s=>s.disconnect());server.stop();}
 }
 main().catch(e=>{console.error(e);process.exitCode=1});

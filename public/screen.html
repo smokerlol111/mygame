@@ -7,6 +7,8 @@
     <link rel="stylesheet" href="/style.css?v=1617" />
     <script src="/socket.io/socket.io.js"></script>
     <script src="/common.js?v=1613"></script>
+    <script src="/obs-media.js"></script>
+    <link rel="stylesheet" href="/obs-media.css" />
     <script src="/cameras.js"></script>
     <link rel="stylesheet" href="/cameras.css" />
     <script src="/themes/theme.js"></script>
@@ -1003,6 +1005,7 @@
         app.innerHTML = `<div class="panel center"><h2>Вкажіть кімнату</h2><p>Використайте адресу <b>/screen/КОД</b></p></div>`;
       socket.on("connect", () => {
         setObsNet(true);
+        for (const el of app.querySelectorAll('video.quizVideo,audio.quizAudio')) delete el.dataset.obsSyncKey;
         if (code) joinObs();
       });
       socket.on("disconnect", () => setObsNet(false));
@@ -1020,7 +1023,7 @@
         QuizTheme.renderOBS(last ? { ...last, phase: "closed", current: null, paused: false } : null, app);
         const rs = (last?.finalResults || []).map((row,index)=>({...row,place:index+1})).filter(row=>typeof row.score==='number'&&typeof row.name==='string');
         const w = rs.find(row=>row.place===1);
-        app.innerHTML = `<div class="panel center" style="margin-top:3vh"><div class="huge">🏁</div><h1 style="font-size:52px">ГРУ ЗАВЕРШЕНО</h1>${w ? `<h2>🏆 ПЕРЕМОЖЕЦЬ</h2><div class="winner" style="font-size:72px">${GameUI.esc(w.name)}</div><div class="huge">${w.score}</div>` : ""}${rs.length ? `<div class="finalList">${rs.map(x => `<div class="finalItem"><span><b>${x.place}. ${GameUI.esc(x.name)}</b></span><b>${x.score}</b></div>`).join("")}</div>` : ''}</div>`;
+        ObsMedia.render(app, `<div class="panel center" style="margin-top:3vh"><div class="huge">🏁</div><h1 style="font-size:52px">ГРУ ЗАВЕРШЕНО</h1>${w ? `<h2>🏆 ПЕРЕМОЖЕЦЬ</h2><div class="winner" style="font-size:72px">${GameUI.esc(w.name)}</div><div class="huge">${w.score}</div>` : ""}${rs.length ? `<div class="finalList">${rs.map(x => `<div class="finalItem"><span><b>${x.place}. ${GameUI.esc(x.name)}</b></span><b>${x.score}</b></div>`).join("")}</div>` : ''}</div>`, 'closed');
       });
 
       /* Hold the final 3-stage recap for 2 seconds on OBS only. Never delay server gameplay. */
@@ -1062,6 +1065,7 @@
         code = s.code;
         try {
           await ensureGameData(s.gameId);
+          if (state !== s) return;
           if(window.PlayerOBS?.isPlayerScreen&&!PlayerOBS.authorized)return;
           render();
         } catch (e) {
@@ -1111,63 +1115,18 @@
         const seconds = progress && !lastAudio ? Number(cur.revealSeconds?.[cur.revealStage] || 2) : 0;
         const media = video
           ? `<video class="quizMedia quizVideo" src="${src}" data-pause-at="${Number(cur.pauseAt || 0)}" playsinline preload="metadata" style="width:100%;max-height:50vh"></video>`
-          : `<audio class="quizMedia quizAudio" src="${src}" data-reveal-stage="${Number(cur.revealStage || 0)}" controls preload="metadata" style="width:100%"></audio>`;
+          : `<audio class="quizMedia quizAudio" src="${src}" data-reveal-stage="${Number(cur.revealStage || 0)}" data-clip-seconds="${seconds}" preload="metadata"></audio><div class="obsAudioTrack" aria-label="Аудіодоріжка"><div class="obsAudioLabels"><div><b>🎵 Аудіопитання</b><small class="obsAudioStatus">Завантаження…</small></div><span class="obsAudioTime">0:00 / --:--</span></div><div class="obsAudioRail" role="progressbar" aria-label="Прогрес аудіо" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="obsAudioFill"></div></div></div>`;
         const clueImage = cur.image && !video
           ? `<img src="${GameUI.esc(cur.image)}" alt="Ілюстрація запитання" style="display:block;width:100%;max-width:640px;max-height:32vh;object-fit:contain;margin:0 auto 10px;border-radius:10px">`
           : "";
         return `<div class="panel media-question" style="margin:12px auto;max-width:820px">${clueImage}${media}${progress ? `<div class="muted">${lastAudio ? "Повне аудіо" : `Фрагмент до ${seconds} с`} · ${cur.value} балів</div>` : ""}${host && progress && cur.revealStage < cur.revealValues.length - 1 ? '<button class="btn gold" id="revealAudioStep">▶ Наступний фрагмент</button>' : ""}</div>`;
       }
-      function captureMediaPlayback() {
-        const el = document.querySelector("video.quizVideo,audio.quizAudio");
-        if (!el || !state?.current) return null;
-        return {
-          node: el,
-          src: el.getAttribute("src"),
-          kind: el.tagName,
-          stage: Number(el.dataset.revealStage || 0),
-          time: Number(el.currentTime || 0),
-          playing: !el.paused,
-        };
-      }
-      function stopDetachedMedia(snapshot) {
-        const el = document.querySelector("video.quizVideo,audio.quizAudio");
-        if (!el) return;
-        if (snapshot?.node === el) {
-          el.remove();
-          return;
-        }
-        el.pause();
-        el.removeAttribute("src");
-        el.load();
-      }
-      function restoreMediaPlayback(snapshot) {
-        const fresh = document.querySelector("video.quizVideo,audio.quizAudio");
-        if (!fresh || !snapshot?.node || !state?.current) return;
-        const sameKind = fresh.tagName === snapshot.kind;
-        const sameSrc = fresh.getAttribute("src") === snapshot.src;
-        const sameStage = fresh.tagName === "VIDEO" || snapshot.stage === Number(state.current.revealStage || 0);
-        if (sameKind && sameSrc && sameStage) {
-          fresh.replaceWith(snapshot.node);
-          const el = snapshot.node;
-          if (Number.isFinite(snapshot.time) && Math.abs(el.currentTime - snapshot.time) > 0.15) {
-            try {
-              el.currentTime = snapshot.time;
-            } catch (e) {}
-          }
-          if (snapshot.playing) {
-            const p = el.play();
-            if (p && p.catch) p.catch(() => {});
-          } else el.pause();
-          return;
-        }
-        try {
-          snapshot.node.pause();
-          snapshot.node.removeAttribute("src");
-          snapshot.node.load();
-        } catch (e) {}
-      }
       let pendingVideoControl = null,
         pendingAudioControl = null;
+      function obsMediaContextKey() {
+        const cur=state?.current;
+        return JSON.stringify([code,state?.round,cur?.ci,cur?.qi,cur?.questionType,cur?.media,Number(cur?.revealStage||0)]);
+      }
       function applyObsVideoControl(command) {
         const cur = state?.current;
         if (cur?.questionType !== "video" || command?.code !== code || command.media !== cur.media) return;
@@ -1176,8 +1135,9 @@
           pendingVideoControl = command;
           return;
         }
+        const contextKey=obsMediaContextKey();
         const apply = () => {
-          if (!el.isConnected) return;
+          if (!el.isConnected || obsMediaContextKey()!==contextKey) return;
           const t = Math.max(0, Number(command.time) || 0);
           if (command.action === "seek" || Math.abs(el.currentTime - t) > 0.5) {
             try {
@@ -1208,8 +1168,9 @@
           pendingAudioControl = command;
           return;
         }
+        const contextKey=obsMediaContextKey();
         const apply = () => {
-          if (!el.isConnected) return;
+          if (!el.isConnected || obsMediaContextKey()!==contextKey) return;
           const t = Math.max(0, Number(command.time) || 0);
           if (command.action === "seek" || Math.abs(el.currentTime - t) > 0.35) {
             try {
@@ -1248,7 +1209,9 @@
           const key = [state.round, cur.ci, cur.qi, cur.media].join(":");
           if (el.dataset.obsSyncKey === key) return;
           el.dataset.obsSyncKey = key;
+          const contextKey=obsMediaContextKey();
           const sync = () => {
+            if(!el.isConnected || el.dataset.obsSyncKey!==key || obsMediaContextKey()!==contextKey)return;
             const base = Math.max(0, Number(cur.videoTime || 0));
             const target =
               cur.videoPlaying && Number(cur.videoUpdatedAt || 0)
@@ -1274,17 +1237,16 @@
           const key = [state.round, cur.ci, cur.qi, cur.media, Number(cur.revealStage || 0)].join(":");
           if (el.dataset.obsSyncKey === key) return;
           el.dataset.obsSyncKey = key;
+          const contextKey=obsMediaContextKey();
           const sync = () => {
+            if(!el.isConnected || el.dataset.obsSyncKey!==key || obsMediaContextKey()!==contextKey)return;
             const base = Math.max(0, Number(cur.audioTime || 0));
             const target =
               cur.audioPlaying && Number(cur.audioUpdatedAt || 0)
                 ? base + Math.max(0, (Date.now() - Number(cur.audioUpdatedAt)) / 1000)
                 : base;
-            if (Math.abs(el.currentTime - target) > 0.35) {
-              try {
-                el.currentTime = target;
-              } catch (e) {}
-            }
+            // A new fragment or a reconnect must seek exactly, including offsets below 350 ms.
+            try { el.currentTime = target; } catch (e) {}
             if (cur.audioPlaying) {
               el.muted = false;
               el.volume = 1;
@@ -1578,7 +1540,7 @@
         QuizTheme.apply(state);
         let h = ``;
         if (state.phase === "paused") {
-          app.innerHTML = `<div class="panel center" style="margin-top:8vh;padding:56px"><div class="huge">⏸</div><h1 style="font-size:54px">ТЕХНІЧНА ПАУЗА</h1><p class="muted" style="font-size:24px">Скоро продовжимо</p></div>`;
+          ObsMedia.pause(app, `<div class="panel center" style="padding:24px"><div class="huge">⏸</div><h1 style="font-size:clamp(24px,3vw,54px)">ТЕХНІЧНА ПАУЗА</h1><p style="font-size:24px">Скоро продовжимо</p></div>`);
           QuizTheme.renderOBS(state, app);
           return;
         }
@@ -1781,11 +1743,8 @@
             }</div>`;
           }
         }
-        const mediaSnapshot = captureMediaPlayback();
-        stopDetachedMedia(mediaSnapshot);
-        app.innerHTML = h;
+        ObsMedia.render(app, h, [state.code,state.round,state.current?.ci,state.current?.qi,state.current?.questionType].join(':'));
         QuizTheme.renderOBS(state, app);
-        restoreMediaPlayback(mediaSnapshot);
         limitMediaPreview();
         syncObsMediaFromState();
         flushPendingObsMedia();

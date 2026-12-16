@@ -125,7 +125,7 @@
     >
       🟡 Підключення…
     </div>
-    <section id="playerCameras" aria-label="Камери гравців"></section>
+    <section id="playerCameras" aria-label="Рахунок гравців"></section>
     <div class="wrap">
       <header class="playerPageHeader">
       <div class="brand">SMOKERLOL • PLAYER</div>
@@ -859,7 +859,6 @@
       }
       function playerQuestionHTML(cur) {
         if (!cur || !cur.q) return "";
-        if (cur.questionType === "video") return "";
         return `<div class="question" style="font-size:clamp(1.15rem,4vw,1.65rem);margin-bottom:14px">${GameUI.esc(cur.q)}</div>`;
       }
       function playerEmojiHTML(cur) {
@@ -1116,9 +1115,9 @@
               ? `<div class="center"><div class="huge">🐈</div><h2>${GameUI.esc(halloweenSpecialLabel("cat") || "Кіт у мішку")} — відповідаєте ви!</h2></div>${playerEmojiHTML(activeQuestion)}`
               : `<div class="center"><h2>${GameUI.esc(halloweenSpecialLabel("cat") || "Кіт у мішку")} дістався іншому гравцю.</h2>${playerEmojiHTML(activeQuestion)}</div>`;
         else if (state.phase === "video_result") {
-          h += `${mediaQuestionHTML(state.current)}<p class="center">✅ Продовження відео</p><div class="center"><h2>Правильна відповідь: ${GameUI.esc(String(state.current?.a ?? ""))}</h2>${answerMediaHTML(state.current)}</div>`;
+          h += `${mediaQuestionHTML(state.current)}<div class="center playerQuestionResult"><h2>Правильна відповідь: ${GameUI.esc(String(state.current?.a ?? ""))}</h2>${answerMediaHTML(state.current)}</div>`;
         } else if (state.phase === "result")
-          h += `${playerImageRevealHTML(activeQuestion)}${state.current?.questionType === "video" ? mediaQuestionHTML(state.current) : ""}<div class="center"><h2>Правильна відповідь: ${GameUI.esc(String(state.current?.a ?? ""))}</h2>${answerMediaHTML(state.current)}</div>`;
+          h += `${playerEmojiHTML(activeQuestion)}${playerImageRevealHTML(activeQuestion)}${state.current?.questionType === "video" ? mediaQuestionHTML(state.current) : ""}<div class="center playerQuestionResult"><h2>Правильна відповідь: ${GameUI.esc(String(state.current?.a ?? ""))}</h2>${answerMediaHTML(state.current)}</div>`;
         else if (state.phase === "final_bets") {
           let max = Math.max(0, p.score);
           h += p.hasBet

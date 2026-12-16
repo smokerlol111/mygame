@@ -172,6 +172,9 @@ window.QuizCameras = (() => {
       input.value = url; input.focus(); input.select(); notice('Скопіюйте це приватне посилання.');
     }
     const publicLink = relative => window.GameUI?.publicUrl ? GameUI.publicUrl(relative) : new URL(relative, location.origin).href;
+    function hostOBSPath() {
+      return role === 'host' && available && privateState?.code === code() ? privateState.obsPath || '' : '';
+    }
     function button(text, handler) { const b = element('button', text, 'btn secondary'); b.type = 'button'; b.onclick = handler; return b; }
     function mount() {
       if (panel || role === 'obs') return;
@@ -191,7 +194,8 @@ window.QuizCameras = (() => {
         body.append(button('Підключити камеру', () => openCapture(false)), button('Перепідключити камеру', () => openCapture(true)),
           button('Вимкнути камеру', () => { closeCapture(); command('cameraStop', {}); }), button('Камера в окремій вкладці', () => open(false)));
         body.append(element('p', 'Камеру буде видно в OBS ведучого та гравців, які стрімлять. Камера необов’язкова. На телефоні залишайте PLAYER відкритим. Закриття вкладки із захопленням вимикає камеру. Голос — у Discord.', 'muted'));
-        document.querySelector('.playerPageHeader').append(panel);
+        const header = document.querySelector('.playerPageHeader');
+        header.insertBefore(panel, document.getElementById('playerObsControls') || header.querySelector('.playerSessionControls'));
       } else {
         body.append(button('Увімкнути / вимкнути камери кімнати', () => command('cameraControl', { action:'room', enabled:!privateState.enabled })),
           button('Копіювати приватне OBS-посилання', () => copy(publicLink(privateState.obsPath))));
@@ -209,6 +213,10 @@ window.QuizCameras = (() => {
         return;
       }
       mount();
+      if (role === 'host') {
+        const link = document.getElementById('hostObsLink'), path = hostOBSPath();
+        if (link && path) link.textContent = publicLink(path);
+      }
       if (role === 'player') {
         const c = privateState.cameras[0];
         if (capture && (!privateState.enabled || !c?.configured)) closeCapture();
@@ -319,7 +327,7 @@ window.QuizCameras = (() => {
     window.addEventListener('pagehide',pagehide,{once:true});
     if(socket.connected)onConnect();
     function setViewerEnabled(value){if(viewerEnabled===value)return;viewerEnabled=value;rejected='';if(!value)clear();else sync(getState());}
-    controller={sync,renderOBS,setViewerEnabled};return controller;
+    controller={sync,renderOBS,setViewerEnabled,hostOBSPath};return controller;
   }
-  return { attach, sync: state=>controller?.sync(state), renderOBS: state=>controller?.renderOBS(state)||false, setViewerEnabled:value=>controller?.setViewerEnabled(value) };
+  return { attach, sync: state=>controller?.sync(state), renderOBS: state=>controller?.renderOBS(state)||false, setViewerEnabled:value=>controller?.setViewerEnabled(value), hostOBSPath:()=>controller?.hostOBSPath()||'' };
 })();
