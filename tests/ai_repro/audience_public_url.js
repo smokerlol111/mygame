@@ -7,6 +7,55 @@ const { JSDOM, VirtualConsole } = require('jsdom');
 const { io } = require('socket.io-client');
 const { startServer } = require('./lib/server');
 
+async function classicLinks(server, expectedBase) {
+  const socket = io(server.url, { transports: ['websocket'], reconnection: false });
+  let dom;
+  const errors = [];
+  try {
+    await new Promise((resolve, reject) => { socket.once('connect', resolve); socket.once('connect_error', reject); });
+    const room = await socket.timeout(3000).emitWithAck('classicCreateRoom', {
+      pool: { title: 'PUBLIC LINK FIXTURE', questions: [{ id:'public-link-fixture', q:'FIXTURE PROMPT', a:'FIXTURE ANSWER' }] },
+    });
+    assert.equal(room.ok, true, JSON.stringify(room));
+    const virtualConsole = new VirtualConsole();
+    virtualConsole.on('jsdomError', error => errors.push(error.message));
+    dom = await JSDOM.fromURL(server.url + '/classic/host', {
+      runScripts:'dangerously', resources:'usable', pretendToBeVisual:true, virtualConsole,
+      beforeParse(window) {
+        window.localStorage.setItem('classicHostSession', JSON.stringify({code:room.code,hostToken:room.hostToken}));
+      },
+    });
+    const deadline = Date.now() + 5000;
+    while (!dom.window.ClassicUI?.state) {
+      assert.ok(Date.now() < deadline, 'classic HOST did not restore: ' + errors.join('; '));
+      await new Promise(resolve => setTimeout(resolve, 25));
+    }
+    const links = () => ['joinLink','screenLink'].map(id => dom.window.document.getElementById(id).href);
+    const expected = base => [`${base}/classic/play?room=${room.code}`, `${base}/screen/${room.code}`];
+    assert.deepEqual(links(), expected(expectedBase), 'local classic HOST shares the configured public address');
+    assert.equal(dom.window.ClassicUI.socket.io.uri, server.url, 'HOST socket stays on its current server');
+    const configured = dom.window.PUBLIC_GAME_URL;
+    delete dom.window.PUBLIC_GAME_URL;
+    dom.window.ClassicUI.setState(dom.window.ClassicUI.state);
+    assert.deepEqual(links(), expected(server.url), 'missing public configuration falls back to current origin');
+    dom.window.PUBLIC_GAME_URL = configured;
+    dom.window.ClassicUI.setState(dom.window.ClassicUI.state);
+    assert.deepEqual(links(), expected(expectedBase), 'rerender retains public room links');
+    for (const route of ['/classic/play?room=' + room.code, '/screen/' + room.code]) {
+      const response = await fetch(server.url + route);
+      assert.equal(response.status, 200);
+      assert.match(await response.text(), /\/classic\/(play|screen)\.js/);
+    }
+    assert.deepEqual(errors, []);
+    const closed = await dom.window.ClassicUI.request('classicCloseRoom');
+    assert.equal(closed.ok, true);
+  } finally {
+    dom?.window.ClassicUI?.socket.disconnect();
+    dom?.window.close();
+    socket.disconnect();
+  }
+}
+
 async function main() {
   const server = await startServer({ HOST_KEY: '' });
   const sockets = [];
@@ -38,10 +87,13 @@ async function main() {
   try {
     assert.equal(await config(), server.url, 'direct access falls back to request origin');
     assert.equal(await config({ 'x-forwarded-proto': 'https' }), server.url.replace('http:', 'https:'));
+    await classicLinks(server, server.url);
     const publicUrl = 'https://quiz-test.example';
     const funnelFile = path.join(server.dataDir, '.funnel-url');
     fs.writeFileSync(funnelFile, publicUrl);
     assert.equal(await config(), publicUrl, 'running server picks up Funnel address without restarting');
+    await classicLinks(server, publicUrl);
+    console.log('PASS: classic captain/OBS links use Funnel even from a local HOST; local fallback and routes work.');
 
     const host = await connect();
     const token = 'public-url-test';
@@ -101,6 +153,7 @@ async function main() {
     const context = { window: {} };
     vm.runInNewContext(await (await fetch(explicit.url + '/public-config.js')).text(), context);
     assert.equal(context.window.PUBLIC_GAME_URL, 'https://custom.example');
+    await classicLinks(explicit, 'https://custom.example');
     console.log('PASS: explicit PUBLIC_URL takes precedence over Funnel configuration.');
   } finally {
     explicit.stop();

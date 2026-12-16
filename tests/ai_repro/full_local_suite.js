@@ -75,6 +75,7 @@ const jobs = [
   script('board_random_regression'),
   script('board_random_ui','board_random_ui',[],'browser'),
   script('classic_ui_regression', 'classic_ui_regression', [], 'browser'),
+  script('classic_layout_browser', 'classic_layout_browser', [], 'browser'),
   { id: 'server-lifecycle', lane: 'core', args: ['--test', 'tests/ai_repro/server_lifecycle_regression.js'] },
   { id: 'discord-voice', lane: 'core', args: ['--test', 'tests/ai_repro/discord_voice_regression.js'] },
   script('server_modules_regression'), script('game_safety_regression'), script('numeric_turn_regression'),

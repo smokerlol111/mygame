@@ -2,6 +2,57 @@
   const socket = io();
   const listeners = [];
   const ui = { socket, state:null, host:null, team:null, room:'', offset:0 };
+  const questionContent = document.createElement('div');
+  questionContent.className = 'question-content';
+  document.getElementById('questionText').before(questionContent);
+  questionContent.append(document.getElementById('questionText'), document.getElementById('media'));
+  let fitFrame = 0;
+  function fitQuestionMedia() {
+    if (!document.body.classList.contains('screen') || fitFrame) return;
+    fitFrame = requestAnimationFrame(() => {
+      fitFrame = 0;
+      const media = document.querySelector('#media img,#media video');
+      if (document.getElementById('question').hidden) return;
+      const heading = document.getElementById('questionText');
+      const gap = parseFloat(getComputedStyle(questionContent).rowGap) || 0;
+      heading.style.fontSize = '';
+      const textBudget = questionContent.clientHeight - (media ? gap + Math.min(120, questionContent.clientHeight * .3) : 0);
+      let fontSize = parseFloat(getComputedStyle(heading).fontSize);
+      while (fontSize > 14 && heading.getBoundingClientRect().height > textBudget) {
+        heading.style.fontSize = --fontSize + 'px';
+      }
+      if (media) {
+        const available = questionContent.clientHeight - heading.getBoundingClientRect().height - gap;
+        media.style.maxHeight = Math.max(0, Math.min(innerHeight * (innerWidth <= 600 ? .3 : .42), 420, available)) + 'px';
+      }
+    });
+  }
+  if (window.ResizeObserver) new ResizeObserver(fitQuestionMedia).observe(questionContent);
+  document.fonts?.ready.then(fitQuestionMedia);
+  document.fonts?.addEventListener('loadingdone', fitQuestionMedia);
+  const graphemes = new Intl.Segmenter('uk', { granularity:'grapheme' });
+  const emoji = /[\p{Extended_Pictographic}\p{Regional_Indicator}\u20e3]/u;
+  let promptText = null;
+  function renderPrompt(text) {
+    if (text === promptText) return;
+    promptText = text;
+    const heading = document.getElementById('questionText');
+    const parts = Array.from(graphemes.segment(text), part => part.segment);
+    let start = parts.length, hasEmoji = false;
+    while (start > 0 && (/^\s+$/.test(parts[start - 1]) || emoji.test(parts[start - 1]))) {
+      hasEmoji ||= emoji.test(parts[start - 1]); start--;
+    }
+    if (!hasEmoji) { heading.textContent = text; return; }
+    const label = parts.slice(0, start).join('').trimEnd();
+    const symbols = parts.slice(start).join('').trim();
+    heading.replaceChildren();
+    if (label) {
+      const line = document.createElement('span'); line.className = 'prompt-label'; line.textContent = label;
+      heading.append(line);
+    }
+    const line = document.createElement('span'); line.className = 'prompt-emoji'; line.textContent = symbols;
+    heading.append(line);
+  }
   const notify = reason => listeners.forEach(listener => listener(reason));
   ui.onChange = listener => listeners.push(listener);
   ui.h = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -118,7 +169,8 @@
     block.hidden = !state.question;
     if (!state.question) { pauseMedia(); document.getElementById('allowSound').hidden = true; return; }
     if (!['audio','video'].includes(state.question.type)) document.getElementById('allowSound').hidden = true;
-    document.getElementById('questionText').textContent = state.question.q;
+    renderPrompt(state.question.q);
+    block.dataset.media = state.question.media ? state.question.type : 'none';
     document.getElementById('questionNumber').textContent = `Питання ${state.questionNumber} / ${state.totalQuestions} · ${state.question.points} б.`;
     const answer = document.getElementById('revealedAnswer');
     answer.hidden = !state.question.answer; answer.textContent = state.question.answer;
@@ -138,6 +190,7 @@
       }
     }
     syncMedia();
+    fitQuestionMedia();
   };
   ui.mediaTime = () => mediaElement?.currentTime || 0;
   document.getElementById('allowSound').onclick = () => {

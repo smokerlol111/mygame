@@ -86,8 +86,9 @@
     $('session').hidden = !state;
     if (!state) return;
     $('roomCode').textContent = state.code;
-    $('joinLink').href = '/classic/play?room=' + encodeURIComponent(state.code);
-    $('screenLink').href = '/screen/' + encodeURIComponent(state.code);
+    const publicBase = window.PUBLIC_GAME_URL || location.origin;
+    $('joinLink').href = new URL('/classic/play?room=' + encodeURIComponent(state.code), publicBase).href;
+    $('screenLink').href = new URL('/screen/' + encodeURIComponent(state.code), publicBase).href;
     $('phase').textContent = ui.phaseText(state);
     ui.renderQuestion(state);
     ui.renderPresentation(state);
