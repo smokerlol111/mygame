@@ -22,13 +22,15 @@ window.QuizCameras = (() => {
     if (controller) return controller;
     if (window.QuizPreview) return;
     let available = false, privateState = null, gameState = null, subscribed = '', rejected = '', pending = false;
-    let panel = null, preview = false, slots = null, lastControl = 0;
+    let panel = null, preview = false, slots = null, hostSlot = null, lastControl = 0;
     let viewerEnabled = !personalToken;
     let capture = null, captureVersion = 0, capturePending = false, captureActive = false;
     let wakeLock = null, wakePending = false, wakeVersion = 0, keepAwake = true;
     const frames = new Map(), rows = new Map();
     const obsToken = personalToken || (role === 'obs' ? new URLSearchParams(location.hash.slice(1)).get('camera') || '' : '');
     const code = () => getCode?.() || gameState?.code || '';
+    const ownTarget = () => role === 'host' ? { target:'host' } : {};
+    const cameraById = id => id === 'host' ? privateState?.hostCamera : privateState?.cameras.find(c => c.playerId === id);
     function command(event, payload, callback = () => {}) {
       socket.timeout(5000).emit(event, { code: code(), ...payload }, (error, result) => {
         if (error || !result?.ok) { notice(result?.error || 'Камера недоступна. Основна гра працює.'); return callback(null); }
@@ -80,7 +82,7 @@ window.QuizCameras = (() => {
       if (capturePending) return;
       if (reconnect) closeCapture();
       const version = ++captureVersion, currentCode = code(); capturePending = true;
-      command('cameraPrepare', { reconnect }, result => {
+      command('cameraPrepare', { ...ownTarget(), reconnect }, result => {
         if (version !== captureVersion || currentCode !== code()) return;
         capturePending = false;
         if (!result) return;
@@ -94,13 +96,16 @@ window.QuizCameras = (() => {
         const label = element('label'), check = element('input'); check.type = 'checkbox'; check.checked = keepAwake;
         check.onchange = () => { keepAwake = check.checked; if (keepAwake) requestWake(); else { releaseWake(); wakeNotice('Утримання екрана вимкнено.'); } };
         label.append(check, document.createTextNode(' Не гасити екран під час камери'));
-        tools.append(message, toggle, button('Вимкнути камеру', () => { closeCapture(); command('cameraStop', {}); }), label, wakeStatus);
+        tools.append(message, toggle, button('Вимкнути камеру', () => { closeCapture(); command('cameraStop', ownTarget()); }), label, wakeStatus);
         const frame = element('iframe', '', 'cameraCaptureFrame'); frame.title = 'Налаштування власної камери'; frame.referrerPolicy = 'no-referrer';
         frame.allow = "camera 'self' https://vdo.ninja; autoplay 'self' https://vdo.ninja; fullscreen";
         frame.src = url.href; dock.append(tools, frame);
         capture = { dock, frame, toggle, message, wakeStatus };
         frame.addEventListener('load', () => { if (capture?.frame === frame) captureSize(dock.classList.contains('is-expanded')); });
-        document.querySelector('.playerPageHeader').append(dock);
+        if (role === 'host') {
+          dock.classList.add('cameraHostCaptureDock');
+          document.querySelector('.wrap').insertBefore(dock, document.getElementById('app'));
+        } else document.querySelector('.playerPageHeader').append(dock);
         if (panel) panel.open = false;
         captureSize(true);
       });
@@ -115,7 +120,7 @@ window.QuizCameras = (() => {
     }
     function removeFrame(id) {
       const e = frames.get(id); if (!e) return;
-      const current = privateState?.cameras.find(c => c.playerId === id);
+      const current = cameraById(id);
       if (socket.connected && subscribed === code() && privateState?.enabled && current?.enabled && current.revision === e.revision)
         command('cameraReceiverStatus', {playerId:id,revision:e.revision,status:'detached'});
       clearTimeout(e.timer); e.frame.remove(); frames.delete(id);
@@ -146,7 +151,7 @@ window.QuizCameras = (() => {
       e.frame.style.visibility = e.status === 'active' && camera.visible ? 'visible' : 'hidden';
     }
     function onMessage(event) {
-      if (role === 'player' && capture && event.origin === location.origin && event.source === capture.frame.contentWindow && event.data?.type === 'quiz-camera-publisher' && event.data.code === code()) {
+      if (['player','host'].includes(role) && capture && event.origin === location.origin && event.source === capture.frame.contentWindow && event.data?.type === 'quiz-camera-publisher' && event.data.code === code()) {
         captureActive = event.data.active === true;
         if (typeof event.data.message === 'string') capture.message.textContent = event.data.message;
         if (captureActive) requestWake(); else releaseWake();
@@ -199,6 +204,18 @@ window.QuizCameras = (() => {
       } else {
         body.append(button('Увімкнути / вимкнути камери кімнати', () => command('cameraControl', { action:'room', enabled:!privateState.enabled })),
           button('Копіювати приватне OBS-посилання', () => copy(publicLink(privateState.obsPath))));
+        const own = element('section', '', 'cameraHostOwn');
+        own.append(element('strong', 'Камера ведучого'), element('p', '', 'cameraHostOwnStatus'));
+        own.append(button('Підключити камеру ведучого', () => openCapture(false)),
+          button('Перепідключити камеру ведучого', () => openCapture(true)),
+          button('Вимкнути камеру ведучого', () => { closeCapture(); command('cameraStop', {target:'host'}); }),
+          button('Приховати / показати ведучого', () => command('cameraControl', {target:'host',action:'visible',visible:privateState.hostCamera?.visible === false})),
+          button('Копіювати запрошення ведучого', () => command('cameraPrepare', {target:'host'}, r => { if(r)copy(publicLink(r.invitePath)); })),
+          button('Перевипустити запрошення ведучого', () => {
+            if (confirm('Відключити камеру ведучого й відкликати попереднє приватне запрошення?')) command('cameraControl', {target:'host',action:'reset'});
+          }));
+        own.append(element('p', 'Камера ведучого з’явиться у вашому OBS і персональних OBS гравців. Голос — у Discord.', 'muted'));
+        body.append(own);
         const label = element('label', '', 'cameraPreviewToggle'), checkbox = element('input'); checkbox.type = 'checkbox';
         label.append(checkbox, document.createTextNode(' Попередній перегляд (додаткові відеоз’єднання)'));
         checkbox.onchange = () => { preview = checkbox.checked; updateUI(); }; body.append(label);
@@ -216,6 +233,10 @@ window.QuizCameras = (() => {
       if (role === 'host') {
         const link = document.getElementById('hostObsLink'), path = hostOBSPath();
         if (link && path) link.textContent = publicLink(path);
+        const own = privateState.hostCamera;
+        if (capture && (!privateState.enabled || !own?.configured)) closeCapture();
+        panel.querySelector('.cameraHostOwnStatus').textContent = labels[own?.status] || labels.unconfigured;
+        for (const b of panel.querySelectorAll('.cameraHostOwn button')) b.disabled = !privateState.enabled;
       }
       if (role === 'player') {
         const c = privateState.cameras[0];
@@ -255,7 +276,27 @@ window.QuizCameras = (() => {
         if(preview) receiver(c,container);else removeFrame(c.playerId);
       }
     }
-    // One persistent card per player; slot changes use CSS order, not DOM reparenting.
+    function clearHostSlot() {
+      removeFrame('host'); hostSlot?.remove(); hostSlot = null;
+      document.body.classList.remove('hasVdoHostCamera');
+    }
+    function renderHostOBS() {
+      const c = privateState.hostCamera;
+      if (!c?.configured) { clearHostSlot(); return; }
+      if (!hostSlot) {
+        hostSlot = element('article', '', 'obs-host-camera'); hostSlot.id = 'obsHostCamera';
+        hostSlot.setAttribute('aria-label', 'Камера ведучого');
+        const window = element('div', '', 'camera-window');
+        window.append(element('span', 'КАМЕРА ВЕДУЧОГО', 'camera-placeholder'));
+        const caption = element('div', '', 'camera-caption');
+        caption.append(element('b', 'ВЕДУЧИЙ'), element('span', '', 'host-camera-status'));
+        hostSlot.append(window, caption); document.body.append(hostSlot);
+        document.body.classList.add('hasVdoHostCamera');
+      }
+      hostSlot.querySelector('.host-camera-status').textContent = c.status === 'active' ? '' : labels[c.status] || labels.unknown;
+      receiver(c, hostSlot.querySelector('.camera-window'));
+    }
+    // Permanent camera parents survive scores, phases and theme changes.
     function renderOBS(state) {
       if(role!=='obs'||!viewerEnabled||!available||!privateState||!state)return false;
       gameState=state;
@@ -291,6 +332,7 @@ window.QuizCameras = (() => {
         const window=element('div','','camera-window');window.append(element('span','ВІЛЬНЕ МІСЦЕ','camera-placeholder'));
         const caption=element('div','','camera-caption');caption.append(element('b',`Гравець ${slot+1}`),element('span','—'));card.append(window,caption);slots.append(card);
       }
+      renderHostOBS();
       return true;
     }
     function accept(data) {
@@ -313,7 +355,7 @@ window.QuizCameras = (() => {
     function clear() {
       closeCapture();
       if(subscribed&&socket.connected)socket.emit('cameraUnsubscribe',{},()=>{});
-      clearFrames();privateState=null;subscribed='';pending=false;panel?.remove();panel=null;rows.clear();slots?.remove();slots=null;
+      clearFrames();clearHostSlot();privateState=null;subscribed='';pending=false;panel?.remove();panel=null;rows.clear();slots?.remove();slots=null;
     }
     function onConnect(){subscribed='';rejected='';pending=false;for(const e of frames.values())e.needsReport=true;socket.timeout(5000).emit('cameraCapabilities',{},(error,result)=>{available=!error&&!!result?.available;if(available)sync(getState());else clear();});}
     const onState=s=>{if(s?.code===code()){gameState=s;sync(s);}};

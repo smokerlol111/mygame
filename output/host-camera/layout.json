@@ -1,0 +1,62 @@
+{
+  "result": "PASS",
+  "layouts": [
+    {
+      "width": 1920,
+      "hostWidth": 316.796875,
+      "playerWidth": 377.515625,
+      "hostVideoHeight": 210.109375,
+      "playerVideoHeight": 210.109375,
+      "sidebarWidth": 316.796875,
+      "statusClear": true
+    },
+    {
+      "width": 1920,
+      "hostWidth": 316.796875,
+      "playerWidth": 377.515625,
+      "hostVideoHeight": 210.109375,
+      "playerVideoHeight": 210.109375,
+      "sidebarWidth": 316.796875,
+      "statusClear": true
+    },
+    {
+      "width": 1920,
+      "hostWidth": 316.796875,
+      "playerWidth": 377.515625,
+      "hostVideoHeight": 210.109375,
+      "playerVideoHeight": 210.109375,
+      "sidebarWidth": 316.796875,
+      "statusClear": true
+    },
+    {
+      "width": 1920,
+      "hostWidth": 316.796875,
+      "playerWidth": 377.515625,
+      "hostVideoHeight": 210.109375,
+      "playerVideoHeight": 210.109375,
+      "sidebarWidth": 316.796875,
+      "statusClear": true
+    },
+    {
+      "width": 1920,
+      "hostWidth": 316.796875,
+      "playerWidth": 377.515625,
+      "hostVideoHeight": 210.109375,
+      "playerVideoHeight": 210.109375,
+      "sidebarWidth": 316.796875,
+      "statusClear": true
+    },
+    {
+      "width": 1280,
+      "hostWidth": 211.1875,
+      "playerWidth": 251.6875,
+      "hostVideoHeight": 139.3125,
+      "playerVideoHeight": 139.3125,
+      "sidebarWidth": 211.1875,
+      "statusClear": true
+    }
+  ],
+  "personalObservers": 4,
+  "syntheticStreams": 5,
+  "realWebRTC": false
+}

@@ -22,7 +22,7 @@
     socket.timeout(5000).emit('cameraPublisherConnect',{code,ticket},(error,result)=>{
       if(version!==startVersion)return;
       pending=false;
-      if(error||!result?.ok||!result.pushURL){stopLocal(result?.error||'Камера недоступна. Поверніться у PLAYER й перепідключіть камеру.');return;}
+      if(error||!result?.ok||!result.pushURL){stopLocal(result?.error||'Камера недоступна. Поверніться у HOST чи PLAYER й перепідключіть камеру.');return;}
       const url=new URL(result.pushURL);
       if(url.origin!==origin||url.pathname!=='/'||!url.searchParams.has('push')||url.searchParams.get('audiodevice')!=='0'){stopLocal('Некоректне посилання камери.');return;}
       frame=document.createElement('iframe');frame.title='Власна камера VDO.Ninja';frame.referrerPolicy='no-referrer';

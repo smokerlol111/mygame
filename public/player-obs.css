@@ -11,6 +11,7 @@
 .playerObsSound input { min-width:0; width:100%; }
 .playerObsStatus { position:fixed; left:1vw; top:27vh; width:14vw; max-height:55vh; overflow:hidden; box-sizing:border-box; padding:12px; font-size:clamp(12px,1.1vw,21px); z-index:5; overflow-wrap:anywhere; white-space:pre-wrap; }
 .playerObsStatus p:empty { display:none; }
+body.screen:not([data-ui-theme="halloween"]).hasVdoHostCamera .playerObsStatus { top:calc(var(--obs-top-inset) + var(--obs-players-height) + var(--obs-row-gap)); max-height:calc(100vh - var(--obs-top-inset) - var(--obs-players-height) - var(--obs-row-gap) - var(--obs-bottom-inset)); }
 .obs-player-camera.playerObsSelf::before,.halloween-camera.playerObsSelf::before { content:''; position:absolute; inset:-6px; border:2px dashed rgba(231,220,255,.85); border-radius:inherit; pointer-events:none; }
 body.screen .obs-player-camera.playerObsSelf { position:relative; }
 .playerObsYou { font-size:.7em; font-weight:700; opacity:.85; }

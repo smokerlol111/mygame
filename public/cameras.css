@@ -9,6 +9,8 @@
 .cameraPlayerPanel summary { padding:4px 6px; }
 .cameraPlayerPanel .cameraPanelBody { max-height:25dvh; overflow:auto; border-top:1px solid #63527d; background:#171126; }
 .cameraHostPanel { margin:10px 0; }
+.cameraHostOwn { margin:10px 0; padding:10px; border:1px solid #63527d; border-radius:8px; }
+.cameraHostCaptureDock { margin:10px 0; }
 .cameraHostRows { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:8px; }
 .cameraHostRow { padding:8px; border:1px solid #63527d; border-radius:8px; min-width:0; }
 .cameraRowStatus { font-size:13px; }
@@ -40,3 +42,17 @@
 [data-vdo-stable] .halloween-camera[data-camera-slot] .camera-caption { padding:0 14px; }
 [data-vdo-stable] .halloween-camera[data-camera-slot="0"] .camera-caption { padding-left:60px; }
 [data-vdo-stable] .halloween-camera[data-camera-slot="3"] .camera-caption { padding-right:60px; }
+/* The host is a fifth private stream, outside the four player slots. Its DOM
+   parent stays fixed; themes change only its CSS position and frame styling. */
+.obs-host-camera { position:fixed; box-sizing:border-box; display:flex; flex-direction:column; min-width:0; overflow:hidden; background:#100d20; z-index:4; }
+.obs-host-camera .camera-window { position:relative; flex:1; min-height:0; display:grid; place-items:center; overflow:hidden; background:radial-gradient(ellipse at bottom,#302445,#100d20); }
+.obs-host-camera .camera-placeholder { padding:8px; text-align:center; color:#9588aa; font-size:clamp(11px,1vw,18px); }
+.obs-host-camera .camera-caption { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:0 .7vw; border-top:1px solid #63527d; background:linear-gradient(#2e233f,#1a1428); }
+.obs-host-camera .camera-caption b { font-size:clamp(12px,1.15vw,23px); }
+.obs-host-camera .host-camera-status { font-size:clamp(10px,.75vw,14px); text-align:right; overflow-wrap:anywhere; }
+body.screen:not([data-ui-theme="halloween"]) .obs-host-camera { left:0; top:var(--obs-top-inset); width:var(--obs-host-width); height:var(--obs-players-height); border:var(--obs-frame-border) solid #63527d; border-radius:var(--obs-corner-radius); }
+body.screen:not([data-ui-theme="halloween"]) .obs-host-camera .camera-caption { flex:0 0 var(--obs-caption-height); box-sizing:border-box; }
+body.screen[data-ui-theme="halloween"] .obs-host-camera { right:var(--halloween-gutter); top:var(--halloween-top); width:var(--halloween-sidebar-width); height:var(--halloween-cameras-height); border:1px solid #99729f; border-radius:10px; }
+body.screen[data-ui-theme="halloween"] .obs-host-camera .camera-caption { flex:0 0 var(--halloween-caption); color:#f8e5bb; border-color:#8e654a; background:linear-gradient(#25142ae8,#09070ef5); }
+body.screen[data-ui-theme="halloween"].hasVdoHostCamera #halloweenBroadcast { grid-template-rows:var(--halloween-cameras-height) minmax(0,1fr) clamp(140px,18vh,220px); }
+body.screen[data-ui-theme="halloween"].hasVdoHostCamera .halloween-host-camera { visibility:hidden; }
